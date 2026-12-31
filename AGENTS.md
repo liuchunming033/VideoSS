@@ -47,11 +47,11 @@
 
 ## 单一源码与交付边界
 - `src/` 是唯一引擎，`examples/` 是案例 Spec 真源；不要复制成第二套 engine 或将生成 HTML 反写入源码。
-- 主题站源在 `apps/website/`，展示内容选择、品牌、域名等配置读取 config.json。新增模板/案例通过 src/studio/registry.js 登记；首页预览从当前渲染器输出，不维护第二份封面成品。
-- `npm run build` 同时生成 dist/library、dist/standalone、dist/website。网站只部署 dist/website，发布时运行 npm test 和 npm run package。
+- 新增模板和案例通过 `src/studio/registry.js` 登记。外部网站可复用当前构建的资产和工作台。
+- `npm run build` 生成 `dist/library` 和 `dist/standalone`。发布时运行 `npm test` 和 `npm run package`。
 - dist/ 与 releases/ 均为可丢弃构建产物，禁止手改；不提交到 Git。docs/images/legacy-posters 是历史 PNG 快照，不是构建输入。
-- GitHub Actions 默认验证和上传产物。只有用户在仓库显式启用生产部署并配置凭据，才允许自动发布。不要在源码、日志或前端配置里写入凭据。
-- 修改后检查资产索引路径、模板 SVG、案例源与网站产物字节一致；不能将自动化模拟测试冒充真实浏览器视觉验收。
+- GitHub Actions 验证和上传产物。不要在源码、日志或前端配置里写入凭据。
+- 修改后检查资产索引路径、模板 SVG、案例源与可移植资产库字节一致；不能将自动化模拟测试冒充真实浏览器视觉验收。
 
 
 ## Agent Skill

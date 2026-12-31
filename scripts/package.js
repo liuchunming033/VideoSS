@@ -8,6 +8,4 @@ const notices=['LICENSE','ASSETS.md'].map(name=>({name,file:path.join(root,name)
 const target=(suffix,dirs)=>{const file=path.join(output,'VideoSS-V'+release+'-'+suffix+'.zip');zipDirectories(file,dirs,notices);console.log('Package:',file)};
 target('library',[{source:dir.library,prefix:'library/'},{source:dir.standalone,prefix:'standalone/'}]);
 target('standalone',[{source:dir.standalone}]);
-target('website',[{source:dir.website}]);
-
 target('skill',[{source:path.join(root,'skills/videoss'),prefix:'videoss/'}]);

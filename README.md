@@ -4,7 +4,7 @@
 
 **一次内容策划，一份 Video Spec，同时生产封面与视频。**
 
-春和 Studio 是基于 VideoSS 构建的可视化创作工作台；VideoSS Skill 面向 Coding Agent；两者共享 Video Spec、视觉资产库和生产引擎。品牌配置维护于 `apps/website/config.json`。
+离线工作台面向创作者，VideoSS Skill 面向 Coding Agent。两者共享 Video Spec、视觉资产库和生产引擎。
 
 面向技术博主、课程创作者和 Coding Agent 的独立、参数化、可复用视觉资产库，适用于 AI 技术概念、论文及白皮书、行业趋势、工程实践等内容的可视化解读。资产库包含 18 类动画场景和五类封面模板，封面与视频首帧共享渲染接口。
 
@@ -75,7 +75,7 @@ produce 可加 `--mp4` 一次性生成视频；会先验证 FFmpeg/Chromium 环�
 
 | 入口 | 使用者 | 能力 |
 |---|---|---|
-| 春和 Studio 网站 | 创作者 | 查询、编辑、演示、预览资产 |
+| 离线工作台 | 创作者 | 查询、编辑、演示、预览资产 |
 | VideoSS Skill | Codex / Claude Code 等 | 内容策划、资产检索、生成 Spec、机器校验、统一渲染 |
 | VideoSS CLI / JS API | 自动化脚本和 Agent | 按注册表确定性执行 |
 
@@ -115,21 +115,18 @@ produce 自动生成 `video-spec.json`、`video.html`、`storyboard.html`、`pos
 
 Agent 的**内容策划、图标语义选择、事实核对和视觉验收仍由 Agent/人完成**；CLI 负责确定性引擎验证、时间点渲染采样、首帧一致性检查和生成。机器报告的 visualReview 默认为 pending。完整离线生产拒绝外部/相对图片引用，需要用户提供可嵌入的素材。配音、字幕和 MP4 使用 `npm run video`。
 
-`npm run package` 新增第四个 ZIP：轻量 skill 包，仅供项目分发，必须与完整 VideoSS 工程配合，不是独立视频引擎。
+`npm run package` 会生成轻量 Skill ZIP。使用时需要配套的 VideoSS 工程。
 
 ## 一套代码，多种交付
 
-VideoSS 引擎、春和 Studio 网站和离线工作台共用一个仓库。所有封面、组件、语义图标、主题、案例均从 `src/` 和 `examples/` 注册生成。主题站首页展示的 SVG 封面与工作台使用同一渲染器；原始设计成品 PNG 保留为参考，不作为当前生产画面的事实源。
+离线工作台和资产库由同一套引擎构建。封面、组件、语义图标、主题和案例均从 `src/` 和 `examples/` 注册生成。
 
 | 输出 | 入口 | 用途 |
 |---|---|---|
-| 春和 Studio 网站 | [dist/website/index.html](dist/website/index.html) | 展示品牌、资产与五合一工作台，可直接部署 |
 | 独立工作台 | [dist/standalone/index.html](dist/standalone/index.html) | 自包含离线 HTML |
 | 资产库 | [dist/library/studio-manifest.json](dist/library/studio-manifest.json) | 机器可读目录、全部图标、三画幅 SVG、案例播放器和分镜 |
 
-线上工作台由 Cloudflare Worker 托管。[春和 Studio](https://studio.liuchunming.cn/)
 
-主站作品频道的接入文件位于 `integration/`。构建网站时生成的 `dist/website/work-card.json` 会同步注册表中的资产数量。
 
 ### 统一命令
 
@@ -137,13 +134,12 @@ VideoSS 引擎、春和 Studio 网站和离线工作台共用一个仓库。所�
 
 | 命令 | 功能 |
 |---|---|
-| `npm run dev` | 完整构建后启动静态网站，访问 http://127.0.0.1:4173/ |
-| `npm run build` | 统一生成三个 dist 目录 |
+| `npm run dev` | 构建后启动离线工作台的本地预览，访问 http://127.0.0.1:4173/ |
+| `npm run build` | 生成资产库和离线工作台 |
 | `npm run build:library` | 仅重建资产库；manifest 的独立入口需另构建 studio |
 | `npm run build:studio` | 单独重建自包含的离线工作台 |
-| `npm run build:website` | 重建相依资产和工作台，再生成网站 |
 | `npm test` | 先构建，再运行全量测试 |
-| `npm run package` | 先构建、验证，再在 releases/ 生成资产库、离线工作台、静态网站和 Skill 四个 ZIP |
+| `npm run package` | 先构建、验证，再在 releases/ 生成资产库、离线工作台和 Skill 三个 ZIP |
 | `npm run render -- examples/my-video.json dist/my-video.html` | 渲染单个视频 |
 | `npm run poster -- examples/my-video.json dist/my-posters [--png]` | 导出封面 |
 
@@ -151,22 +147,19 @@ VideoSS 引擎、春和 Studio 网站和离线工作台共用一个仓库。所�
 
 | 工作台 | 核心能力 | 快捷入口 |
 |---|---|---|
-| 封面创作 | 五类模板、三种画幅、编辑、导出 | [封面创作](dist/website/studio.html#cover) |
-| 基础动画组件库 | 18 类组件、时间轴与 JSON 示例 | [动画组件](dist/website/studio.html#components) |
-| 语义资产库 | 72 个技术语义图标、四套配色 | [语义资产](dist/website/studio.html#assets) |
-| 视觉规范 | 色彩、字体、版式和动画规范 | [视觉规范](dist/website/studio.html#guide) |
-| 视频案例库 | 4 个真实可运行的工程示例 | [视频案例](dist/website/studio.html#cases) |
+| 封面创作 | 五类模板、三种画幅、编辑、导出 | [封面创作](dist/standalone/index.html#cover) |
+| 基础动画组件库 | 18 类组件、时间轴与 JSON 示例 | [动画组件](dist/standalone/index.html#components) |
+| 语义资产库 | 72 个技术语义图标、四套配色 | [语义资产](dist/standalone/index.html#assets) |
+| 视觉规范 | 色彩、字体、版式和动画规范 | [视觉规范](dist/standalone/index.html#guide) |
+| 视频案例库 | 4 个真实可运行的工程示例 | [视频案例](dist/standalone/index.html#cases) |
 
 工作台可导出 Spec，但不会直接写回源文件。Agent 先查询 [资产索引](dist/library/studio-manifest.json)、[设计规范](dist/library/design-tokens.json)、[组件目录](dist/library/component-catalog.json) 和 [图标目录](dist/library/visual-catalog.json)，再按 Video Spec 生产。
 
-### 增量生产与自动部署
+### 开发与发布产物
 
-1. 修改 `src/`：资产几何、模板、组件或渲染规范；必要时同步 Schema。
-2. 修改 `examples/` 与 `src/studio/registry.js`：登记封面、案例；首页展示选择维护在 `apps/website/config.json`。
-3. 运行 `npm test && npm run package`；网站内容、SVG、资产目录与案例由构建同步生成，不手工编辑 dist。
-4. 托管平台可以直接部署 `dist/website/`，或者使用仓库的 CI 流程。
-5. GitHub Actions 默认验证 PR/main 并上传 ZIP 和网站产物；生产部署默认关闭。若使用 Cloudflare Pages，先创建项目、在仓库配置 secret `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`，配置 variable `CLOUDFLARE_PROJECT_NAME` 并在确认后设 `ENABLE_PAGES_DEPLOY=true`。此步骤尚未在真实远端运行验证。
-6. 托管平台添加指定子域名并按平台提示配置 DNS/HTTPS；确认网页可访问后再将 `integration/work-card.json` 合并入个人网站「作品」栏目。
+1. 在 `src/` 修改资产、模板、组件或渲染规范，必要时同步 Schema。
+2. 在 `examples/` 与 `src/studio/registry.js` 登记模板和案例。
+3. 运行 `npm test && npm run package`。GitHub Actions 验证并上传发布包。
 
 ## 技术语义视觉资产库（Semantic Visual Asset Library）
 
@@ -390,7 +383,7 @@ VideoSS/
 ├── README.md
 ├── AGENTS.md
 ├── package.json
-├── .github/workflows/ci.yml       # CI 验证、构建、可选部署
+├── .github/workflows/ci.yml       # CI 验证、构建和打包
 ├── src/                         # 唯一资产引擎
 │   ├── studio/                  # 五合一工作台及封面、案例注册
 │   ├── components/              # 18 类动画组件、五类封面
@@ -399,7 +392,6 @@ VideoSS/
 │   ├── themes/                  # 共用视觉 Token
 │   ├── layouts/                 # 布局
 │   └── core/                    # 校验、时间轴、渲染、首帧海报
-├── apps/website/                # 品牌首页、文档、样式、配置
 ├── skills/videoss/              # 项目 Agent Skill、参考、模板、适配器
 ├── projects/                    # 用户生产项目（运行时创建、Git 忽略）
 ├── outputs/                     # 用户生产成果（运行时创建、Git 忽略）
@@ -409,25 +401,18 @@ VideoSS/
 ├── examples/                    # 封面、视频案例源
 ├── docs/images/                 # 资产体系、流程图、五封面原始 PNG
 ├── scripts/                     # 构建、打包、预览、导出
-├── tests/                       # 引擎、网站、联动、交互测试
-├── integration/                 # 主站作品卡片接入
+├── tests/                       # 引擎、资产和交互测试
 ├── releases/                    # npm run package 生成 ZIP（Git 忽略）
 └── dist/                        # 构建产物（Git 忽略）
     ├── library/                 # 可移植索引、SVG、案例、Schema、Spec
-    ├── standalone/index.html    # 自包含工作台
-    └── website/                 # 直接部署
-        ├── index.html
-        ├── studio.html
-        ├── docs.html
-        ├── assets/
-        └── catalog/
+    └── standalone/index.html    # 自包含工作台
 ```
 
 ## 使用流程
 
 ### A. 即开即用，无需安装
 
-解压后首先双击 `dist/website/index.html` 浏览主题网站，或双击 `dist/standalone/index.html` 离线使用五合一工作台。以下独立 HTML 保留作为兼容入口：
+构建后打开 `dist/standalone/index.html`，即可离线使用五合一工作台。以下独立 HTML 保留作为兼容入口：
 
 - `dist/library/cover-studio.html`：五类设计方案对比及独立编辑、导出。
 - `dist/library/catalog.html`：18 个场景组件、主题、时间轴、JSON 编辑。
