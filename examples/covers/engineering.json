@@ -12,16 +12,20 @@
       "duration": 4,
       "items": [
         {
-          "title": "知识注入"
+          "title": "知识注入",
+          "icon": "knowledge.repository"
         },
         {
-          "title": "Agent执行"
+          "title": "Agent执行",
+          "icon": "agent.agent"
         },
         {
-          "title": "独立验证"
+          "title": "独立验证",
+          "icon": "quality.verification"
         },
         {
-          "title": "运营改进"
+          "title": "运营改进",
+          "icon": "quality.feedback"
         }
       ],
       "poster": {
@@ -34,7 +38,6 @@
           "Agent 执行",
           "独立验证"
         ],
-        "footer": "2027—2028",
         "center": "生产单元",
         "aspectRatios": [
           "3:4",

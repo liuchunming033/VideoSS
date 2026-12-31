@@ -6,12 +6,15 @@ const load=name=>JSON.parse(fs.readFileSync(new URL('../examples/'+name+'.json',
 for(const template of Object.keys(coverTemplates)){
  test('editorial cover '+template+' supports all three ratios and matches first frame',()=>{
   const spec=load('covers/'+template);
+  spec.scenes[0].poster.footer='Legacy footer label';
   assert.deepEqual(validateComposition(spec),[]);
   for(const [ratio,[w,h]] of Object.entries(coverRatios)){
    const poster=renderPoster(spec,{ratio});
    assert.equal(poster.width,w);assert.equal(poster.height,h);
    assert.ok(poster.svg.includes('viewBox="0 0 '+w+' '+h+'"'));
    assert.equal(poster.svg,renderPoster(spec,{ratio}).svg);
+   assert.doesNotMatch(poster.svg,/Legacy footer label|AI \/ TECH/);
+   assert.ok(!poster.svg.includes(' '+(h-109)+' L'));
   }
   const movie=compileComposition(spec);
   assert.ok(movie.renderFrame(0).html.includes(renderPoster(spec,{ratio:'16:9'}).svg));

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0",
+  "title": "VideoSS｜阈值、参数与证据的边界",
+  "brand": "春和 Studio",
+  "theme": "editorial",
+  "fps": 30,
+  "chapterNav": true,
+  "scenes": [
+    {
+      "id": "cover",
+      "component": "cover",
+      "template": "insight",
+      "title": "把边界和取舍\n讲清楚",
+      "duration": 4,
+      "items": [
+        {
+          "title": "阈值区间",
+          "icon": "quality.gate"
+        },
+        {
+          "title": "参数旋钮",
+          "icon": "agent.planner"
+        },
+        {
+          "title": "证据矩阵",
+          "icon": "quality.verification"
+        }
+      ],
+      "poster": {
+        "tone": "insight",
+        "series": "VideoSS · P2 动效",
+        "brand": "春和 Studio",
+        "lead": "P2 动效演示",
+        "keywords": [
+          "阈值",
+          "参数",
+          "证据"
+        ],
+        "center": "",
+        "aspectRatios": [
+          "16:9",
+          "3:4",
+          "9:16"
+        ],
+        "footer": "studio.liuchunming.cn"
+      }
+    },
+    {
+      "component": "threshold-range",
+      "duration": 12,
+      "title": "学习率乘数：步子太小或太大，会怎样？",
+      "subtitle": "原创模拟 · 0.5× 至 2× 为演示设定的有效区间，不代表真实训练结论",
+      "source": "原创演示 · 学习率乘数、有效区间与收敛描述均为模拟设定，非真实训练或测量数据",
+      "min": 0,
+      "max": 3,
+      "unit": "×",
+      "interval": {
+        "from": 0.5,
+        "to": 2,
+        "label": "有效区间"
+      },
+      "items": [
+        {
+          "title": "保守 · 0.2×",
+          "value": 0.2,
+          "text": "步长过小：模拟中损失下降很慢，训练拖得更久。"
+        },
+        {
+          "title": "基准 · 1×",
+          "value": 1,
+          "text": "落在有效区间内：模拟中损失平稳下降。"
+        },
+        {
+          "title": "激进 · 2.8×",
+          "value": 2.8,
+          "text": "步长过大：模拟中损失来回震荡，无法稳定。"
+        }
+      ],
+      "id": "threshold-range-demo"
+    },
+    {
+      "component": "parameter-dials",
+      "duration": 12,
+      "title": "四个旋钮，调出不同的推荐倾向",
+      "subtitle": "全部读数为原创模拟参数，仅用于演示组件，不代表真实系统或评测结论。",
+      "source": "原创演示 · 模拟参数，非真实推荐结果或实验数据",
+      "items": [
+        {
+          "title": "召回权重",
+          "value": 0.65,
+          "min": 0,
+          "max": 1,
+          "decimals": 2,
+          "unit": "/1",
+          "text": "决定候选池里谁先被看见",
+          "enterAt": 0.5,
+          "icon": "ai.search"
+        },
+        {
+          "title": "排序权重",
+          "value": 0.35,
+          "min": 0,
+          "max": 1,
+          "decimals": 2,
+          "unit": "/1",
+          "text": "决定精排分在总分中的占比",
+          "enterAt": 2.8,
+          "icon": "relation.compare"
+        },
+        {
+          "title": "多样性 λ",
+          "value": 0.8,
+          "min": 0,
+          "max": 1,
+          "decimals": 2,
+          "unit": "/1",
+          "text": "越大越倾向展示不同主题",
+          "enterAt": 5.1,
+          "icon": "relation.layers"
+        },
+        {
+          "title": "时效窗口",
+          "value": 14,
+          "min": 0,
+          "max": 30,
+          "decimals": 0,
+          "unit": "天",
+          "text": "超过窗口的内容会逐步降权",
+          "enterAt": 7.4,
+          "icon": "relation.timeline"
+        }
+      ],
+      "id": "parameter-dials-demo"
+    },
+    {
+      "component": "evidence-gap-matrix",
+      "duration": 12,
+      "title": "多模型披露情况（模拟）",
+      "subtitle": "三份虚构技术报告对照同一组检查项；颜色只表示是否写明，不代表能力高低。",
+      "source": "原创演示 · 三份报告、来源名称与全部披露状态均为虚构模拟，非真实评测",
+      "sources": [
+        "青岚 R1 报告",
+        "远山 V3 模型卡",
+        "栖木开源版"
+      ],
+      "items": [
+        {
+          "title": "上下文长度",
+          "text": "最大输入与输出窗口",
+          "icon": "ai.context",
+          "cells": [
+            "reported",
+            "reported",
+            "reported"
+          ]
+        },
+        {
+          "title": "推理成本",
+          "text": "每百万 token 的计费口径",
+          "icon": "quality.metric",
+          "cells": [
+            "reported",
+            "absent",
+            "unverified"
+          ]
+        },
+        {
+          "title": "失败案例",
+          "text": "公开已知的错误与局限",
+          "icon": "quality.risk",
+          "cells": [
+            "absent",
+            "reported",
+            "absent"
+          ]
+        },
+        {
+          "title": "版本复核",
+          "text": "第三方复现与版本记录",
+          "icon": "quality.verification",
+          "cells": [
+            "unverified",
+            "absent",
+            "reported"
+          ]
+        },
+        {
+          "title": "API 限流",
+          "text": "商业接口的速率上限",
+          "cells": [
+            "reported",
+            "absent",
+            "na"
+          ]
+        }
+      ],
+      "id": "evidence-gap-matrix-demo"
+    },
+    {
+      "component": "backprop-span",
+      "duration": 12,
+      "title": "反向传播：梯度只回传到 Attention",
+      "subtitle": "Embedding 冻结，不参与反向更新。",
+      "source": "原创演示 · 简化 Transformer 层示意，仅用于说明梯度边界",
+      "gradientStart": 1,
+      "items": [
+        {
+          "title": "Embedding",
+          "icon": "ai.embedding",
+          "text": "词元映射为向量"
+        },
+        {
+          "title": "Attention",
+          "icon": "ai.context",
+          "text": "混合上下文信息"
+        },
+        {
+          "title": "FFN",
+          "text": "逐位置非线性变换"
+        },
+        {
+          "title": "Norm",
+          "text": "稳定激活数值范围"
+        },
+        {
+          "title": "Head",
+          "text": "映射到输出词表"
+        },
+        {
+          "title": "Loss",
+          "icon": "quality.metric",
+          "text": "衡量预测与目标差距"
+        }
+      ],
+      "id": "backprop-span-demo"
+    }
+  ]
+}

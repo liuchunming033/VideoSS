@@ -12,16 +12,20 @@
       "duration": 4,
       "items": [
         {
-          "title": "战略"
+          "title": "战略",
+          "icon": "strategy.goal"
         },
         {
-          "title": "知识"
+          "title": "知识",
+          "icon": "knowledge.repository"
         },
         {
-          "title": "流程"
+          "title": "流程",
+          "icon": "relation.flow"
         },
         {
-          "title": "运营"
+          "title": "运营",
+          "icon": "software.operations"
         }
       ],
       "poster": {
@@ -34,7 +38,6 @@
           "流程重构",
           "工程运营"
         ],
-        "footer": "2027—2028",
         "center": "",
         "aspectRatios": [
           "3:4",

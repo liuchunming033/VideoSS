@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "title": "工程解说动画 · 六项组件预览",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "cover",
+      "component": "cover",
+      "template": "course",
+      "duration": 3,
+      "title": "工程解说动画\n六项组件预览",
+      "kicker": "春和 Studio · 组件库",
+      "subtitle": "执行回放、代码验证、上下文、回滚、测试与诊断",
+      "poster": {
+        "series": "组件库 · 工程解说动画",
+        "brand": "春和 Studio",
+        "aspectRatios": [
+          "16:9",
+          "3:4",
+          "9:16"
+        ]
+      },
+      "items": [
+        {
+          "title": "执行回放"
+        },
+        {
+          "title": "测试验证"
+        },
+        {
+          "title": "故障诊断"
+        }
+      ]
+    },
+    {
+      "component": "panel-replay",
+      "duration": 10,
+      "title": "请求如何到达工具",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "上下文、模型、工具始终保留在同一画面。",
+      "source": "原创演示 · 模拟执行记录",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "请求：核对订单状态\n实体：订单 A-102",
+          "enterAt": 0.6
+        },
+        {
+          "title": "模型",
+          "text": "选择订单查询工具\n参数：order_id = A-102",
+          "enterAt": 2.6
+        },
+        {
+          "title": "工具",
+          "text": "状态：已出库\n更新时间：14:20",
+          "enterAt": 4.6
+        }
+      ],
+      "id": "panel-replay"
+    },
+    {
+      "component": "code-results",
+      "duration": 10,
+      "title": "逐个验证编号补零",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "补零覆盖短编号，四位编号保留原值。",
+      "source": "原创演示 · 示例代码和用例",
+      "items": [
+        {
+          "title": "输入 7",
+          "value": "0007",
+          "enterAt": 1.2
+        },
+        {
+          "title": "输入 42",
+          "value": "0042",
+          "enterAt": 2.8
+        },
+        {
+          "title": "输入 999",
+          "value": "0999",
+          "enterAt": 4.4
+        },
+        {
+          "title": "输入 1234",
+          "value": "1234",
+          "enterAt": 6
+        }
+      ],
+      "snippet": {
+        "before": "return str(number)",
+        "after": "return str(number).zfill(4)"
+      },
+      "id": "code-results"
+    },
+    {
+      "component": "context-timeline",
+      "duration": 10,
+      "title": "逐轮观察上下文占用",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "摘要压缩后，下一轮有更多可用容量。",
+      "source": "原创演示 · 示例 token 数",
+      "items": [
+        {
+          "title": "首次请求",
+          "value": 1800,
+          "retained": 0,
+          "enterAt": 0.5
+        },
+        {
+          "title": "检索结果",
+          "value": 3800,
+          "retained": 1800,
+          "enterAt": 1.6
+        },
+        {
+          "title": "工具输出",
+          "value": 6100,
+          "retained": 3800,
+          "enterAt": 2.7
+        },
+        {
+          "title": "整理摘要",
+          "value": 2800,
+          "retained": 2000,
+          "enterAt": 3.8
+        },
+        {
+          "title": "继续验证",
+          "value": 3900,
+          "retained": 2800,
+          "enterAt": 4.9
+        }
+      ],
+      "capacity": 8000,
+      "id": "context-timeline"
+    },
+    {
+      "component": "rollback-compare",
+      "duration": 10,
+      "title": "回滚能恢复到哪个状态",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "两条轨道共用相同的时间方向。",
+      "source": "原创演示 · 模拟版本状态",
+      "items": [
+        {
+          "title": "记录了检查点",
+          "label": "保存快照",
+          "value": "修改文件",
+          "text": "发起回滚时，沿记录返回已保存版本。",
+          "enterAt": 3.8
+        },
+        {
+          "title": "直接修改",
+          "label": "原始状态",
+          "value": "修改文件",
+          "text": "当前版本仍保留这次修改。"
+        }
+      ],
+      "id": "rollback-compare"
+    },
+    {
+      "component": "test-matrix",
+      "duration": 10,
+      "title": "同一批用例如何验证",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "逐个用例看覆盖变化，并定位仍需修复的输入。",
+      "source": "原创演示 · 模拟测试结果",
+      "items": [
+        {
+          "title": "普通输入",
+          "baseline": "pass",
+          "status": "pass",
+          "enterAt": 0.7
+        },
+        {
+          "title": "空值",
+          "baseline": "fail",
+          "status": "pass",
+          "enterAt": 1.7
+        },
+        {
+          "title": "重复输入",
+          "baseline": "pending",
+          "status": "pass",
+          "enterAt": 2.7
+        },
+        {
+          "title": "边界值",
+          "baseline": "pending",
+          "status": "pass",
+          "enterAt": 3.7
+        },
+        {
+          "title": "超长输入",
+          "baseline": "pending",
+          "status": "fail",
+          "enterAt": 4.7
+        },
+        {
+          "title": "回归用例",
+          "baseline": "pending",
+          "status": "pass",
+          "enterAt": 5.7
+        }
+      ],
+      "matrixLabels": [
+        "修改前",
+        "修改后"
+      ],
+      "id": "test-matrix"
+    },
+    {
+      "component": "diagnostic-table",
+      "duration": 10,
+      "title": "从表格定位失败环节",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "展开当前证据时，仍能看到整张排查清单。",
+      "source": "原创演示 · 模拟排查记录",
+      "items": [
+        {
+          "title": "输入",
+          "text": "同一问题持续出现",
+          "value": "核查上下文",
+          "detail": "请求记录\norder_id = A-102 · 已传给模型",
+          "enterAt": 0.7
+        },
+        {
+          "title": "工具",
+          "text": "工具返回空结果",
+          "value": "核查查询参数",
+          "detail": "工具日志\n查询值 = a-102 · 查询区分大小写",
+          "enterAt": 3.2
+        },
+        {
+          "title": "验证",
+          "text": "补充边界用例",
+          "value": "重跑参数测试",
+          "detail": "回归记录\nA-102 通过 · a-102 通过",
+          "enterAt": 6
+        }
+      ],
+      "id": "diagnostic-table"
+    }
+  ]
+}

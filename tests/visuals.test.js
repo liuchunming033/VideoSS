@@ -28,7 +28,7 @@ test('every original icon renders deterministic safe SVG in four palettes',()=>{
  assert.notEqual(renderIcon('quality.metric',{tone:'research'}),renderIcon('quality.metric',{tone:'insight'}));
  assert.throws(()=>renderIcon('bad'));assert.throws(()=>renderIcon('ai.model',{size:-1}));assert.throws(()=>renderIcon('ai.model',{tone:'raw'}));
 });
-test('all 18 scenes render registered inline icons and reject unknown IDs',()=>{
+test('all registered scenes render registered inline icons and reject unknown IDs',()=>{
  for(const c of catalog){const s=structuredClone(c.example);s.items.forEach(x=>x.icon='quality.verification');
   assert.deepEqual(validateScene(s),[]);
   const h=renderScene(s,s.duration).html;assert.ok(h.includes('data-icon="quality.verification"'),s.component);

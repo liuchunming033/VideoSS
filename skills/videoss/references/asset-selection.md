@@ -14,7 +14,9 @@
 
 ## 动画组件
 
-按表达关系选而非按流行样式选：概念集合 cards、对照 compare、步骤 flow、循环 loop、系统关系 architecture、层级 tree、映射 mapping、数值 metric/bars/chart、表格 table、代码 code、工具轨迹 trace、证据 paper、开头 hook、总结 takeaway。每次从 catalog 确认可用 ID、项目数和具体参数；禁止自定义不存在的字段。
+按表达关系选而非按流行样式选：概念集合 cards、对照 compare、步骤 flow、循环 loop、系统关系 architecture、层级 tree、映射 mapping、数值 metric/bars/chart、表格 table、代码 code、工具轨迹 trace、证据 paper、开头 hook、总结 takeaway。每次从 catalog 确认注册名称、ID、项目数和具体参数；在口播与逐场分镜表中同时填写计划使用的动画组件名称与组件 ID，两者指向同一组件；禁止自定义不存在的字段。
+
+技术过程的细化表达可再查当前目录：原文与旁注 `text-spotlight`、检索排序 `retrieval-ranking`、架构逐点聚焦 `architecture-focus`、跨轮保留 `content-retention`、公式推导 `equation-steps`、多阶段漏斗 `data-funnel`、图像前后变换 `frame-transform`、截止时间竞速 `deadline-race`、重复项折叠 `duplicate-fold`、图像引线标注 `annotated-figure`、阈值区间 `threshold-range`、参数旋钮 `parameter-dials`、证据缺口矩阵 `evidence-gap-matrix`、反向传播边界 `backprop-span`、token 合并 `token-merge`、逐步去噪 `denoise-steps`、token 优势热力 `token-heatmap`、Run/Asleep 唤醒时间轴 `wake-cycle-timeline`；`bars` 支持 `delta`/`log`，`loop` 支持 `loopControl` 或 `stateFlow`。先按内容关系选用最贴近的组件，不用一种动画套所有段落。需要整片持续章节导航时，在 Video Spec 顶层设置 `chapterNav: true`（模板层，不占用场景组件）；静态帧不渲染此导航。
 
 ## 语义资产
 

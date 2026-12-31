@@ -12,13 +12,16 @@
       "duration": 4,
       "items": [
         {
-          "title": "2026 基线"
+          "title": "2026 基线",
+          "icon": "strategy.milestone"
         },
         {
-          "title": "2027 重构"
+          "title": "2027 重构",
+          "icon": "software.architecture"
         },
         {
-          "title": "2028 自主"
+          "title": "2028 自主",
+          "icon": "strategy.factory"
         }
       ],
       "poster": {
@@ -31,7 +34,6 @@
           "产线重构",
           "黑灯工厂"
         ],
-        "footer": "2027—2028",
         "center": "",
         "aspectRatios": [
           "3:4",

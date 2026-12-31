@@ -12,16 +12,20 @@
       "duration": 4,
       "items": [
         {
-          "title": "战略愿景"
+          "title": "战略愿景",
+          "icon": "strategy.goal"
         },
         {
-          "title": "体系设计"
+          "title": "体系设计",
+          "icon": "software.architecture"
         },
         {
-          "title": "建设路径"
+          "title": "建设路径",
+          "icon": "strategy.roadmap"
         },
         {
-          "title": "价值度量"
+          "title": "价值度量",
+          "icon": "quality.metric"
         }
       ],
       "poster": {
@@ -34,7 +38,6 @@
           "工程体系",
           "建设路线"
         ],
-        "footer": "2027—2028",
         "center": "",
         "aspectRatios": [
           "3:4",

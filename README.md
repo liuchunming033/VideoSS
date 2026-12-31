@@ -2,9 +2,9 @@
 
 <img src="docs/images/videoss-brand.svg" alt="春和 Studio 和 VideoSS Skill 通过 Video Spec 共用 VideoSS 生产引擎" width="380">
 
-VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。
+VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。当前资产库包含 5 套封面模板、53 个注册动画组件、72 个原创语义图标和 3 套视频主题。
 
-[在线打开春和 Studio](https://studio.liuchunming.cn/studio.html#cover) · [完整示例 Spec](examples/software3.0.json) · [VideoSS Skill](skills/videoss/SKILL.md)
+[在线打开春和 Studio](https://studio.liuchunming.cn/studio.html#cover) · [完整示例 Spec](examples/software3.0.json) · [全组件示例 Spec](examples/all-components.json) · [VideoSS Skill](skills/videoss/SKILL.md)
 
 ## 快速开始
 
@@ -19,6 +19,34 @@ npm run dev
 ```
 
 打开 [本地预览](http://127.0.0.1:4173/)。也可以执行 `npm run build`，在浏览器直接打开 `dist/standalone/index.html` 离线使用工作台。品牌站的静态输出位于 `dist/website/`。
+
+## 组件库与动效文档
+
+53 个动画组件都登记在 `src/components/registry.js`，并带有 JSON Schema 参数约束、可运行示例和确定性渲染测试。按讲解关系选择组件，再查对应文档：
+
+| 分组 | 数量 | 代表组件 |
+| --- | --- | --- |
+| 叙事 | 4 | `cover`、`hook`、`agenda`、`document-journey` |
+| 概念与结构 | 11 | `cards`、`flow`、`architecture`、`loop`、`architecture-focus`、`token-merge`、`wake-cycle-timeline` |
+| 工程实践 | 10 | `panel-replay`、`code-results`、`diagnostic-table`、`rollback-compare`、`holdout-reveal` |
+| 数据与证据 | 25 | `metric`、`bars`、`chart`、`data-funnel`、`equation-steps`、`denoise-steps`、`token-heatmap` |
+| 总结 | 3 | `table`、`takeaway`、`recap-wall` |
+
+动效文档：
+
+- [原文、排序与循环](docs/explainer-motion.md)：`text-spotlight`、`retrieval-ranking`、带预算的 `loop`。
+- [架构、修复与内容保留](docs/deep-dive-motion.md)：`architecture-focus`、多版本 `test-matrix`、`content-retention`。
+- [工程解说组件](docs/engineering-motion.md)：`panel-replay`、`code-results`、`context-timeline`、`rollback-compare`、`test-matrix`、`diagnostic-table`。
+- [评测与证据组件](docs/evaluation-motion.md)：`document-journey`、`branching-runs`、`evidence-trace`、`coverage-zoom`、`run-metrics`、`trend-lines`、`mapping-fan-in`、`judge-calibration`、`score-wiring`、`holdout-reveal`、`recap-wall`。
+- [公式、数据、图像与 token 动效](docs/visual-storytelling-motion.md)：`equation-steps`、`data-funnel`、`frame-transform`、`deadline-race`、`duplicate-fold`、`annotated-figure`、`threshold-range`、`parameter-dials`、`evidence-gap-matrix`、`backprop-span`、`token-merge`、`denoise-steps`、`token-heatmap`、`wake-cycle-timeline`。
+
+组合案例见 [engineering-motion.json](examples/engineering-motion.json)、[evaluation-motion.json](examples/evaluation-motion.json)、[visual-storytelling-motion.json](examples/visual-storytelling-motion.json)、[visual-storytelling-p2.json](examples/visual-storytelling-p2.json) 与包含全部 53 个场景的 [all-components.json](examples/all-components.json)。构建后可直接打开 `dist/library/all-components.html` 连续播放。工作台与 CLI 另有按 ID 查询的章节：
+
+```bash
+npm run agent -- info
+npm run agent -- describe --type component --id token-heatmap
+npm run agent -- search --type component --query "去噪"
+```
 
 ## 制作封面和 HTML 动画
 
@@ -53,6 +81,8 @@ npm run agent -- produce --spec projects/demo/video-spec.json --out outputs/demo
 ```
 
 ```bash
+npm run video -- sample --spec projects/demo/video-spec.json --provider external-audio --out outputs/demo-sample
+# 试听样片的 preview.html，确认后：
 npm run video -- produce --spec projects/demo/video-spec.json --provider external-audio --out outputs/demo-audio
 ```
 
@@ -60,13 +90,15 @@ npm run video -- produce --spec projects/demo/video-spec.json --provider externa
 
 ### 使用可选的云端配音
 
-默认 `provider=none`，仅生成视觉产物。若选用 Seed TTS 3.0，将 `config/local.example.json` 复制为 `config/local.json` 并填入 `tts.voice`，再在本地 `.env` 或环境变量中配置 `SEED_TTS_API_KEY`。为需配音的场景填写 `narration.text`。
+引擎默认 `provider=none`（不联网）。带口播的完整预览建议先试听一场，再生成剩余配音。若选用 Seed TTS 3.0，将 `config/local.example.json` 复制为 `config/local.json` 并填入已获授权的 `tts.voice`，再在本地 `.env` 或环境变量中配置 `SEED_TTS_API_KEY`。为需配音的场景填写 `narration.text`。
 
 ```bash
-npm run video -- produce --spec projects/demo/video-spec.json --config config/local.json --provider seed-tts --allow-network --out outputs/demo-tts
+npm run video -- sample --spec projects/demo/video-spec.json --config config/local.json --provider seed-tts --allow-network --out outputs/demo-tts-sample
+# 打开样片的 preview.html，确认音色、读音和节奏后：
+npm run video -- produce --spec projects/demo/video-spec.json --config config/local.json --provider seed-tts --allow-network --approved-sample outputs/demo-tts-sample --out outputs/demo-tts
 ```
 
-`--allow-network` 允许向服务发送文稿，可能产生费用。更多配置见 [音视频使用指南](skills/videoss/references/audio-production.md)。
+`--allow-network` 允许向服务发送文稿，可能产生费用，需用户授权。样片只合成一场（可用 `--scene 场景ID` 指定）；整片联网需要已确认且与当前配置匹配的样片，直接复用该样片的缓存。整片交付打开 `outputs/demo-tts/preview.html` 听看，字幕可在导出前复核。见 [音视频使用指南](skills/videoss/references/audio-production.md)。
 
 ### 导出 MP4
 
@@ -96,10 +128,34 @@ npm run video -- export --project outputs/demo-audio --out outputs/demo-mp4
 Skill 就绪后，把文章、讲稿或其他素材和下面这段 Prompt 一起发给 Agent。
 
 ```text
-请使用 VideoSS Skill，把我提供的素材做成一段约 60 秒的技术解读。先写口播稿和分镜，再选用仓库已有的封面模板、组件和图标，生成并校验 Video Spec。在新的 outputs/ 子目录输出三种画幅的封面、HTML 动画和分镜，最后给我文件路径。
+请使用 VideoSS Skill，把我提供的素材做成一段约 60 秒的技术解读。先确认口播稿、分镜和配音来源。给我一段带实际画面的有声 HTML 样片，等我确认音色、读音和节奏后，再用已确认的旁白生成整片有声 HTML、字幕、分镜和三种画幅的封面。先确认整片预览，再导出 MP4。
 ```
 
 [Agent 命令参考](skills/videoss/references/commands.md) · [资产选择指南](skills/videoss/references/asset-selection.md) · [验收清单](skills/videoss/references/review-checklist.md)
+
+## 目录与开发
+
+| 路径 | 作用 |
+| --- | --- |
+| `src/components/` | 动画组件与示例（注册表 `registry.js`） |
+| `src/core/` | Spec 校验、时间上下文、渲染与导出 |
+| `src/studio/`、`apps/website/` | 春和 Studio 与品牌站 |
+| `schemas/` | Video Spec JSON Schema |
+| `examples/` | 组合案例与全组件示例 |
+| `docs/` | 组件文档与视觉说明 |
+| `skills/videoss/` | Agent Skill 与参考手册 |
+| `scripts/` | 构建、render、video、agent CLI |
+| `tests/` | `node --test` 测试 |
+
+常用命令：
+
+```bash
+npm run build              # 生成 dist/library、dist/standalone、dist/website
+npm test                   # 构建并运行全部测试（当前 147 项）
+npm run render -- examples/all-components.json dist/library/all-components.html
+```
+
+`dist/`、`releases/` 与 `outputs/` 为构建产物或本地工作目录，已被 Git 忽略；请不要手改构建产物。
 
 ## 许可
 

@@ -9,17 +9,26 @@
 - external-audio：使用用户授权本地录音；在每个需配音场景填 narration.text 和 narration.audio（相对于 Spec 的路径）。可填 narration.cues [{text,start,end}]（本场音频秒数）。
 - seed-tts：Seed TTS 3.0 HTTP；在 config/local.json 配置 voice，在本地 .env 或环境变量设置 SEED_TTS_API_KEY。仅在用户允许传输文稿并承担可能费用时，显式传 --allow-network。密钥不写入 Spec、不复制到输出。缓存命中无需联网。异常不许用静音或替代供应商假冒成功。
 
-## 执行
+## 执行：先试听一场，再生成整片
 
 先生成符合 Schema 的 Spec，给需配音的场景增加 narration.text；无旁白场景省略。
-参考 examples/narrated-demo.json。不要直接交付演示文本。执行：
+参考 examples/narrated-demo.json。不要直接交付演示文本。先选一场有代表性的分镜，最好包含专有词和需要核对节奏的动作。`--scene` 接受场景 ID；省略时取第一场有口播的分镜。如果所选不是封面，样片先静音展示 2 秒原封面以保持主题，然后只配该场。Seed TTS 示例：
 
 ```bash
-npm run video -- produce --spec projects/video-spec.json --config config/local.json --provider seed-tts --out outputs/voiced --allow-network
+npm run video -- sample --spec projects/video-spec.json --config config/local.json --provider seed-tts --scene scene-001 --out outputs/voice-sample --allow-network
+```
+
+给用户播放 `outputs/voice-sample/preview.html`，确认音色、语速、术语读音和音画节奏。**未经用户确认，不进入下一步。** 确认后、且传输与费用授权覆盖整片时：
+
+```bash
+npm run video -- produce --spec projects/video-spec.json --config config/local.json --provider seed-tts --approved-sample outputs/voice-sample --out outputs/voiced --allow-network
+# 完整有声预览确认后，如需 MP4：
 npm run video -- export --project outputs/voiced --out outputs/voiced-mp4
 ```
 
-若用户没有授权云端语音，不加 allow-network 并选择用户提供的外音或 none。已有输出目录不可覆盖。一次性 MP4 需要 produce 加 --mp4，会先检查浏览器。安装可选 Python Playwright/Chromium 和 FFmpeg 必须由用户授权，参考仓库 README。项目技能适配器亦支持 `scripts/videoss.mjs --root /actual/VideoSS video doctor`。
+- `--approved-sample` 指向**用户已确认**的样片目录，不是程序代替用户确认。CLI 在联网前检查样片及其音频缓存是否仍匹配台词、音色、模型、语言、语速及音量。缓存缺失或内容已变化时停止，不自动重合成已审核的那一场。保留相同配置和缓存，只合成剩余未缓存的口播。全片已缓存时可不加 `--allow-network` 离线生成。
+- 本地录音同样先用 `video sample --provider external-audio` 选一场试听；确认后用 `video produce --provider external-audio`。两个命令都不加 `--allow-network` 或 `--approved-sample`。没有授权的旁白来源时先询问；只在用户明确要求/同意纯视觉时用 `none`。
+- 样片和整片有声预览均打开 `preview.html`，与同目录 `narration.wav` 一并保存或分享。`video.html` 只供纯画面渲染。新建输出目录，不覆盖。HTML 不需要 MP4 渲染依赖；确需 MP4 再检查 Python Playwright/Chromium 和 FFmpeg，未经授权不安装。适配器亦支持 `scripts/videoss.mjs --root /actual/VideoSS video doctor`。
 
 ## 检验
 - timeline.json 的 actualAudioSeconds 是解码采样时长，场景时长是按帧量化的生产时长，不再伪造等于原计划时间。

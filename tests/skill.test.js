@@ -8,6 +8,25 @@ test('project skill has valid frontmatter, references and runnable original exam
  for(const m of content.matchAll(/\]\(([^)]+)\)/g))assert.ok(fs.existsSync(path.join(skill,m[1])),m[1]);
  assert.match(fs.readFileSync(path.join(skill,'agents/openai.yaml'),'utf8'),/\$videoss/);
  const r=result(run(['validate','--spec',sample,'--seconds','30']));assert.equal(r.valid,true);assert.equal(r.duration,30);assert.equal(r.manualReview.status,'pending');
+ });
+test('storyboard planning template names the planned animation component beside its registered ID',()=>{
+ const content=fs.readFileSync(path.join(skill,'assets/storyboard.md'),'utf8');
+ const headers=content.split('\n').find(line=>line.startsWith('| 场景 ID')).split('|').map(x=>x.trim()).filter(Boolean);
+ assert.ok(headers.includes('计划使用的动画组件名称'));assert.ok(headers.includes('组件 ID'));
+ assert.ok(headers.indexOf('计划使用的动画组件名称')===headers.indexOf('组件 ID')+1);
+ assert.match(fs.readFileSync(path.join(skill,'SKILL.md'),'utf8'),/计划使用的动画组件名称/);
+ assert.match(fs.readFileSync(path.join(skill,'references/production-workflow.md'),'utf8'),/计划使用的动画组件名称/);
+ const guide=fs.readFileSync(path.join(root,'apps/website/production.html'),'utf8');
+ assert.match(guide,/逐场注明计划使用的动画组件名称和对应组件 ID/);
+});
+test('project-specific visuals require a delivery promotion-candidate record',()=>{
+ const guide=fs.readFileSync(path.join(skill,'SKILL.md'),'utf8');
+ const template=fs.readFileSync(path.join(skill,'assets/promotion-candidates.md'),'utf8');
+ assert.match(guide,/## 项目专用效果与入库候选/);
+ assert.match(guide,/promotion-candidates\.md/);
+ assert.match(guide,/只有用户明确确认后才|只在用户明确确认后|用户明确确认后/);
+ for(const field of ['状态','解决的问题','可复用场景','建议通用参数','验证证据','用户确认'])assert.match(template,new RegExp(field));
+ assert.match(fs.readFileSync(path.join(skill,'references/review-checklist.md'),'utf8'),/入库候选/);
 });
 test('Agent asset search and describe use the current registries without duplicate catalog',()=>{
  const meta=result(run(['info']));assert.equal(meta.engineVersion,'1.0.0');assert.equal(meta.counts.components,catalog.length);assert.equal(meta.counts.icons,visualAssets.length);

@@ -27,7 +27,7 @@ function renderTemplates(){const root=$("templates");root.replaceChildren();for(
 function loadTemplate(k){const priorId=scene().id;spec.scenes[0]=structuredClone(PRESETS[k].scenes[0]);if(priorId!==undefined)scene().id=priorId;else delete scene().id;if(spec.scenes.length===1)spec.title=PRESETS[k].title;target=0;selected=API.visualAssets.find(x=>x.id===scene().items[0]?.icon)||selected;syncAll();msg("已载入 "+NAMES[k]+" 模板")}
 function renderTones(){const root=$("tones");root.replaceChildren();for(const [k,n] of Object.entries(TONES)){const b=makeButton("",()=>{scene().poster.tone=k;renderTones();syncPreview();renderNodes();renderAssets()},"tone"+(k===tone()?" active":""));b.setAttribute("aria-pressed",String(k===tone()));const sw=el("span","swatch");for(const c of [API.coverTones[k][0],API.coverTones[k][2]]){const i=el("i");i.style.background=c;sw.append(i)}b.append(sw,el("span","",n));root.append(b)}}
 function syncFields(){const s=scene(),p=s.poster||(s.poster={});$("title").value=s.title;
- for(const f of ["lead","series","brand","footer","center"])$(f).value=p[f]||"";
+ for(const f of ["lead","series","brand","center"])$(f).value=p[f]||"";
  $("keywords").value=(p.keywords||[]).join(" · ");$("centerField").style.display=["concept","engineering"].includes(s.template)?"block":"none"}
 function syncTarget(){const x=scene().items[target];$("targetName").textContent=x?(target+1)+". "+x.title:"请选择节点";$("clearIcon").disabled=!x?.icon}
 function renderNodes(){const root=$("nodes"),items=scene().items,[min,max]=LIMITS[scene().template];target=Math.max(0,Math.min(items.length-1,target));root.replaceChildren();
@@ -61,7 +61,7 @@ function adopt(value){
  const cover=incoming.scenes[0];if(cover.component!=="cover"||!cover.template)throw Error("第一场景必须是带 template 的 cover");
  API.renderPoster(incoming,{ratio});spec=structuredClone(incoming);spec.scenes[0].poster||={};target=0;selected=API.visualAssets.find(a=>a.id===scene().items[0]?.icon)||selected;syncAll()
 }
-for(const field of ["lead","series","brand","footer","center"])$(field).oninput=()=>{scene().poster[field]=$(field).value;syncPreview()};
+for(const field of ["lead","series","brand","center"])$(field).oninput=()=>{scene().poster[field]=$(field).value;syncPreview()};
 $("title").oninput=()=>{scene().title=$("title").value;if(spec.scenes.length===1)spec.title=scene().title.replaceAll("\n"," ");syncPreview()};
 $("keywords").oninput=()=>{scene().poster.keywords=$("keywords").value.split(/[·、,，]/).map(x=>x.trim()).filter(Boolean);syncPreview()};
 $("addNode").onclick=()=>{scene().items.push({title:"新节点"});target=scene().items.length-1;renderNodes();syncPreview();renderAssets()};

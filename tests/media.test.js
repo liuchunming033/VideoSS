@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
 import {spawnSync} from 'node:child_process';import {Readable} from 'node:stream';
+import {createHash} from 'node:crypto';
 import {root} from '../scripts/bundle.js';import {seedRequest,parseSeedStream,synthesizeSeed} from '../src/tts/providers/seed-tts.js';
 import {cachedSeed,cacheKey} from '../src/tts/index.js';import {loadConfig,apiKey} from '../src/tts/config.js';
 import {wav,RATE,command,probe} from '../src/audio/ffmpeg.js';import {sceneCues,srt,vtt} from '../src/subtitles/cues.js';
@@ -64,6 +65,51 @@ test('external audio end-to-end normalizes local fixture WAV, aligns real sample
  assert.ok(fs.readFileSync(path.join(out,'preview.html'),'utf8').includes('narration.wav'));assert.ok(fs.readFileSync(path.join(out,'subtitles.srt'),'utf8').includes('今天'));
  const portable=JSON.parse(fs.readFileSync(path.join(out,'video-spec.json'),'utf8'));assert.ok(!portable.scenes[0].narration.audio);assert.equal(fs.readFileSync(path.join(out,'posters/cover-16x9.svg'),'utf8'),renderPoster(portable,{ratio:'16:9'}).svg);
  assert.notEqual(run(['produce','--spec',input,'--provider','external-audio','--out',out]).status,0);
+});
+test('an external-audio sample only needs audio for the picked scene, preserving the silent cover',{skip:!ff},t=>{
+ const dir=tmp(t),input=path.join(dir,'spec.json'),out=path.join(dir,'sample'),spec=structuredClone(demo);
+ spec.scenes[2].narration.audio='only.wav';fs.writeFileSync(input,JSON.stringify(spec));
+ fs.writeFileSync(path.join(dir,'only.wav'),wav(Buffer.alloc(RATE*3*2)));
+ const m=ok(run(['sample','--scene',spec.scenes[2].id,'--spec',input,'--provider','external-audio','--out',out]));
+ assert.equal(m.scope,'sample');assert.equal(m.sample.sceneId,spec.scenes[2].id);assert.equal(m.sample.index,2);
+ assert.equal(m.preview,'preview.html');assert.equal(m.audio,true);assert.equal(m.sceneCount,2);
+ const result=JSON.parse(fs.readFileSync(path.join(out,'timeline.json'),'utf8'));
+ assert.deepEqual(result.scenes.map(s=>s.actualAudioSeconds),[0,3]);
+ assert.equal(result.scenes[0].end,2);
+ const missing=run(['sample','--scene','unknown','--spec',input,'--provider','external-audio','--out',path.join(dir,'invalid')]);
+ assert.notEqual(missing.status,0);assert.match(missing.stderr,/narration.text/);
+});
+test('Seed online full production gates on an auditioned matching cached sample and reuses its audio',{skip:!ff},t=>{
+ const dir=tmp(t),input=path.join(dir,'spec.json'),cfg=path.join(dir,'config.json'),sample=path.join(dir,'sample'),out=path.join(dir,'full');
+ const spec=structuredClone(demo),settings={...seedConfig,voice:'test-voice',cacheDir:path.join(dir,'cache')};
+ fs.writeFileSync(input,JSON.stringify(spec));fs.writeFileSync(cfg,JSON.stringify({tts:settings}));
+ const fixture=path.join(dir,'fixture.mp3');command(config.video.ffmpeg,['-v','error','-f','lavfi','-i','sine=frequency=440:duration=2',fixture]);
+ const audio=fs.readFileSync(fixture),sha=b=>createHash('sha256').update(b).digest('hex');
+ const seed=(text,b=audio)=>{const dir=path.join(settings.cacheDir,cacheKey(settings,text));fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'audio.mp3'),b);fs.writeFileSync(path.join(dir,'meta.json'),JSON.stringify({sha256:sha(b),words:[]}));return dir};
+ const argv=['--spec',input,'--config',cfg,'--provider','seed-tts'];
+ const rejected=(args,message)=>{const r=run(args);assert.notEqual(r.status,0);assert.match(r.stderr,message);assert.ok(!fs.existsSync(out))};
+ rejected(['produce',...argv,'--allow-network','--out',out],/approved-sample/);
+ const text=spec.scenes[2].narration.text;
+ const sampleCache=seed(text);
+ const m=ok(run(['sample',...argv,'--scene',spec.scenes[2].id,'--out',sample]));
+ assert.equal(m.sample.cacheKey,cacheKey(settings,text));assert.equal(m.sample.audioSha256,sha(audio));assert.equal(m.sceneCount,2);
+ const approved=['produce',...argv,'--approved-sample',sample,'--out',out];
+ spec.scenes[2].narration.text=text+'修改';fs.writeFileSync(input,JSON.stringify(spec));
+ rejected([...approved,'--allow-network'],/no longer matches/);
+ spec.scenes[2].narration.text=text;fs.writeFileSync(input,JSON.stringify(spec));
+ fs.writeFileSync(cfg,JSON.stringify({tts:{...settings,speed:1.1}}));
+ rejected([...approved,'--allow-network'],/no longer matches/);
+ fs.writeFileSync(cfg,JSON.stringify({tts:settings}));
+ fs.renameSync(sampleCache,path.join(dir,'hidden-cache'));
+ rejected([...approved,'--allow-network'],/not in the verified cache/);
+ fs.renameSync(path.join(dir,'hidden-cache'),sampleCache);
+ seed(text,Buffer.concat([audio,Buffer.from([0])]));
+ rejected([...approved,'--allow-network'],/differs from the auditioned sample/);
+ for(const s of spec.scenes)seed(s.narration.text);
+ const merged=ok(run([...approved,'--allow-network'])); // All responses seeded locally; no cloud fixture call.
+ assert.equal(merged.scope,'full');assert.equal(merged.preview,'preview.html');
+ const timeline=JSON.parse(fs.readFileSync(path.join(out,'timeline.json'),'utf8'));
+ assert.equal(timeline.scenes.length,4);assert.ok(timeline.scenes.every(s=>s.cacheHit));
 });
 test('real FFmpeg mux of synthetic frame fixtures contains H264/AAC/mov_text streams (not HTML capture)',{skip:!ff},t=>{
  const dir=tmp(t),frames=6,frame=path.join(dir,'frame-');

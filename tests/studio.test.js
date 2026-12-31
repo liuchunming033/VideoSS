@@ -17,7 +17,7 @@ test('studio manifest is generated from five views and current registries',()=>{
  assert.deepEqual(manifest.counts,data.manifest.counts);
  assert.equal(manifest.version,release);
  assert.deepEqual(manifest.pages.map(p=>p.id),['cover','components','assets','guide','cases']);
- assert.deepEqual(manifest.counts,{covers:5,components:catalog.length,icons:visualAssets.length,tones:Object.keys(coverTones).length,cases:4});
+ assert.deepEqual(manifest.counts,{covers:5,components:catalog.length,icons:visualAssets.length,tones:Object.keys(coverTones).length,cases:6});
  for(const p of [...manifest.cases,...manifest.covers])assert.ok(fs.existsSync(path.join(root,'dist/library',p.source)));
  assert.equal(manifest.entry,'../standalone/index.html');
 });

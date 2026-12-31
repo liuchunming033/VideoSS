@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.0",
+  "title": "评测与证据 · 十一项动画组件预览",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "cover",
+      "component": "cover",
+      "template": "course",
+      "duration": 3,
+      "title": "评测与证据\n十一项动画组件",
+      "kicker": "春和 Studio · 组件库",
+      "subtitle": "从材料铺展、运行分岔到评分、盲测与复盘",
+      "poster": {
+        "series": "组件库 · 评测与证据",
+        "brand": "春和 Studio",
+        "aspectRatios": [
+          "16:9",
+          "3:4",
+          "9:16"
+        ]
+      },
+      "items": [
+        {
+          "title": "材料与轨迹"
+        },
+        {
+          "title": "证据与指标"
+        },
+        {
+          "title": "复盘与总结"
+        }
+      ]
+    },
+    {
+      "component": "document-journey",
+      "duration": 10,
+      "title": "从资料堆到讲解目录",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "页数来自每组输入，缩略页对应文档类别。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "任务设计",
+          "value": 32,
+          "text": "拆成任务、环境和验证三个部分。",
+          "icon": "software.spec"
+        },
+        {
+          "title": "判定方法",
+          "value": 24,
+          "icon": "quality.verification"
+        },
+        {
+          "title": "结果指标",
+          "value": 28,
+          "icon": "quality.metric"
+        },
+        {
+          "title": "错误复盘",
+          "value": 16,
+          "icon": "quality.feedback"
+        },
+        {
+          "title": "补充指南",
+          "value": 6,
+          "supplement": true,
+          "icon": "knowledge.repository"
+        }
+      ],
+      "focusIndex": 0,
+      "id": "document-journey"
+    },
+    {
+      "component": "branching-runs",
+      "duration": 10,
+      "title": "同一请求怎样走出不同结果",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "路径按运行划分，分岔节点说明结果为何不同。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "运行 A",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 0.6
+        },
+        {
+          "title": "运行 B",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "缺少授权"
+          ],
+          "status": "fail",
+          "enterAt": 2.2
+        },
+        {
+          "title": "运行 C",
+          "steps": [
+            "读取请求",
+            "查询超时",
+            "等待重试"
+          ],
+          "status": "pending",
+          "enterAt": 3.8
+        },
+        {
+          "title": "运行 D",
+          "steps": [
+            "读取请求",
+            "恢复连接",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 5.4
+        }
+      ],
+      "headline": "同一请求",
+      "id": "branching-runs"
+    },
+    {
+      "component": "evidence-trace",
+      "duration": 10,
+      "title": "把失败步骤连回原文证据",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "沿着高亮的证据和调用定位问题。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "读取请求",
+          "text": "用户要求在下午四点前完成同步。",
+          "detail": "这段原文提供了任务时限。",
+          "enterAt": 0.8
+        },
+        {
+          "title": "加载配置",
+          "text": "执行队列仍采用默认时区。",
+          "detail": "检查运行参数与请求的时区是否一致。",
+          "enterAt": 2.5
+        },
+        {
+          "title": "提交更新",
+          "text": "服务拒绝了已过期的更新。",
+          "detail": "此处是首次出现可观测失败的步骤。",
+          "enterAt": 4.3
+        }
+      ],
+      "id": "evidence-trace"
+    },
+    {
+      "component": "coverage-zoom",
+      "duration": 10,
+      "title": "测试通过后还有哪些漏测",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "条带宽度代表数量占比，纹理帮助阅读范围。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "回归通过",
+          "value": 142,
+          "status": "pass",
+          "enterAt": 0.7
+        },
+        {
+          "title": "已知失败",
+          "value": 8,
+          "status": "fail",
+          "enterAt": 1.8
+        },
+        {
+          "title": "未运行分支",
+          "value": 30,
+          "status": "pending",
+          "text": "旧格式解析路径尚未纳入本轮测试。",
+          "enterAt": 2.9
+        }
+      ],
+      "focusIndex": 2,
+      "id": "coverage-zoom"
+    },
+    {
+      "component": "run-metrics",
+      "duration": 10,
+      "title": "同一批运行结果的三种读法",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "矩阵保留原始结果，每种口径都从同一批数据计算。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "样本 A",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 B",
+          "results": [
+            "pass",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 C",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "fail"
+          ]
+        },
+        {
+          "title": "样本 D",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ]
+        }
+      ],
+      "id": "run-metrics"
+    },
+    {
+      "component": "trend-lines",
+      "duration": 10,
+      "title": "重试次数改变了哪种成功率",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "两条线使用相同刻度，样例数值仅用于演示。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "至少一次通过",
+          "samples": [
+            55,
+            72,
+            82,
+            90,
+            94
+          ],
+          "enterAt": 0.7
+        },
+        {
+          "title": "每次都通过",
+          "samples": [
+            55,
+            40,
+            30,
+            22,
+            16
+          ],
+          "enterAt": 2.7
+        }
+      ],
+      "axisLabels": [
+        "1 次",
+        "2 次",
+        "3 次",
+        "4 次",
+        "5 次"
+      ],
+      "id": "trend-lines"
+    },
+    {
+      "component": "mapping-fan-in",
+      "duration": 10,
+      "title": "不同输入如何归到同一类",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "归并后仍能沿连线找到每一条原始记录。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "华北一部",
+          "value": "北区",
+          "enterAt": 0.5
+        },
+        {
+          "title": "上海网点",
+          "value": "东区",
+          "enterAt": 1.5
+        },
+        {
+          "title": "华北二部",
+          "value": "北区",
+          "enterAt": 2.5
+        },
+        {
+          "title": "南京网点",
+          "value": "东区",
+          "enterAt": 3.5
+        },
+        {
+          "title": "海外站点",
+          "value": "境外",
+          "enterAt": 4.5
+        }
+      ],
+      "id": "mapping-fan-in"
+    },
+    {
+      "component": "judge-calibration",
+      "duration": 10,
+      "title": "让人工评审校准模型裁判",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "模型一致率的分母只包含人工达成共识的样本。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "样本 A",
+          "labels": [
+            "达标",
+            "达标",
+            "达标"
+          ],
+          "enterAt": 0.6
+        },
+        {
+          "title": "样本 B",
+          "labels": [
+            "未达标",
+            "未达标",
+            "达标"
+          ],
+          "enterAt": 1.9
+        },
+        {
+          "title": "样本 C",
+          "labels": [
+            "达标",
+            "未达标",
+            "达标"
+          ],
+          "enterAt": 3.2
+        },
+        {
+          "title": "样本 D",
+          "labels": [
+            "未达标",
+            "未达标",
+            "未达标"
+          ],
+          "enterAt": 4.5
+        }
+      ],
+      "id": "judge-calibration"
+    },
+    {
+      "component": "score-wiring",
+      "duration": 10,
+      "title": "哪些证据进入了总分",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "断开的评分路径保留在画面上，汇总只纳入有效输入。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "数据库状态",
+          "value": 100,
+          "included": true,
+          "enterAt": 0.6
+        },
+        {
+          "title": "用例断言",
+          "value": 50,
+          "included": true,
+          "enterAt": 2.1
+        },
+        {
+          "title": "对话记录",
+          "value": 90,
+          "included": false,
+          "enterAt": 3.6
+        }
+      ],
+      "id": "score-wiring"
+    },
+    {
+      "component": "holdout-reveal",
+      "duration": 10,
+      "title": "盲测只公开什么结果",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "保留集仍封存，只对外展示指定的汇总分。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "开发样本",
+          "value": 24,
+          "text": "开发阶段可查看样本和逐项结果。",
+          "icon": "software.test"
+        },
+        {
+          "title": "保留测试集",
+          "value": 12,
+          "score": 83.3,
+          "enterAt": 4.2,
+          "icon": "quality.gate"
+        }
+      ],
+      "id": "holdout-reveal"
+    },
+    {
+      "component": "recap-wall",
+      "duration": 10,
+      "title": "回到评测的三个关键问题",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "从结论拉回全局，再看各环节怎样衔接。",
+      "source": "原创演示 · 模拟材料与数据",
+      "items": [
+        {
+          "title": "任务 · 环境 · 验证",
+          "text": "定义成功，再检查成功。",
+          "icon": "quality.verification"
+        },
+        {
+          "title": "任务设计",
+          "text": "写清目标与约束。",
+          "icon": "software.spec"
+        },
+        {
+          "title": "记录执行",
+          "text": "保留可复核的轨迹。",
+          "icon": "agent.tool"
+        },
+        {
+          "title": "检查结果",
+          "text": "关注最终状态。",
+          "icon": "quality.gate"
+        },
+        {
+          "title": "比较指标",
+          "text": "明确每个统计口径。",
+          "icon": "quality.metric"
+        },
+        {
+          "title": "阅读异常",
+          "text": "找到首次出现问题的位置。",
+          "icon": "quality.defect"
+        },
+        {
+          "title": "复跑验证",
+          "text": "改一处，再测一轮。",
+          "icon": "quality.feedback"
+        }
+      ],
+      "focusIndex": 0,
+      "id": "recap-wall"
+    }
+  ]
+}

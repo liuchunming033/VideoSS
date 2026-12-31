@@ -12,16 +12,20 @@
       "duration": 4,
       "items": [
         {
-          "title": "知识"
+          "title": "知识",
+          "icon": "knowledge.repository"
         },
         {
-          "title": "执行"
+          "title": "执行",
+          "icon": "agent.tool"
         },
         {
-          "title": "控制"
+          "title": "控制",
+          "icon": "quality.gate"
         },
         {
-          "title": "验证"
+          "title": "验证",
+          "icon": "quality.verification"
         }
       ],
       "poster": {
@@ -35,7 +39,6 @@
           "控制",
           "验证"
         ],
-        "footer": "2027—2028",
         "center": "自主交付",
         "aspectRatios": [
           "3:4",

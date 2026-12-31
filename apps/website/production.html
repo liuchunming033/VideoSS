@@ -21,13 +21,13 @@
   </li>
   <li>
    <h2>把稿子交给 Agent</h2>
-   <p>把文章、讲稿或口播草稿连同提示词一起发给 Agent。已有录音、图片或风格参考，也可以一并提供。先确认口播稿和分镜，再看完整动画预览。</p>
-   <textarea id="va-draft-prompt" class="va-agent-prompt" aria-label="从稿件制作视频的提示词" rows="3" readonly>请用 VideoSS Skill，把我提供的稿子做成一段约 60 秒的技术解读。先根据稿件整理口播稿和逐场分镜，给我确认。确认后，选择合适的封面和场景组件，生成并校验 Video Spec，再给我完整的 HTML 动画预览。如果我提供了录音，请用它同步旁白和字幕。先给我预览，等我确认后再导出 MP4。</textarea>
+   <p>把文章、讲稿或口播草稿连同提示词一起发给 Agent。已有录音、图片或风格参考，也可以一并提供。先确认口播稿和分镜，再试听一段带实际画面的样片。</p>
+   <textarea id="va-draft-prompt" class="va-agent-prompt" aria-label="从稿件制作视频的提示词" rows="4" readonly>请用 VideoSS Skill，把我提供的稿子做成约 60 秒的技术解读。先给我口播稿和逐场分镜（逐场注明计划使用的动画组件名称和对应组件 ID），并确认配音来源。确认后生成并校验 Video Spec，先给我一段带画面的有声 HTML 样片。试听确认后，复用样段音频再生成整片有声 HTML 和字幕。云端合成须先征得我的授权。等我确认整片预览后再导出 MP4。</textarea>
    <div class="hero-actions va-copy-actions"><button class="btn secondary" type="button" data-va-copy="va-draft-prompt" hidden>复制制作提示词</button><span role="status"></span></div>
   </li>
   <li id="va-local-export">
    <h2>确认预览，在本地导出 MP4</h2>
-   <p>打开 Agent 给出的 HTML 预览，检查内容、画面和时长。如需修改，直接告诉 Agent；预览满意后，在同一个会话里发送这句话：</p>
+   <p>打开 Agent 给出的整片有声 HTML 预览，检查画面、旁白、字幕和节奏。预览满意后，在同一个会话里发送这句话：</p>
    <textarea id="va-export-prompt" class="va-agent-prompt va-export-prompt" aria-label="导出 MP4 的提示词" rows="2" readonly>预览已确认。请用 VideoSS Skill 检查本地导出环境，导出 MP4，并告诉我成片路径。</textarea>
    <div class="hero-actions va-copy-actions"><button class="btn secondary" type="button" data-va-copy="va-export-prompt" hidden>复制导出提示词</button><span role="status"></span></div>
    <p>本地导出需要 FFmpeg 和 Chromium。可以让 Agent 运行 <code>npm run video -- doctor</code> 检查。<a href="<!-- REPOSITORY_URL -->/blob/main/skills/videoss/references/audio-production.md">查看音视频环境与配置</a>。</p>

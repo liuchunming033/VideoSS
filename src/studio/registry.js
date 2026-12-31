@@ -11,7 +11,9 @@ export const studioCaseSources=Object.freeze([
  {id:'software3.0',file:'examples/software3.0.json'},
  {id:'semantic-visuals',file:'examples/semantic-visuals.json'},
  {id:'agent-engineering',file:'examples/agent-engineering.json'},
- {id:'all-components',file:'examples/all-components.json'}
+ {id:'all-components',file:'examples/all-components.json'},
+ {id:'engineering-motion',file:'examples/engineering-motion.json'},
+ {id:'evaluation-motion',file:'examples/evaluation-motion.json'}
 ]);
 export const studioPages=Object.freeze([
  {id:'cover',name:'封面创作'},

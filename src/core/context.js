@@ -16,5 +16,5 @@ export function createContext(spec,time){
    const html=typeof content==='function'?content(e.progress):content;
    return '<'+tag+' class="va-enter '+esc(cls)+'" data-va-index="'+e.index+'" data-va-at="'+e.at+'" style="'+e.style+'">'+html+'</'+tag+'>';
  }
- return {spec,time,events,enter};
+ return {spec,time,events,enter,cue:next};
 }
