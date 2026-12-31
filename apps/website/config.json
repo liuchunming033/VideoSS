@@ -1,0 +1,36 @@
+{
+  "brand": "春和 Studio",
+  "homeUrl": "https://liuchunming.cn/",
+  "siteUrl": "https://studio.liuchunming.cn/",
+  "coverNotes": {
+    "course": "课程与专题系列",
+    "concept": "定义与原理讲解",
+    "paper": "论文与白皮书解读",
+    "insight": "趋势与行业观察",
+    "engineering": "工程案例与方法"
+  },
+  "featuredIcons": [
+    "agent.agent",
+    "ai.model",
+    "knowledge.repository",
+    "quality.gate",
+    "relation.flow",
+    "software.architecture",
+    "infra.cloud",
+    "strategy.roadmap"
+  ],
+  "heroCovers": [
+    "course",
+    "paper",
+    "insight"
+  ],
+  "previewCovers": [
+    "concept",
+    "paper",
+    "engineering"
+  ],
+  "featuredCase": "software3.0",
+  "engineBrand": "VideoSS",
+  "engineFullName": "Video Spec System",
+  "brandPosition": "基于 VideoSS 构建的可视化创作工作台"
+}

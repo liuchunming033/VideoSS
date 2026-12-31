@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import {root} from './bundle.js';
-export const dir={library:path.join(root,'dist/library'),standalone:path.join(root,'dist/standalone')};
+export const dir={library:path.join(root,'dist/library'),standalone:path.join(root,'dist/standalone'),website:path.join(root,'dist/website')};
 export const release=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
 export const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 export const json=p=>JSON.parse(read(p));

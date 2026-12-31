@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "VideoSS unified visual asset engine and standalone workbench",
+  "description": "VideoSS unified visual asset engine and Chunhe Studio website",
   "engines": {
     "node": ">=20"
   },
@@ -16,6 +16,7 @@
     "build": "node scripts/build.js",
     "build:library": "node scripts/build.js library",
     "build:studio": "node scripts/build.js studio",
+    "build:website": "node scripts/build.js website",
     "dev": "node scripts/build.js && node scripts/serve.js",
     "serve": "node scripts/serve.js",
     "test": "node scripts/build.js && node --test tests/*.test.js",

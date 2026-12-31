@@ -2,7 +2,7 @@
 
 ## 未发布
 
-公用引擎、资产库及离线工作台由 VideoSS 继续维护。春和 Studio 品牌站迁至独立工程。
+春和 Studio 与 VideoSS 共用仓库和构建流程。品牌站静态产物输出至 Git 忽略的 `dist/website/`。
 
 ## v1.0.0
 

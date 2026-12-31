@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {spawn} from 'node:child_process';
+import {once} from 'node:events';
 import {root} from '../scripts/bundle.js';
 import {collectStudioData} from '../scripts/studio.js';
 import {designTokens} from '../src/studio/design.js';
@@ -41,25 +42,16 @@ test('built studio is self-contained with a valid browser script and all five vi
  assert.doesNotMatch(html,/<script\s+src=|<link[^>]+rel=["']stylesheet/);
  for(const page of ['workspace','componentView','guideView','casesView','assetTab'])assert.ok(html.includes('id="'+page+'"'));
 });
-test('preview serves the standalone studio and the asset library',async t=>{
- const start=async mode=>{
- const p=spawn(process.execPath,['scripts/serve.js',...mode],{cwd:root,env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
+test('unified dev server routes / to website and serves workspace and catalog',async t=>{
+ const p=spawn(process.execPath,['scripts/serve.js'],{cwd:root,env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
  t.after(()=>{p.kill()});
  let output='';const port=await new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>reject(Error('dev server startup timeout')),5000);
   p.stdout.on('data',buf=>{output+=buf;const match=output.match(/http:\/\/127\.0\.0\.1:(\d+)/);if(match){clearTimeout(timeout);resolve(match[1])}});
   p.once('error',err=>{clearTimeout(timeout);reject(err)});p.once('exit',code=>{clearTimeout(timeout);reject(Error('server exited '+code))});
  });
- return {p,base:'http://127.0.0.1:'+port};
- };
- const studio=await start([]);
- const home=await fetch(studio.base+'/');
- assert.equal(home.status,200);
- assert.equal(await home.text(),read('dist/standalone/index.html'));
- const library=await start(['library']);
- const catalog=await fetch(library.base+'/');
- assert.equal(catalog.status,200);
- assert.equal(await catalog.text(),read('dist/library/catalog.html'));
- const manifest=await fetch(library.base+'/studio-manifest.json');
- assert.deepEqual((await manifest.json()).counts,data.manifest.counts);
+ const home=await fetch('http://127.0.0.1:'+port+'/');assert.equal(home.status,200);assert.equal(await home.text(),read('dist/website/index.html'));
+ const legacy=await fetch('http://127.0.0.1:'+port+'/studio.html');assert.equal(legacy.status,200);
+ const manifest=await fetch('http://127.0.0.1:'+port+'/catalog/studio-manifest.json');assert.deepEqual((await manifest.json()).counts,data.manifest.counts);
+ p.kill();await once(p,'exit');
 });
