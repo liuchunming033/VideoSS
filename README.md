@@ -1,5 +1,7 @@
 # VideoSS · 全流程视频生产引擎
 
+<img src="docs/images/videoss-brand.svg" alt="春和 Studio 和 VideoSS Skill 通过 Video Spec 共用 VideoSS 生产引擎" width="380">
+
 **VideoSS — Video Spec System（视频规范驱动生产系统）**
 
 **一次内容策划，一份 Video Spec，同时生产封面与视频。**
