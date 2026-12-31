@@ -1,5 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {seedModel} from './providers/seed-tts.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const number=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
@@ -11,7 +12,11 @@ export function loadConfig(filename,provider){
  // Only explicit allow-listed settings are accepted (no credentials in JSON).
  for(const [group,allowed] of Object.entries(base))for(const key of Object.keys(config[group]))if(!Object.hasOwn(allowed,key))throw Error('Unknown config field: '+group+'.'+key);
  if(!['none','seed-tts','external-audio'].includes(t.provider))throw Error('Unknown TTS provider');
- if(t.model!=='doubao-seed-tts-3.0')throw Error('This adapter supports Seed TTS 3.0 only');
+ if(typeof t.model!=='string')throw Error('Invalid TTS model');
+ if(t.provider==='seed-tts'){
+  if(!t.model)t.model=seedModel;
+  if(t.model!==seedModel)throw Error('This adapter supports Seed TTS 3.0 only');
+ }
  if(typeof t.voice!=='string'||typeof t.language!=='string'||!t.language||typeof t.cacheDir!=='string'||!t.cacheDir)throw Error('Invalid TTS settings');
  if(!number(t.speed,.5,2)||!number(t.volume,.5,2)||!number(t.tailSeconds,0,5))throw Error('Invalid TTS speed/volume/tailSeconds');
  if(!Number.isInteger(v.width)||!Number.isInteger(v.height)||v.width<320||v.width>3840||v.width%2||v.height%2||v.width*9!==v.height*16)throw Error('Video resolution must be even 16:9 (320–3840 width)');

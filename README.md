@@ -27,7 +27,7 @@
 
    也可在本地配置指定 `video.browserExecutable`、Python、FFmpeg、FFprobe 路径。浏览器使用本地中文字体，建议安装适合 CJK 的字体。doctor 实际尝试启动 Chromium，不调用云端。
 
-3. Seed TTS 用户将 `config/local.example.json` 复制为 `config/local.json`，填写账号有权使用的 **Seed TTS 3.0 音色 ID**；将 `.env.example` 复制为 `.env`，填入自己的 `SEED_TTS_API_KEY`。环境变量优先于 .env。不要提交 key 或本地配置，不在网站前端读取 key。
+3. 仅在使用可选的 Seed TTS 时，将 `config/local.example.json` 复制为 `config/local.json`，填写有权使用的 Seed TTS 3.0 音色 ID，再在本地 `.env` 取消注释并填写 `SEED_TTS_API_KEY`，或直接设置同名环境变量。执行时使用 `--provider seed-tts`，也可将本地配置的 `tts.provider` 设为 `seed-tts`。环境变量优先于 `.env`。纯视觉和外部录音模式均无需配置密钥。
 
    本适配器依据火山引擎 [Seed TTS 3.0 HTTP 流式 API](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-http-streaming) 设计，采用 3.0 音色、固定官方 HTTPS 地址、JSONL 事件解析、MP3 片段拼接和可选字词对齐。**不混用 2.0 音色或接口。** 真实调用需用户账号、网络及授权。默认语种 auto；实际测试发现北京区域不接受 zh-CN，故避免设置未获支持的显式语种。
 
@@ -49,7 +49,7 @@ npm run video -- doctor
 npm run video -- produce --spec examples/narrated-demo.json --provider none --out outputs/visual
 
 # Seed TTS 3.0（显式授权传输脚本，可能产生费用）
-npm run video -- produce --spec examples/narrated-demo.json --config config/local.json --allow-network --out outputs/voiced
+npm run video -- produce --spec examples/narrated-demo.json --config config/local.json --provider seed-tts --allow-network --out outputs/voiced
 
 # 外部用户录音：在 Spec 各需配音的场景设置 narration.audio
 npm run video -- produce --spec projects/my-video.json --provider external-audio --out outputs/recorded

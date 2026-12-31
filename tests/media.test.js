@@ -7,13 +7,14 @@ import {alignScenes} from '../src/timeline/audio-sync.js';import {muxFrames} fro
 import {renderPoster} from '../src/index.js';
 const tmp=t=>{const p=fs.mkdtempSync(path.join(os.tmpdir(),'videoss-media-'));t.after(()=>fs.rmSync(p,{recursive:true,force:true}));return p};
 const config=loadConfig(undefined,'none'),demo=JSON.parse(fs.readFileSync(path.join(root,'examples/narrated-demo.json'),'utf8'));
+const seedConfig=loadConfig(undefined,'seed-tts').tts;
 const stream=events=>Readable.from([Buffer.from(events.map(x=>JSON.stringify(x)).join('\n')+'\n')]);
 const final={event:'final',is_final:true,reason:'TTS_STREAM_FINAL_REASON_CLOSED'};
 const ff=spawnSync(config.video.ffmpeg,['-version']).status===0&&spawnSync(config.video.ffprobe,['-version']).status===0;
 const run=(args)=>spawnSync(process.execPath,[path.join(root,'scripts/video.js'),...args],{cwd:root,encoding:'utf8'});
 const ok=r=>{assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout)};
 test('Seed 3.0 contract uses documented endpoint/key/voice fields and parses split JSONL events',async()=>{
- const t={...config.tts,voice:'voice/id'};
+ const t={...seedConfig,voice:'voice/id'};
  const req=seedRequest(t,'测试','not-a-real-key');assert.match(req.url,/voice%2Fid\/streaming$/);assert.equal(req.options.headers['X-Api-Key'],'not-a-real-key');assert.equal(JSON.parse(req.options.body).model_id,'doubao-seed-tts-3.0');
  assert.ok(JSON.parse(req.options.body).enable_subtitle);
  const raw=Buffer.from([{event:'ready'},{event:'audio',audio:Buffer.from('abc').toString('base64')},{event:'alignment',words:[{word:'测试',startTime:0,endTime:.9}]},{event:'audio',audio:Buffer.from('def').toString('base64')},final].map(x=>JSON.stringify(x)).join('\n')+'\n');
@@ -23,7 +24,7 @@ test('Seed 3.0 contract uses documented endpoint/key/voice fields and parses spl
  await assert.rejects(synthesizeSeed(t,'x','key',{fetchImpl:async()=>({ok:false,status:401})}),/401/);
 });
 test('Seed cache requires explicit network on miss and reuses verified response without key',async t=>{
- const dir=tmp(t),c={...config.tts,provider:'seed-tts',voice:'test-voice',cacheDir:dir};let calls=0;
+ const dir=tmp(t),c={...seedConfig,voice:'test-voice',cacheDir:dir};let calls=0;
  const fetchImpl=async()=>{calls++;return {ok:true,body:stream([{event:'audio',audio:'YWJj'},final])}};
  await assert.rejects(cachedSeed(c,'文本','fake',{fetchImpl}),/allow-network/);assert.equal(calls,0);
  const first=await cachedSeed(c,'文本','fake',{allowNetwork:true,fetchImpl});assert.equal(first.cacheHit,false);assert.equal(calls,1);
@@ -34,6 +35,13 @@ test('configuration local secret file is data, environment overrides, invalid JS
  const dir=tmp(t),env=path.join(dir,'.env'),file=path.join(dir,'config.json');
  fs.writeFileSync(env,'SEED_TTS_API_KEY="example-key"\n');assert.equal(apiKey({},env),'example-key');assert.equal(apiKey({SEED_TTS_API_KEY:' override '},env),'override');
  fs.writeFileSync(file,JSON.stringify({tts:{provider:'seed-tts',apiKey:'bad'}}));assert.throws(()=>loadConfig(file),/Unknown config field/);
+ fs.writeFileSync(file,JSON.stringify({}));
+ assert.equal(loadConfig(file).tts.model,'');
+ assert.equal(loadConfig(file,'external-audio').tts.model,'');
+ assert.equal(loadConfig(file,'seed-tts').tts.model,'doubao-seed-tts-3.0');
+ fs.writeFileSync(file,JSON.stringify({tts:{model:'custom-model'}}));
+ assert.equal(loadConfig(file,'external-audio').tts.model,'custom-model');
+ assert.throws(()=>loadConfig(file,'seed-tts'),/Seed TTS 3\.0 only/);
 });
 test('timeline uses measured audio and integral frames/samples; timestamps shifted by cumulative starts',()=>{
  const data=structuredClone(demo);const clips=[{pcm:Buffer.alloc(3.123*RATE*2|0),mode:'provider-timestamps',cues:[{text:'一',start:0,end:1}]},null,{pcm:Buffer.alloc(2.5*RATE*2),mode:'estimated-by-text-weight',cues:[{text:'二',start:0,end:2.5}]},null];

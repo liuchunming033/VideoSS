@@ -56,7 +56,7 @@ npm run agent -- info
 - 将口播写入每个需要配音的场景 `narration.text`。如用户提供录音，使用 `narration.audio` 指向相对 Spec 文件的本地音频，可附相对秒数 cues；不需要配音的场景省略 narration。
 - 先运行 `npm run video -- doctor`，读取 [音视频生产](references/audio-production.md)。缺 API Key、授权音色或浏览器时直接报告，不要代用户安装、替换服务、伪造成功。
 - Seed TTS 仅在用户明确允许向云端传输文本及可能产生费用时使用 `--allow-network`；默认 provider=none。
-- `npm run video -- produce --spec projects/my-video/video-spec.json --out outputs/media --config config/local.json --allow-network` 生成媒体准备产物；只有真实浏览器、FFmpeg 可用且用户需要 MP4 时加 `--mp4`，或随后用 export。
+- `npm run video -- produce --spec projects/my-video/video-spec.json --out outputs/media --config config/local.json --provider seed-tts --allow-network` 生成媒体准备产物；只有真实浏览器、FFmpeg 可用且用户需要 MP4 时加 `--mp4`，或随后用 export。
 - 实际音频时长驱动正文时间轴，字幕优先使用服务端字词时间戳；缺时间戳时标注 estimated，不伪称精确对齐。配音与视觉都必须听看验收。
 
 ## 资产与代码边界

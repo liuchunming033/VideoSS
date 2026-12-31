@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+export const seedModel='doubao-seed-tts-3.0';
 const endpoint='https://voice.cn-beijing.volces.com/api/v3/text-to-speech/';
 export function seedRequest(config,text,key){
  if(!key)throw Error('Missing SEED_TTS_API_KEY (.env or process environment)');

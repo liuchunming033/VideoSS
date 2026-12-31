@@ -15,7 +15,7 @@
 参考 examples/narrated-demo.json。不要直接交付演示文本。执行：
 
 ```bash
-npm run video -- produce --spec projects/video-spec.json --config config/local.json --out outputs/voiced --allow-network
+npm run video -- produce --spec projects/video-spec.json --config config/local.json --provider seed-tts --out outputs/voiced --allow-network
 npm run video -- export --project outputs/voiced --out outputs/voiced-mp4
 ```
 

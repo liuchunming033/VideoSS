@@ -1,4 +1,4 @@
 {
-  "tts": {"provider":"none","model":"doubao-seed-tts-3.0","voice":"","language":"auto","speed":1,"volume":1,"cacheDir":".videoss-cache/tts","tailSeconds":0.25},
+  "tts": {"provider":"none","model":"","voice":"","language":"auto","speed":1,"volume":1,"cacheDir":".videoss-cache/tts","tailSeconds":0.25},
   "video":{"width":1920,"height":1080,"ffmpeg":"ffmpeg","ffprobe":"ffprobe","python":"python3","browserExecutable":""}
 }
