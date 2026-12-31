@@ -5,7 +5,18 @@ test('asset registry is the single source behind website and library specs, cove
  const data=collectStudioData(),lib=json(dir.library,'studio-manifest.json'),web=json(dir.website,'catalog/studio-manifest.json');
  assert.deepEqual(web.counts,lib.counts);assert.deepEqual(lib.counts,data.manifest.counts);
  for(const c of web.covers){const l=lib.covers.find(x=>x.id===c.id);assert.deepEqual(json(dir.website,c.source),data.presets[c.id]);assert.deepEqual(read(dir.website,c.source),read(dir.library,l.source));assert.deepEqual(read(dir.website,c.preview),read(dir.library,l.preview));assert.equal(read(dir.website,c.preview).toString(),renderPoster(data.presets[c.id],{ratio:'3:4'}).svg);assert.deepEqual(read(dir.website,c.reference),read(dir.library,l.reference))}
- for(const c of web.cases){const l=lib.cases.find(x=>x.id===c.id);assert.deepEqual(read(dir.website,c.source),read(dir.library,l.source));for(const field of ['player','storyboard','preview'])if(c[field])assert.deepEqual(read(dir.website,c[field]),read(dir.library,l[field]))}
+ for(const c of web.cases){
+  const l=lib.cases.find(x=>x.id===c.id);
+  assert.deepEqual(read(dir.website,c.source),read(dir.library,l.source));
+  if(c.preview)assert.deepEqual(read(dir.website,c.preview),read(dir.library,l.preview));
+  for(const field of ['player','storyboard']){
+   const unwrapped=read(dir.website,c[field]).toString()
+    .replace('<link rel="stylesheet" href="../assets/chrome.css">','')
+    .replace(/<header class="va-site-header">[\s\S]*?<\/header>/,'')
+    .replace(/<footer class="va-site-footer">[\s\S]*?<\/footer>/,'');
+   assert.equal(unwrapped,read(dir.library,l[field]).toString());
+  }
+ }
  for(const tone of Object.keys(coverTones))for(const icon of visualAssets)assert.deepEqual(read(dir.website,'catalog/icons/'+tone+'/'+icon.id+'.svg'),read(dir.library,'icons/'+tone+'/'+icon.id+'.svg'));
  for(const field of ['designTokens','componentCatalog','visualCatalog','schema','atlas'])assert.deepEqual(read(dir.website,web[field]),read(dir.library,lib[field]));
  assert.match(read(dir.website,'index.html').toString(),new RegExp('<strong>'+String(web.counts.icons).padStart(2,'0')+'</strong>'));

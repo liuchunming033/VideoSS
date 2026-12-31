@@ -43,7 +43,10 @@ function syncAll(){syncFields();renderTemplates();renderTones();renderNodes();re
 function setView(v){
  if(view==="components")componentPause();if(view==="cases")casePause();if(view==="guide")guideRun++;
  view=v;if(typeof location!=="undefined"&&location.hash!=="#"+v)location.hash=v;$("workspace").hidden=!["cover","assets"].includes(v);$("componentView").hidden=v!=="components";$("guideView").hidden=v!=="guide";$("casesView").hidden=v!=="cases";$("coverActions").hidden=v!=="cover";$("workspace").classList.toggle("full-library",v==="assets");
- for(const [key,id] of Object.entries({cover:"coverTab",components:"componentTab",assets:"assetTab",guide:"guideTab",cases:"casesTab"}))$(id).classList.toggle("active",v===key);
+ for(const [key,id] of Object.entries({cover:"coverTab",components:"componentTab",assets:"assetTab",guide:"guideTab",cases:"casesTab"})){
+  const tab=$(id);tab.classList.toggle("active",v===key);
+  if(tab.tagName==="A")tab.setAttribute("aria-current",v===key?"page":"false");
+ }
  if(v==="components"){componentMenu();componentConfigure(false)}
  else if(v==="guide"){guideRender();guideMotionAll()}
  else if(v==="cases"){caseRenderList();caseFrame(caseTime);caseScale()}

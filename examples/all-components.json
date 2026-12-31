@@ -81,15 +81,18 @@
       "items": [
         {
           "title": "Retrieve",
-          "text": "寻找相关证据"
+          "text": "寻找相关证据",
+          "icon": "ai.search"
         },
         {
           "title": "Rerank",
-          "text": "按相关性重排"
+          "text": "按相关性重排",
+          "icon": "quality.evaluation"
         },
         {
           "title": "Generate",
-          "text": "基于证据生成回答"
+          "text": "基于证据生成回答",
+          "icon": "ai.inference"
         }
       ],
       "id": "scene-4"
@@ -123,19 +126,23 @@
       "items": [
         {
           "title": "理解",
-          "text": "读取 Spec"
+          "text": "读取 Spec",
+          "icon": "software.spec"
         },
         {
           "title": "计划",
-          "text": "拆解任务"
+          "text": "拆解任务",
+          "icon": "agent.planner"
         },
         {
           "title": "执行",
-          "text": "调用工具"
+          "text": "调用工具",
+          "icon": "agent.tool"
         },
         {
           "title": "验证",
-          "text": "运行测试"
+          "text": "运行测试",
+          "icon": "software.test"
         }
       ],
       "id": "scene-6"
@@ -150,15 +157,18 @@
       "items": [
         {
           "title": "任务入口",
-          "text": "Intent · Spec"
+          "text": "Intent · Spec",
+          "icon": "software.intent"
         },
         {
           "title": "编排与调度",
-          "text": "Planner · Context · Policy"
+          "text": "Planner · Context · Policy",
+          "icon": "agent.orchestrator"
         },
         {
           "title": "执行与验证",
-          "text": "Tools · Sandbox · Evals"
+          "text": "Tools · Sandbox · Evals",
+          "icon": "agent.tool"
         }
       ],
       "id": "scene-7"

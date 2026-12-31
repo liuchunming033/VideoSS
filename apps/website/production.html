@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>制作视频 · 春和 Studio</title>
+ <link rel="icon" href="assets/favicon.svg">
+ <!-- SITE_STYLE --><link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!-- SITE_HEADER -->
+<main class="shell doc-page va-production">
+ <h1>从稿子到 MP4</h1>
+ <p class="va-production-note"><strong>把稿子交给本地 Coding Agent，用 VideoSS Skill 做成视频。</strong> 你在这里复制制作提示词，在本地 Agent 里确认分镜、预览画面并导出 MP4。</p>
+ <ol class="va-production-steps">
+  <li>
+   <h2>安装 VideoSS Skill</h2>
+   <p>在电脑上打开你的 Coding Agent，把这句提示词发给它。</p>
+   <textarea id="va-install-prompt" class="va-agent-prompt va-install-prompt" aria-label="安装 Skill 的提示词" rows="2" readonly>安装这个 Skill：<!-- REPOSITORY_URL -->/tree/main/skills/videoss</textarea>
+   <div class="hero-actions va-copy-actions"><button class="btn secondary" type="button" data-va-copy="va-install-prompt" hidden>复制安装提示词</button><span role="status"></span></div>
+  </li>
+  <li>
+   <h2>把稿子交给 Agent</h2>
+   <p>把文章、讲稿或口播草稿连同提示词一起发给 Agent。已有录音、图片或风格参考，也可以一并提供。先确认口播稿和分镜，再看完整动画预览。</p>
+   <textarea id="va-draft-prompt" class="va-agent-prompt" aria-label="从稿件制作视频的提示词" rows="3" readonly>请用 VideoSS Skill，把我提供的稿子做成一段约 60 秒的技术解读。先根据稿件整理口播稿和逐场分镜，给我确认。确认后，选择合适的封面和场景组件，生成并校验 Video Spec，再给我完整的 HTML 动画预览。如果我提供了录音，请用它同步旁白和字幕。先给我预览，等我确认后再导出 MP4。</textarea>
+   <div class="hero-actions va-copy-actions"><button class="btn secondary" type="button" data-va-copy="va-draft-prompt" hidden>复制制作提示词</button><span role="status"></span></div>
+  </li>
+  <li id="va-local-export">
+   <h2>确认预览，在本地导出 MP4</h2>
+   <p>打开 Agent 给出的 HTML 预览，检查内容、画面和时长。如需修改，直接告诉 Agent；预览满意后，在同一个会话里发送这句话：</p>
+   <textarea id="va-export-prompt" class="va-agent-prompt va-export-prompt" aria-label="导出 MP4 的提示词" rows="2" readonly>预览已确认。请用 VideoSS Skill 检查本地导出环境，导出 MP4，并告诉我成片路径。</textarea>
+   <div class="hero-actions va-copy-actions"><button class="btn secondary" type="button" data-va-copy="va-export-prompt" hidden>复制导出提示词</button><span role="status"></span></div>
+   <p>本地导出需要 FFmpeg 和 Chromium。可以让 Agent 运行 <code>npm run video -- doctor</code> 检查。<a href="<!-- REPOSITORY_URL -->/blob/main/skills/videoss/references/audio-production.md">查看音视频环境与配置</a>。</p>
+  </li>
+ </ol>
+ <aside class="va-guide-extra"><p>已有 Video Spec？把 JSON 文件和想调整的地方一起发给本地 Agent。想先看效果？<a href="studio.html#cases">浏览视频案例</a>。</p></aside>
+</main>
+<!-- SITE_FOOTER -->
+<script>
+ for (const button of document.querySelectorAll('[data-va-copy]')) {
+  const field = document.getElementById(button.dataset.vaCopy);
+  const status = button.nextElementSibling;
+  button.hidden = false;
+  button.onclick = async () => {
+   try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = '已复制，可以粘贴到 Agent。';
+   } catch {
+    field.focus();
+    field.select();
+    status.textContent = '已选中提示词，请手动复制。';
+   }
+  };
+ }
+</script>
+</body>
+</html>
