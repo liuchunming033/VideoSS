@@ -1,0 +1,14 @@
+{
+  "title": "春和 Studio · VideoSS 可视化创作工作台",
+  "description": "基于 VideoSS（Video Spec System）构建的可视化创作工作台：统一封面模板、基础动画组件、技术语义图标、视觉规范和视频案例。支持 Video Spec 同源生产。",
+  "url": "https://studio.liuchunming.cn/",
+  "image": "https://studio.liuchunming.cn/assets/covers/paper.svg",
+  "tags": [
+    "VideoSS",
+    "AI 内容创作",
+    "视觉资产",
+    "动画工作台"
+  ],
+  "status": "已上线",
+  "channel": "作品"
+}

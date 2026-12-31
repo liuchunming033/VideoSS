@@ -1,0 +1,2 @@
+# Optional HTML frame capture only; base VideoSS has no Python dependencies.
+playwright>=1.49,<2

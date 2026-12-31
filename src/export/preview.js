@@ -1,0 +1,5 @@
+import {safeJson} from '../../scripts/bundle.js';
+export function makeAudioPreview(player,cues){
+ // Same embedded engine as the visual player. Audio element is the master clock.
+ return player.replace('</main>','<audio id="narration" src="narration.wav" controls preload="metadata" style="width:100%"></audio><p id="caption" style="text-align:center;min-height:2em"></p></main>').replace('</html>','<script>const cueList='+safeJson(cues)+';const au=document.getElementById("narration");document.querySelector(".controls").hidden=true;document.querySelector(".controls").style.display="none";function syncAudio(){const t=au.currentTime;window.VideoAssets.seek(t);const c=cueList.find(c=>t>=c.start&&t<c.end);document.getElementById("caption").textContent=c?c.text:"";if(!au.paused)requestAnimationFrame(syncAudio)}au.addEventListener("play",syncAudio);au.addEventListener("seeked",()=>{if(au.paused)syncAudio()});au.addEventListener("pause",syncAudio);au.addEventListener("ended",syncAudio);</script></html>');
+}

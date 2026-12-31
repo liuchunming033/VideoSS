@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 工程实战",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "engineering",
+      "title": "自主软件交付\n如何落地？",
+      "duration": 4,
+      "items": [
+        {
+          "title": "知识注入"
+        },
+        {
+          "title": "Agent执行"
+        },
+        {
+          "title": "独立验证"
+        },
+        {
+          "title": "运营改进"
+        }
+      ],
+      "poster": {
+        "tone": "engineering",
+        "series": "工程实战",
+        "brand": "AI 工程笔记",
+        "lead": "以 AI Native 软件工厂为目标",
+        "keywords": [
+          "知识注入",
+          "Agent 执行",
+          "独立验证"
+        ],
+        "footer": "2027—2028",
+        "center": "生产单元",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    }
+  ]
+}

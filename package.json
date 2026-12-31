@@ -1,0 +1,32 @@
+{
+  "name": "@local/videoss",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "VideoSS unified visual asset engine and Chunhe Studio website",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/style.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:library": "node scripts/build.js library",
+    "build:studio": "node scripts/build.js studio",
+    "build:website": "node scripts/build.js website",
+    "dev": "node scripts/build.js && node scripts/serve.js",
+    "serve": "node scripts/serve.js",
+    "test": "node scripts/build.js && node --test tests/*.test.js",
+    "test:built": "node --test tests/*.test.js",
+    "render": "node scripts/export.js",
+    "poster": "node scripts/poster.js",
+    "package": "node scripts/package.js",
+    "agent": "node scripts/agent.js",
+    "skill:install": "node scripts/install-skill.js",
+    "skill:check": "node --test tests/skill.test.js",
+    "video": "node scripts/video.js"
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.0",
+  "title": "18 个组件展示",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "component": "cover",
+      "duration": 6,
+      "title": "让 Agent 真正跑起来",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "从工具调用走向可靠执行",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务"
+        },
+        {
+          "title": "工具"
+        },
+        {
+          "title": "验证"
+        }
+      ],
+      "headline": "AGENT ENGINEERING",
+      "id": "scene-1"
+    },
+    {
+      "component": "hook",
+      "duration": 10,
+      "title": "为什么 Agent 不能只依赖模型？",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "可靠性来自模型与工程机制的协同。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "模型能力",
+          "text": "理解任务、生成候选方案"
+        },
+        {
+          "title": "工程能力",
+          "text": "执行、状态管理和反馈"
+        }
+      ],
+      "id": "scene-2"
+    },
+    {
+      "component": "agenda",
+      "duration": 10,
+      "title": "今天讲清四个问题",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "检索",
+          "text": "获取任务相关知识"
+        },
+        {
+          "title": "工具",
+          "text": "执行外部操作"
+        },
+        {
+          "title": "记忆",
+          "text": "维持长期上下文"
+        },
+        {
+          "title": "验证",
+          "text": "检查结果"
+        }
+      ],
+      "id": "scene-3"
+    },
+    {
+      "component": "cards",
+      "duration": 10,
+      "title": "RAG 的三个关键步骤",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "Retrieve",
+          "text": "寻找相关证据"
+        },
+        {
+          "title": "Rerank",
+          "text": "按相关性重排"
+        },
+        {
+          "title": "Generate",
+          "text": "基于证据生成回答"
+        }
+      ],
+      "id": "scene-4"
+    },
+    {
+      "component": "compare",
+      "duration": 10,
+      "title": "从直接回答到检索增强",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "直接生成",
+          "text": "问题 → 模型 → 回答"
+        },
+        {
+          "title": "检索增强",
+          "text": "问题 → 检索 → 上下文 → 回答"
+        }
+      ],
+      "id": "scene-5"
+    },
+    {
+      "component": "flow",
+      "duration": 10,
+      "title": "一个 Coding Agent 如何执行任务",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "理解",
+          "text": "读取 Spec"
+        },
+        {
+          "title": "计划",
+          "text": "拆解任务"
+        },
+        {
+          "title": "执行",
+          "text": "调用工具"
+        },
+        {
+          "title": "验证",
+          "text": "运行测试"
+        }
+      ],
+      "id": "scene-6"
+    },
+    {
+      "component": "architecture",
+      "duration": 10,
+      "title": "Agent Harness 的核心层级",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务入口",
+          "text": "Intent · Spec"
+        },
+        {
+          "title": "编排与调度",
+          "text": "Planner · Context · Policy"
+        },
+        {
+          "title": "执行与验证",
+          "text": "Tools · Sandbox · Evals"
+        }
+      ],
+      "id": "scene-7"
+    },
+    {
+      "component": "loop",
+      "duration": 10,
+      "title": "执行—观察—修正闭环",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "01 计划",
+          "text": "确定下一步"
+        },
+        {
+          "title": "02 行动",
+          "text": "调用工具"
+        },
+        {
+          "title": "03 观察",
+          "text": "获取结果"
+        },
+        {
+          "title": "04 修正",
+          "text": "更新状态"
+        },
+        {
+          "title": "05 复核",
+          "text": "验收目标"
+        },
+        {
+          "title": "06 完成",
+          "text": "返回证据"
+        }
+      ],
+      "id": "scene-8"
+    },
+    {
+      "component": "mapping",
+      "duration": 10,
+      "title": "工程资产如何支持验证",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "spec.md",
+          "text": "验收标准"
+        },
+        {
+          "title": "tests/",
+          "text": "验证规则"
+        },
+        {
+          "title": "evidence.json",
+          "text": "执行证据"
+        }
+      ],
+      "id": "scene-9"
+    },
+    {
+      "component": "tree",
+      "duration": 10,
+      "title": "一个可验证的 Agent 项目",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "agent/"
+        },
+        {
+          "title": "├── spec.md"
+        },
+        {
+          "title": "├── tools/"
+        },
+        {
+          "title": "├── tests/"
+        },
+        {
+          "title": "└── evidence.json"
+        }
+      ],
+      "id": "scene-10"
+    },
+    {
+      "component": "code",
+      "duration": 10,
+      "title": "定义一个可执行的验收条件",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "def verify(result):\n    assert result.status == 'success'\n    assert result.evidence is not None\n    return True",
+          "text": "断言目标状态与证据均满足要求。"
+        }
+      ],
+      "id": "scene-11"
+    },
+    {
+      "component": "trace",
+      "duration": 10,
+      "title": "Agent 执行过程",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "Search",
+          "text": "找到相关文档"
+        },
+        {
+          "title": "Read",
+          "text": "提取验收标准"
+        },
+        {
+          "title": "Test",
+          "text": "验证产物"
+        }
+      ],
+      "id": "scene-12"
+    },
+    {
+      "component": "metric",
+      "duration": 10,
+      "title": "如何衡量 Agent 表现",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务成功率",
+          "value": 82,
+          "text": "示例数据 · %"
+        },
+        {
+          "title": "验证覆盖率",
+          "value": 95,
+          "text": "示例数据 · %"
+        }
+      ],
+      "id": "scene-13"
+    },
+    {
+      "component": "bars",
+      "duration": 10,
+      "title": "不同验证策略的示意对比",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "所有数据仅用于展示组件能力，不代表实际实验结果。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "规则检查",
+          "value": 62
+        },
+        {
+          "title": "自动测试",
+          "value": 78
+        },
+        {
+          "title": "组合验证",
+          "value": 91
+        }
+      ],
+      "id": "scene-14"
+    },
+    {
+      "component": "chart",
+      "duration": 10,
+      "title": "任务通过率示例",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "示例数据，不代表真实评测结果。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "基线",
+          "value": 52
+        },
+        {
+          "title": "检索",
+          "value": 70
+        },
+        {
+          "title": "工具",
+          "value": 81
+        },
+        {
+          "title": "验证",
+          "value": 93
+        }
+      ],
+      "id": "scene-15"
+    },
+    {
+      "component": "paper",
+      "duration": 10,
+      "title": "从实验结论回到工程实践",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "示意证据卡 · 未引用真实研究",
+      "items": [
+        {
+          "title": "研究结论",
+          "text": "评测应该关注任务是否真正完成，而非答案看起来是否合理。"
+        },
+        {
+          "title": "证据位",
+          "text": "这里可以替换为合法使用的论文图表或报告摘录。"
+        }
+      ],
+      "id": "scene-16"
+    },
+    {
+      "component": "table",
+      "duration": 10,
+      "title": "Agent 工程关键能力速查",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "知识检索与状态管理",
+          "value": "相关性 / 充分性"
+        },
+        {
+          "title": "执行",
+          "text": "工具调用与权限控制",
+          "value": "任务成功率"
+        },
+        {
+          "title": "验证",
+          "text": "测试、断言与证据",
+          "value": "误判率 / 覆盖率"
+        }
+      ],
+      "id": "scene-17"
+    },
+    {
+      "component": "takeaway",
+      "duration": 10,
+      "title": "工程实践的三个关键动作",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "定义目标",
+          "text": "Spec 明确验收边界"
+        },
+        {
+          "title": "控制执行",
+          "text": "工具调用可追踪"
+        },
+        {
+          "title": "自动验证",
+          "text": "用真实证据确认结果"
+        }
+      ],
+      "id": "scene-18"
+    }
+  ]
+}

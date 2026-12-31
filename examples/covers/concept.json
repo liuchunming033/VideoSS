@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 技术概念",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "concept",
+      "title": "什么是\n软件黑灯工厂",
+      "duration": 4,
+      "items": [
+        {
+          "title": "知识"
+        },
+        {
+          "title": "执行"
+        },
+        {
+          "title": "控制"
+        },
+        {
+          "title": "验证"
+        }
+      ],
+      "poster": {
+        "tone": "engineering",
+        "series": "技术概念",
+        "brand": "AI 工程笔记",
+        "lead": "Software 3.0 的最终愿景",
+        "keywords": [
+          "知识",
+          "执行",
+          "控制",
+          "验证"
+        ],
+        "footer": "2027—2028",
+        "center": "自主交付",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    }
+  ]
+}

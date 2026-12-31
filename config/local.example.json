@@ -1,0 +1,4 @@
+{
+  "tts": {"provider":"seed-tts","model":"doubao-seed-tts-3.0","voice":"YOUR_VOICE_ID","language":"auto","speed":1,"volume":1,"cacheDir":".videoss-cache/tts","tailSeconds":0.25},
+  "video":{"width":1920,"height":1080}
+}

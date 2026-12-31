@@ -1,0 +1,4 @@
+interface:
+  display_name: "VideoSS 技术视觉创作"
+  short_description: "Create technical videos, narration, covers and storyboards"
+  default_prompt: "使用 $videoss 将我的技术文稿制作成统一封面、分镜和 HTML 动画，复用现有视觉资产并执行校验。"

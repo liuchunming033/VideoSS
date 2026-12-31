@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 行业研究",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "insight",
+      "title": "软件生产方式\n正在重构",
+      "duration": 4,
+      "items": [
+        {
+          "title": "2026 基线",
+          "icon": "strategy.milestone"
+        },
+        {
+          "title": "2027 重构",
+          "icon": "software.architecture"
+        },
+        {
+          "title": "2028 自主",
+          "icon": "strategy.factory"
+        }
+      ],
+      "poster": {
+        "tone": "insight",
+        "series": "行业研究",
+        "brand": "AI 工程笔记",
+        "lead": "Software 3.0 · 2027—2028",
+        "keywords": [
+          "自主交付",
+          "产线重构",
+          "黑灯工厂"
+        ],
+        "footer": "2027—2028",
+        "center": "",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    },
+    {
+      "id": "scene-001",
+      "component": "hook",
+      "title": "从 AI 辅助研发走向自主软件交付",
+      "duration": 8,
+      "items": [
+        {
+          "title": "过去",
+          "text": "人工串联工程活动",
+          "icon": "agent.tool"
+        },
+        {
+          "title": "未来",
+          "text": "Agent Team 执行，确定性流程控制与验证",
+          "icon": "agent.team"
+        }
+      ]
+    },
+    {
+      "id": "scene-002",
+      "component": "architecture",
+      "title": "AI Native Software Factory 四个工作平面",
+      "duration": 10,
+      "items": [
+        {
+          "title": "Knowledge Plane",
+          "text": "Context OS · 工程知识 · Skills",
+          "icon": "knowledge.repository"
+        },
+        {
+          "title": "Execution Plane",
+          "text": "Agent Team · Harness",
+          "icon": "agent.agent"
+        },
+        {
+          "title": "Control Plane",
+          "text": "状态机 · 权限 · 安全门禁",
+          "icon": "quality.gate"
+        },
+        {
+          "title": "Verification Plane",
+          "text": "独立验证 · Evals · 质量证据",
+          "icon": "quality.verification"
+        }
+      ]
+    },
+    {
+      "id": "scene-003",
+      "component": "flow",
+      "title": "2026—2028 演进路径",
+      "duration": 10,
+      "items": [
+        {
+          "title": "2026 能力基线",
+          "text": "验证 Agent 研发可行性",
+          "icon": "strategy.milestone"
+        },
+        {
+          "title": "2027 体系重构",
+          "text": "工程知识、生产流程与控制",
+          "icon": "relation.flow"
+        },
+        {
+          "title": "2028 自主运行",
+          "text": "黑灯、暗灯、亮灯分级",
+          "icon": "strategy.factory"
+        }
+      ]
+    },
+    {
+      "id": "scene-004",
+      "component": "takeaway",
+      "title": "自主交付的关键能力",
+      "duration": 7,
+      "items": [
+        {
+          "title": "知识治理",
+          "text": "组织级工程资产",
+          "icon": "knowledge.lifecycle"
+        },
+        {
+          "title": "流程重构",
+          "text": "端到端生产单元",
+          "icon": "relation.flow"
+        },
+        {
+          "title": "工程运营",
+          "text": "持续验证与优化",
+          "icon": "quality.evaluation"
+        }
+      ]
+    }
+  ]
+}

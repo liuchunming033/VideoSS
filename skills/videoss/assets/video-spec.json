@@ -1,0 +1,12 @@
+{
+  "schemaVersion":"1.0",
+  "title":"技术解读示例：如何让 Agent 的结果可验证",
+  "theme":"editorial",
+  "fps":30,
+  "scenes":[
+    {"id":"scene-000","component":"cover","template":"engineering","title":"让 Agent 的结果\n可以被验证","duration":4,"items":[{"title":"目标","icon":"strategy.goal"},{"title":"执行","icon":"agent.agent"},{"title":"验证","icon":"quality.verification"},{"title":"反馈","icon":"quality.feedback"}],"poster":{"series":"工程实践","brand":"AI 工程笔记","lead":"技术解读演示 · 方法示意","tone":"engineering","keywords":["目标","执行","验证","反馈"],"center":"可靠交付","aspectRatios":["3:4","9:16","16:9"]}},
+    {"id":"scene-001","component":"hook","title":"完成任务不等于完成验收","duration":6,"items":[{"title":"执行","text":"Agent 产出待检查的结果"},{"title":"验收","text":"根据约定标准判断是否通过"}]},
+    {"id":"scene-002","component":"flow","title":"四步验证闭环","duration":12,"items":[{"title":"约定标准","text":"明确可检查的验收条件","icon":"strategy.goal"},{"title":"执行任务","text":"记录输入与产物","icon":"agent.agent"},{"title":"独立验证","text":"运行测试并保留证据","icon":"quality.verification"},{"title":"反馈改进","text":"修复问题后重复验证","icon":"quality.feedback"}]},
+    {"id":"scene-003","component":"takeaway","title":"让验收条件先于执行","duration":8,"items":[{"title":"约定","text":"明确任务和验收条件"},{"title":"证据","text":"记录可核查的结果"},{"title":"反馈","text":"改进并再次验证"}]}
+  ]
+}

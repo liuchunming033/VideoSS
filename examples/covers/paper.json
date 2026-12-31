@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 技术白皮书解读",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "paper",
+      "title": "Software 3.0\n技术白皮书",
+      "duration": 4,
+      "items": [
+        {
+          "title": "战略愿景"
+        },
+        {
+          "title": "体系设计"
+        },
+        {
+          "title": "建设路径"
+        },
+        {
+          "title": "价值度量"
+        }
+      ],
+      "poster": {
+        "tone": "research",
+        "series": "技术白皮书解读",
+        "brand": "AI 工程笔记",
+        "lead": "2027—2028 两年技术规划",
+        "keywords": [
+          "总体架构",
+          "工程体系",
+          "建设路线"
+        ],
+        "footer": "2027—2028",
+        "center": "",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    }
+  ]
+}

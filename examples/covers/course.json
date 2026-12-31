@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 系列课程",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "course",
+      "title": "Software 3.0\n系统解读",
+      "duration": 4,
+      "items": [
+        {
+          "title": "战略"
+        },
+        {
+          "title": "知识"
+        },
+        {
+          "title": "流程"
+        },
+        {
+          "title": "运营"
+        }
+      ],
+      "poster": {
+        "tone": "research",
+        "series": "系列课程",
+        "brand": "AI 工程笔记",
+        "lead": "从 AI 辅助研发到自主交付",
+        "keywords": [
+          "知识治理",
+          "流程重构",
+          "工程运营"
+        ],
+        "footer": "2027—2028",
+        "center": "",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    }
+  ]
+}

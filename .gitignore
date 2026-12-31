@@ -1,0 +1,16 @@
+dist/
+releases/
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Optional local skill copies — generated, canonical source is skills/videoss
+.agents/skills/videoss/
+.claude/skills/videoss/
+projects/
+outputs/
+.videoss-cache/
+config/local.json
+__pycache__/

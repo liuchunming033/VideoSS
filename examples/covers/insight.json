@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Software 3.0 · 行业研究",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "insight",
+      "title": "软件生产方式\n正在重构",
+      "duration": 4,
+      "items": [
+        {
+          "title": "2026 基线"
+        },
+        {
+          "title": "2027 重构"
+        },
+        {
+          "title": "2028 自主"
+        }
+      ],
+      "poster": {
+        "tone": "insight",
+        "series": "行业研究",
+        "brand": "AI 工程笔记",
+        "lead": "Software 3.0 · 2027—2028",
+        "keywords": [
+          "自主交付",
+          "产线重构",
+          "黑灯工厂"
+        ],
+        "footer": "2027—2028",
+        "center": "",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    }
+  ]
+}

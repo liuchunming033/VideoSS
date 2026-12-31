@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Agent 工程实践：从目标到验证",
+  "theme": "editorial",
+  "fps": 30,
+  "brand": "ENGINEERING NOTES",
+  "scenes": [
+    {
+      "component": "cover",
+      "duration": 6,
+      "title": "让 Agent 真正跑起来",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "从工具调用走向可靠执行",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务"
+        },
+        {
+          "title": "工具"
+        },
+        {
+          "title": "验证"
+        }
+      ],
+      "headline": "AGENT ENGINEERING",
+      "id": "s1"
+    },
+    {
+      "component": "hook",
+      "duration": 8,
+      "title": "为什么 Agent 不能只依赖模型？",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "可靠性来自模型与工程机制的协同。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "模型能力",
+          "text": "理解任务、生成候选方案"
+        },
+        {
+          "title": "工程能力",
+          "text": "执行、状态管理和反馈"
+        }
+      ],
+      "id": "s2"
+    },
+    {
+      "component": "architecture",
+      "duration": 9,
+      "title": "Agent Harness 的核心层级",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务入口",
+          "text": "Intent · Spec"
+        },
+        {
+          "title": "编排与调度",
+          "text": "Planner · Context · Policy"
+        },
+        {
+          "title": "执行与验证",
+          "text": "Tools · Sandbox · Evals"
+        }
+      ],
+      "id": "s3"
+    },
+    {
+      "component": "flow",
+      "duration": 10,
+      "title": "一个 Coding Agent 如何执行任务",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "理解",
+          "text": "读取 Spec"
+        },
+        {
+          "title": "计划",
+          "text": "拆解任务"
+        },
+        {
+          "title": "执行",
+          "text": "调用工具"
+        },
+        {
+          "title": "验证",
+          "text": "运行测试"
+        }
+      ],
+      "id": "s4"
+    },
+    {
+      "component": "metric",
+      "duration": 8,
+      "title": "如何衡量 Agent 表现",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "示例数据，仅用于组件演示。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "任务成功率",
+          "value": 82,
+          "text": "示例数据 · %"
+        },
+        {
+          "title": "验证覆盖率",
+          "value": 95,
+          "text": "示例数据 · %"
+        }
+      ],
+      "id": "s5"
+    },
+    {
+      "component": "takeaway",
+      "duration": 8,
+      "title": "工程实践的三个关键动作",
+      "kicker": "工程方法 · 知识可视化",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "原创示例 · AI Native 工程学习",
+      "items": [
+        {
+          "title": "定义目标",
+          "text": "Spec 明确验收边界"
+        },
+        {
+          "title": "控制执行",
+          "text": "工具调用可追踪"
+        },
+        {
+          "title": "自动验证",
+          "text": "用真实证据确认结果"
+        }
+      ],
+      "id": "s6"
+    }
+  ]
+}

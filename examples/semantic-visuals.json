@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0",
+  "title": "软件工程知识治理 · 语义视觉资产示例",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "scene-000",
+      "component": "cover",
+      "template": "paper",
+      "title": "知识如何变成\n工程能力？",
+      "duration": 4,
+      "items": [
+        {
+          "title": "知识采集",
+          "icon": "knowledge.fact"
+        },
+        {
+          "title": "知识加工",
+          "icon": "knowledge.experience"
+        },
+        {
+          "title": "工程消费",
+          "icon": "agent.skill"
+        },
+        {
+          "title": "验证反馈",
+          "icon": "quality.feedback"
+        }
+      ],
+      "poster": {
+        "tone": "research",
+        "series": "技术研究",
+        "lead": "Software 3.0 · 知识治理",
+        "brand": "AI 工程笔记",
+        "keywords": [
+          "知识资产",
+          "治理闭环",
+          "工程消费"
+        ],
+        "footer": "知识治理",
+        "aspectRatios": [
+          "3:4",
+          "9:16",
+          "16:9"
+        ]
+      }
+    },
+    {
+      "id": "scene-001",
+      "component": "cards",
+      "title": "六种知识，六种用法",
+      "duration": 12,
+      "items": [
+        {
+          "title": "事实",
+          "text": "API、架构、数据模型",
+          "icon": "knowledge.fact"
+        },
+        {
+          "title": "规范",
+          "text": "编码规则、质量门禁",
+          "icon": "knowledge.rule"
+        },
+        {
+          "title": "流程",
+          "text": "开发、发布与故障处理",
+          "icon": "knowledge.procedure"
+        },
+        {
+          "title": "决策",
+          "text": "ADR 与方案取舍",
+          "icon": "knowledge.decision"
+        },
+        {
+          "title": "经验",
+          "text": "缺陷根因、复盘教训",
+          "icon": "knowledge.experience"
+        },
+        {
+          "title": "技能",
+          "text": "直接执行的工程方法",
+          "icon": "knowledge.skill"
+        }
+      ]
+    },
+    {
+      "id": "scene-002",
+      "component": "architecture",
+      "title": "从资料到可执行知识",
+      "duration": 10,
+      "items": [
+        {
+          "title": "L0 原始资料",
+          "text": "代码、工单、文档",
+          "icon": "infra.storage"
+        },
+        {
+          "title": "L1 标准知识",
+          "text": "解析、标注、结构化",
+          "icon": "knowledge.fact"
+        },
+        {
+          "title": "L2–L3 领域与经验",
+          "text": "规则、关系、案例",
+          "icon": "knowledge.experience"
+        },
+        {
+          "title": "L4 能力资产",
+          "text": "Skills、可执行验证",
+          "icon": "agent.skill"
+        }
+      ]
+    },
+    {
+      "id": "scene-003",
+      "component": "flow",
+      "title": "知识治理闭环",
+      "duration": 10,
+      "items": [
+        {
+          "title": "采集",
+          "text": "原始工程证据",
+          "icon": "infra.database"
+        },
+        {
+          "title": "治理",
+          "text": "标准化与审核",
+          "icon": "knowledge.rule"
+        },
+        {
+          "title": "消费",
+          "text": "Agent 获得上下文",
+          "icon": "agent.agent"
+        },
+        {
+          "title": "反馈",
+          "text": "验证与迭代",
+          "icon": "quality.feedback"
+        }
+      ]
+    },
+    {
+      "id": "scene-004",
+      "component": "takeaway",
+      "title": "让知识持续产生价值",
+      "duration": 7,
+      "items": [
+        {
+          "title": "可信",
+          "text": "来源可追溯、规则可验证",
+          "icon": "knowledge.trust"
+        },
+        {
+          "title": "复用",
+          "text": "统一语义、稳定资产 ID",
+          "icon": "knowledge.skill"
+        },
+        {
+          "title": "改进",
+          "text": "依据真实使用效果",
+          "icon": "quality.feedback"
+        }
+      ]
+    }
+  ]
+}
