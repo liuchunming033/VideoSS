@@ -9,8 +9,8 @@ import {makePlayer} from '../scripts/player-template.js';
 const get=id=>structuredClone(catalog.find(c=>c.id===id).example);
 const example=JSON.parse(fs.readFileSync(path.join(root,'examples/agent-engineering.json'),'utf8'));
 const legacyMatrix=()=>JSON.parse(fs.readFileSync(path.join(root,'examples/all-components.json'),'utf8')).scenes.find(s=>s.component==='test-matrix');
-test('80 independently registered assets have unique ids and valid examples',()=>{
- assert.equal(catalog.length,80);assert.equal(new Set(catalog.map(c=>c.id)).size,80);
+test('82 independently registered assets have unique ids and valid examples',()=>{
+ assert.equal(catalog.length,82);assert.equal(new Set(catalog.map(c=>c.id)).size,82);
  for(const c of catalog){assert.deepEqual(validateScene(c.example),[],c.id);assert.ok(c.minItems<=c.example.items.length&&c.example.items.length<=c.maxItems)}
 });
 for(const c of catalog)test('scene '+c.id+' renders deterministic frames in all 3 themes',()=>{
@@ -53,7 +53,7 @@ test('all examples compile and all segments searchable',()=>{
  const all=JSON.parse(fs.readFileSync(path.join(root,'examples/all-components.json'),'utf8'));const m=compileComposition(all);assert.deepEqual(m.segments.map(s=>s.component),catalog.map(c=>c.id));for(const s of m.segments){assert.equal(m.renderAt(s.start).sceneIndex,s.index);assert.match(m.renderAt((s.end+s.start)/2).html,/va-stage/)}
 });
 test('standalone browser bundle exports same API output',()=>{
- const api=vm.runInNewContext(bundle(),{structuredClone});assert.equal(api.catalog.length,80);assert.equal(api.compileComposition(example).renderAt(8).html,compileComposition(example).renderAt(8).html);const page=makePlayer(example);assert.match(page,/window.VideoAssets/);assert.match(page,/seekFrame/);for(const script of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
+ const api=vm.runInNewContext(bundle(),{structuredClone});assert.equal(api.catalog.length,82);assert.equal(api.compileComposition(example).renderAt(8).html,compileComposition(example).renderAt(8).html);const page=makePlayer(example);assert.match(page,/window.VideoAssets/);assert.match(page,/seekFrame/);for(const script of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
 });
 test('text spotlight keeps source in place while focus and notes follow chapter cues',()=>{
  const s=get('text-spotlight');

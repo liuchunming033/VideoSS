@@ -496,10 +496,16 @@
     "trajectory-filter"
   ],
   "landed_at": "2027-01-01",
-  "current_components": 78,
+  "current_components": 82,
   "status_note": "25 个候选已全部作为组件入库；23 项扩展全部以可选 extension 层接入现有组件；9 个组合配方均有可运行示例，不新增组件。",
   "canonical_doc": "docs/component-backlog.md",
   "recipe_doc": "docs/combination-recipes.md",
   "expansion_doc": "docs/library-expansion-motion.md",
-  "preview_example": "examples/library-expansion.json"
+  "preview_example": "examples/library-expansion.json",
+  "followup_components": [
+    "layer-pipeline",
+    "score-heatmap",
+    "causal-attention",
+    "embedding-space"
+  ]
 }

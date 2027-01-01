@@ -879,6 +879,51 @@ function checkCues(errors,s){
   if(e.some(m=>/enterAt is not used|does not use items\[\]\.enterAt/.test(m)))errors.push('items[].cue requires a component that accepts items[].enterAt');
  }
 }
+const attentionEmbedding=['causal-attention','embedding-space'];
+function checkAttentionEmbeddingScene(errors,s){
+ if(!attentionEmbedding.includes(s.component))return;
+ const items=Array.isArray(s.items)?s.items:[];
+ if(s.animations?.length)errors.push('This component sets its own cue timing; omit animations');
+ if(items.some(x=>x?.enterAt!==undefined))errors.push('This component does not use items[].enterAt');
+ if(s.component==='causal-attention'){
+  if(s.weights!==undefined){
+   if(!Array.isArray(s.weights)||s.weights.length!==items.length)errors.push('weights must have one row per item');
+   else s.weights.forEach((row,i)=>{
+    if(!Array.isArray(row)||row.length!==i+1)errors.push(`weights[${i}] must contain ${i+1} visible attention weights`);
+    else if(row.some(v=>!finite(v,0,100)))errors.push(`weights[${i}] must contain numbers from 0 to 100`);
+    else if(Math.abs(row.reduce((sum,v)=>sum+v,0)-100)>.5)errors.push(`weights[${i}] must sum to 100`);
+   });
+  }
+  if(s.rowAt!==undefined){
+   if(!Array.isArray(s.rowAt)||s.rowAt.length!==items.length)errors.push('rowAt must have one time per item');
+   else{let prev=-1;s.rowAt.forEach((t,i)=>{if(!finite(t,0,s.duration-.5))errors.push(`rowAt[${i}] must fall within the scene`);if(!(t>prev))errors.push('rowAt times must be strictly increasing');else prev=t})}
+  }
+  for(const key of ['layer','layers'])if(s[key]!==undefined&&(!Number.isInteger(s[key])||!finite(s[key],1,12)))errors.push(key+' must be an integer from 1 to 12');
+  if(Number.isInteger(s.layer)&&Number.isInteger(s.layers)&&s.layer>s.layers)errors.push('layer cannot exceed layers');
+  checkLines(errors,s.head,'head',20,1,false);
+ }
+ if(s.component==='embedding-space'){
+  if(s.threshold!==undefined&&!finite(s.threshold,-1,1))errors.push('threshold must be between -1 and 1');
+  checkLines(errors,s.axisLabels?.[0],'axisLabels[0]',14,1,false);checkLines(errors,s.axisLabels?.[1],'axisLabels[1]',14,1,false);
+  if(s.axisLabels!==undefined&&(!Array.isArray(s.axisLabels)||s.axisLabels.length!==2))errors.push('axisLabels requires two labels');
+  if(s.background!==undefined){
+   if(!Array.isArray(s.background)||s.background.length>60)errors.push('background accepts up to 60 points');
+   else s.background.forEach((p,i)=>{if(!object(p)||!finite(p.x,0,1)||!finite(p.y,0,1))errors.push(`background[${i}] requires x and y from 0 to 1`)});
+  }
+  items.forEach((x,i)=>{if(!object(x))return;const p=`items[${i}]`;
+   checkLines(errors,x.id,p+'.id',12,1,false);checkLines(errors,x.cluster,p+'.cluster',10,1,false);
+   if(!Array.isArray(x.vector)||x.vector.length<3||x.vector.length>8||x.vector.some(v=>!finite(v,-100,100)))errors.push(p+'.vector requires 3–8 numbers from -100 to 100');
+   if((x.x!==undefined||x.y!==undefined)&&(x.x===undefined||x.y===undefined))errors.push(p+' needs both x and y when either is set');
+   if(x.x!==undefined&&!finite(x.x,0,1))errors.push(p+'.x must be from 0 to 1');
+   if(x.y!==undefined&&!finite(x.y,0,1))errors.push(p+'.y must be from 0 to 1');
+  });
+ }
+}
+function checkAttentionEmbeddingItem(errors,s,x,p){
+ if(!attentionEmbedding.includes(s.component))return;
+ if(s.component==='causal-attention')checkLines(errors,x.title,p+'.title',16,1,true);
+ if(s.component==='embedding-space')checkLines(errors,x.title,p+'.title',14,1,true);
+}
 export function validateScene(s){
  const errors=[];
  if(!object(s))return ['scene must be an object'];
@@ -900,6 +945,7 @@ export function validateScene(s){
   checkNewP2Scene(errors,s);
   checkExtensionScene(errors,s);
   checkPipelineHeatScene(errors,s);
+  checkAttentionEmbeddingScene(errors,s);
   checkCues(errors,s);
   const max=s.component==='test-matrix'&&!versionedMatrix(s)?7:component?.max;
   if(!Array.isArray(s.items)||!component||s.items.length<component.min||s.items.length>max)errors.push('items count invalid'+(component?' (expected '+component.min+'–'+max+')':''));
@@ -928,6 +974,7 @@ export function validateScene(s){
     checkNewP1Item(errors,s,x,p);
     checkNewBatch2Item(errors,s,x,p);
     checkNewP2Item(errors,s,x,p);
+    checkAttentionEmbeddingItem(errors,s,x,p);
    if(x.image!==undefined&&!(typeof x.image==='string'&&(/^(?:https:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(x.image)||/^(?:\.\/)?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif)$/i.test(x.image)&&!x.image.includes('..'))))errors.push(p+'.image must be a relative image path, HTTPS image URL or raster data URL');
  });
  if(s.template!==undefined){

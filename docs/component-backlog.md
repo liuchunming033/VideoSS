@@ -1,10 +1,10 @@
 # 组件库评审清单（backlog → 已落地）
 
-本文件从 `outputs/xhs-component-review-backlog.md` 提升而来（2027-01-01），并经用户确认后完成全量落地。当前组件库为 **78 个注册组件**：原 57 个 + 本轮 21 个（此前已入库 4 个 P1，共 25 个新组件）。25 个新组件、23 项现有组件扩展和 9 个组合配方都已有可运行示例与预览入口。
+本文件从 `outputs/xhs-component-review-backlog.md` 提升而来（2027-01-01），并经用户确认后完成全量落地。当前组件库为 **82 个注册组件**：原 57 个，加上本清单的 25 个新组件，以及后续加入的 `layer-pipeline`、`score-heatmap`、`causal-attention`、`embedding-space`。25 个新组件、23 项现有组件扩展和 9 个组合配方都已有可运行示例与预览入口。
 
 - 组件实现：`src/components/`、`schemas/video-spec.schema.json`、`src/core/validate.js`、`src/components/registry.js`。
 - 可选扩展层：`src/extensions/`，通过场景的 `extension` 字段按需启用，原组件渲染保持不变。
-- 可运行示例：`examples/all-additions.json`（25 新组件 + 23 扩展）、`examples/combination-recipes.json`（9 配方）、`examples/all-components.json`（78 个组件）、`examples/library-expansion.json`（合并预览）。
+- 可运行示例：`examples/all-additions.json`（25 新组件 + 23 扩展）、`examples/combination-recipes.json`（9 配方）、`examples/all-components.json`（82 个组件）、`examples/library-expansion.json`（合并预览）。
 - 预览页：构建并渲染后访问 `dist/library/library-expansion-preview.html`。
 
 ## 状态说明
@@ -89,8 +89,8 @@
 
 ## 验证
 
-- `npm test`：构建、校验、78 个组件示例、25 个新组件、23 个扩展层与 9 个配方的测试全部通过。
-- `examples/all-components.json`：78 个组件场景。
+- `npm test`：构建、校验、82 个组件示例、25 个新组件、23 个扩展层与 9 个配方的测试全部通过。
+- `examples/all-components.json`：82 个组件场景。
 - `examples/all-additions.json`：48 个场景（25 新组件 + 23 扩展）。
 - `examples/combination-recipes.json`：用 27 个场景展示 9 个配方。
 - 预览入口：`dist/library/library-expansion-preview.html`，可跳转到任一新增/扩展/配方场景。

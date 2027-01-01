@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "title": "80 个组件展示",
+  "title": "82 个组件展示",
   "theme": "editorial",
   "fps": 30,
   "scenes": [
@@ -3358,6 +3358,182 @@
           "text": "未评",
           "tone": "watch",
           "at": 8.3
+        }
+      ]
+    },
+    {
+      "component": "causal-attention",
+      "duration": 12,
+      "title": "每个 token 只能回头看它前面的 token",
+      "subtitle": "下三角是可见位置：query 逐行展开，未来位置被因果 mask 遮住",
+      "source": "原创示例 · 示意 5 个 token 的注意力权重，非真实模型输出",
+      "layer": 2,
+      "layers": 6,
+      "head": "一个注意力头",
+      "items": [
+        {
+          "title": "今天",
+          "text": "第 1 个 token",
+          "icon": "relation.timeline"
+        },
+        {
+          "title": "天气",
+          "text": "第 2 个 token",
+          "icon": "ai.context"
+        },
+        {
+          "title": "很",
+          "text": "第 3 个 token",
+          "icon": "knowledge.rule"
+        },
+        {
+          "title": "好",
+          "text": "第 4 个 token",
+          "icon": "quality.verification"
+        },
+        {
+          "title": "？",
+          "text": "待生成位置",
+          "icon": "ai.prompt"
+        }
+      ],
+      "weights": [
+        [
+          100
+        ],
+        [
+          34,
+          66
+        ],
+        [
+          12,
+          33,
+          55
+        ],
+        [
+          8,
+          18,
+          28,
+          46
+        ],
+        [
+          5,
+          12,
+          20,
+          27,
+          36
+        ]
+      ]
+    },
+    {
+      "component": "embedding-space",
+      "duration": 12,
+      "title": "同一个 token，从编号变成向量，再落到语义空间",
+      "subtitle": "编号 → 带符号向量 → 二维投影；意思相近的对象聚在一起并连线",
+      "source": "原创示例 · 示意 4 个对象的 4 维向量与投影，非真实模型输出",
+      "axisLabels": [
+        "语义维度 1",
+        "语义维度 2"
+      ],
+      "threshold": 0.8,
+      "items": [
+        {
+          "title": "猫",
+          "id": "#1157",
+          "cluster": "动物",
+          "vector": [
+            0.86,
+            0.24,
+            0.14,
+            0.06
+          ],
+          "x": 0.7,
+          "y": 0.74,
+          "icon": "ai.embedding"
+        },
+        {
+          "title": "狗",
+          "id": "#1921",
+          "cluster": "动物",
+          "vector": [
+            0.74,
+            0.36,
+            0.1,
+            0.08
+          ],
+          "x": 0.82,
+          "y": 0.66,
+          "icon": "ai.embedding"
+        },
+        {
+          "title": "火车",
+          "id": "#6408",
+          "cluster": "交通",
+          "vector": [
+            0.1,
+            0.82,
+            0.34,
+            0.42
+          ],
+          "x": 0.2,
+          "y": 0.25,
+          "icon": "strategy.roadmap"
+        },
+        {
+          "title": "汽车",
+          "id": "#2523",
+          "cluster": "交通",
+          "vector": [
+            0.18,
+            0.7,
+            0.27,
+            0.38
+          ],
+          "x": 0.33,
+          "y": 0.18,
+          "icon": "strategy.roadmap"
+        }
+      ],
+      "background": [
+        {
+          "x": 0.62,
+          "y": 0.81
+        },
+        {
+          "x": 0.88,
+          "y": 0.73
+        },
+        {
+          "x": 0.72,
+          "y": 0.61
+        },
+        {
+          "x": 0.84,
+          "y": 0.82
+        },
+        {
+          "x": 0.77,
+          "y": 0.6
+        },
+        {
+          "x": 0.11,
+          "y": 0.3
+        },
+        {
+          "x": 0.24,
+          "y": 0.12
+        },
+        {
+          "x": 0.39,
+          "y": 0.3
+        },
+        {
+          "x": 0.16,
+          "y": 0.17
+        },
+        {
+          "x": 0.3,
+          "y": 0.35
         }
       ]
     }

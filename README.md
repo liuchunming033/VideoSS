@@ -2,7 +2,7 @@
 
 <img src="docs/images/videoss-brand.svg" alt="春和 Studio 和 VideoSS Skill 通过 Video Spec 共用 VideoSS 生产引擎" width="380">
 
-VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。当前资产库包含 5 套封面模板、80 个注册动画组件、72 个原创语义图标和 3 套视频主题。
+VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。当前资产库包含 5 套封面模板、82 个注册动画组件、72 个原创语义图标和 3 套视频主题。
 
 [在线打开春和 Studio](https://studio.liuchunming.cn/studio.html#cover) · [完整示例 Spec](examples/software3.0.json) · [全组件示例 Spec](examples/all-components.json) · [VideoSS Skill](skills/videoss/SKILL.md)
 
@@ -22,14 +22,14 @@ npm run dev
 
 ## 组件库与动效文档
 
-80 个动画组件都登记在 `src/components/registry.js`，并带有 JSON Schema 参数约束、可运行示例和确定性渲染测试。按讲解关系选择组件，再查对应文档：
+82 个动画组件都登记在 `src/components/registry.js`，并带有 JSON Schema 参数约束、可运行示例和确定性渲染测试。按讲解关系选择组件，再查对应文档：
 
 | 分组 | 数量 | 代表组件 |
 | --- | --- | --- |
 | 叙事 | 4 | `cover`、`hook`、`agenda`、`document-journey` |
-| 概念与结构 | 14 | `cards`、`flow`、`architecture`、`loop`、`architecture-focus`、`token-merge`、`wake-cycle-timeline` |
-| 工程实践 | 18 | `panel-replay`、`code-results`、`diagnostic-table`、`rollback-compare`、`holdout-reveal` |
-| 数据与证据 | 39 | `metric`、`bars`、`chart`、`data-funnel`、`equation-steps`、`denoise-steps`、`token-heatmap`、`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`、`quota-rebalance`、`veto-gate`、`bootstrap-ci`、`weight-inspect`、`trajectory-filter` |
+| 概念与结构 | 15 | `cards`、`flow`、`architecture`、`loop`、`architecture-focus`、`token-merge`、`wake-cycle-timeline` |
+| 工程实践 | 19 | `panel-replay`、`code-results`、`diagnostic-table`、`rollback-compare`、`holdout-reveal` |
+| 数据与证据 | 41 | `metric`、`bars`、`chart`、`data-funnel`、`equation-steps`、`denoise-steps`、`token-heatmap`、`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`、`quota-rebalance`、`veto-gate`、`bootstrap-ci`、`weight-inspect`、`trajectory-filter` |
 | 总结 | 3 | `table`、`takeaway`、`recap-wall` |
 
 动效文档：
@@ -40,13 +40,14 @@ npm run dev
 - [评测与证据组件](docs/evaluation-motion.md)：`document-journey`、`branching-runs`、`evidence-trace`、`coverage-zoom`、`run-metrics`、`trend-lines`、`mapping-fan-in`、`judge-calibration`、`score-wiring`、`holdout-reveal`、`recap-wall`、`layer-pipeline`、`score-heatmap`。
 - [公式、数据、图像与 token 动效](docs/visual-storytelling-motion.md)：`equation-steps`、`data-funnel`、`frame-transform`、`deadline-race`、`duplicate-fold`、`annotated-figure`、`threshold-range`、`parameter-dials`、`evidence-gap-matrix`、`backprop-span`、`token-merge`、`denoise-steps`、`token-heatmap`、`wake-cycle-timeline`。
 - [检索与上下文动效](docs/retrieval-context-motion.md)：`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`。
+- [注意力与嵌入空间动效](docs/attention-embedding-motion.md)：`causal-attention`、`embedding-space`。
 - [组件库扩展动效](docs/library-expansion-motion.md)：第二批 5 个 P1、16 个 P2 新组件与 23 个可选扩展层，全部已接入；含 `extension` 用法与预览命令。
 - [组件库评审清单（已落地）](docs/component-backlog.md)：25 个新组件、23 项扩展与 9 个配方全部完成（结构化版本见 [component-backlog.json](docs/component-backlog.json)）。
 - [组合用法示范](docs/combination-recipes.md)：9 个不新增组件的组合配方，全部有可运行示例。
 
 本轮扩展预览见 [examples/library-expansion.json](examples/library-expansion.json)（25 个新组件 + 23 个扩展 + 9 个配方）。执行 `npm run render -- examples/library-expansion.json dist/library/library-expansion.html` 与 `node scripts/build-expansion-preview.js` 后，打开 `dist/library/library-expansion-preview.html` 可从左侧跳转到任一场景。
 
-组合案例见 [engineering-motion.json](examples/engineering-motion.json)、[evaluation-motion.json](examples/evaluation-motion.json)、[visual-storytelling-motion.json](examples/visual-storytelling-motion.json)、[visual-storytelling-p2.json](examples/visual-storytelling-p2.json) 与包含全部 78 个场景的 [all-components.json](examples/all-components.json)。构建后可直接打开 `dist/library/all-components.html` 连续播放。工作台与 CLI 另有按 ID 查询的章节：
+组合案例见 [engineering-motion.json](examples/engineering-motion.json)、[evaluation-motion.json](examples/evaluation-motion.json)、[visual-storytelling-motion.json](examples/visual-storytelling-motion.json)、[visual-storytelling-p2.json](examples/visual-storytelling-p2.json) 与包含全部 82 个场景的 [all-components.json](examples/all-components.json)。构建后可直接打开 `dist/library/all-components.html` 连续播放。工作台与 CLI 另有按 ID 查询的章节：
 
 ```bash
 npm run agent -- info
@@ -157,7 +158,7 @@ Skill 就绪后，把文章、讲稿或其他素材和下面这段 Prompt 一起
 
 ```bash
 npm run build              # 生成 dist/library、dist/standalone、dist/website
-npm test                   # 构建并运行全部测试（当前 186 项）
+npm test                   # 构建并运行全部测试（当前 201 项）
 npm run render -- examples/all-components.json dist/library/all-components.html
 ```
 

@@ -1,6 +1,6 @@
 # 组件库扩展：21 个新组件与 23 个可选扩展层
 
-本轮把评审清单中的 25 个新组件、23 项现有组件扩展和 9 个组合配方全部接入可运行组件库。其中 4 个检索组件（`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`）见 [检索与上下文动效](retrieval-context-motion.md)；本文记录其余 21 个新组件和 23 个扩展层。当前组件库为 **78 个注册组件**。
+本轮把评审清单中的 25 个新组件、23 项现有组件扩展和 9 个组合配方全部接入可运行组件库。其中 4 个检索组件（`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`）见 [检索与上下文动效](retrieval-context-motion.md)；本文记录其余 21 个新组件和 23 个扩展层。该批完成后组件库为 78 个；后续又加入了 `layer-pipeline`、`score-heatmap`、`causal-attention`、`embedding-space`，当前为 **82 个注册组件**。
 
 所有示例数据都是原创模拟，不代表真实用户、模型或研究结果。新组件均自带时间调度，不接受 `animations` 与 `items[].enterAt`。参数细节以 `schemas/video-spec.schema.json` 和 `src/core/validate.js` 为准。
 

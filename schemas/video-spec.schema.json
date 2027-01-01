@@ -3518,6 +3518,199 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "causal-attention"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "head": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "pattern": "^[^\\r\\n]+$"
+              },
+              "weights": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "rowAt": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "not": {
+                    "required": [
+                      "enterAt"
+                    ]
+                  },
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[^\\r\\n]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "embedding-space"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "threshold": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "axisLabels": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "background": {
+                "type": "array",
+                "maxItems": 60,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "title",
+                    "vector"
+                  ],
+                  "not": {
+                    "required": [
+                      "enterAt"
+                    ]
+                  },
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 14,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "id": {
+                      "type": "string",
+                      "maxLength": 12,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "cluster": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "vector": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "number",
+                        "minimum": -100,
+                        "maximum": 100
+                      }
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "required": [
@@ -3612,7 +3805,9 @@
             "graph-explore",
             "trajectory-filter",
             "layer-pipeline",
-            "score-heatmap"
+            "score-heatmap",
+            "causal-attention",
+            "embedding-space"
           ]
         },
         "title": {

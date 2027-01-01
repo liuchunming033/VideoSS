@@ -45,6 +45,8 @@ import {graphExploreDemo} from './graph-explore-demo.js';
 import {trajectoryFilterDemo} from './trajectory-filter-demo.js';
 import {layerPipelineDemo} from './layer-pipeline-demo.js';
 import {scoreHeatmapDemo} from './score-heatmap-demo.js';
+import {causalAttentionDemo} from './causal-attention-demo.js';
+import {embeddingSpaceDemo} from './embedding-space-demo.js';
 const {id:matrixDemoId,component:matrixDemoComponent,...versionedMatrixExample}=matrixVersionsDemo;
 const D=(id,group,name,desc,title,items,extra={})=>({id,group,name,desc,duration:10,title,kicker:"工程方法 · 知识可视化",subtitle:"将复杂工程概念转换为易理解、可验证的结构。",source:"原创示例 · AI Native 工程学习",items,...extra});
 export const demos=[
@@ -101,5 +103,5 @@ D("diagnostic-table","工程实践","诊断表逐行展开","按讲解顺序在 
  tokenMergeDemo,denoiseStepsDemo,tokenHeatmapDemo,wakeCycleTimelineDemo,
  prefixCacheDemo,observationMaskingDemo,retrievalHopDemo,indexBuildDemo,
  quotaRebalanceDemo,vetoGateDemo,durableWorkflowDemo,versionInvalidationDemo,memoryLifecycleDemo,
- recedingPlanDemo, promptPatchDemo, bootstrapCiDemo, streamingDraftDemo, videoPatchesDemo, crossFrameAttentionDemo, filmstripReviewDemo, mergeVersionsDemo, commandFilesDemo, weightInspectDemo, speculativeDecodeDemo, eventMetricMatrixDemo, samplingLoopDemo, queueBatchDemo, graphExploreDemo, trajectoryFilterDemo, layerPipelineDemo, scoreHeatmapDemo
+ recedingPlanDemo, promptPatchDemo, bootstrapCiDemo, streamingDraftDemo, videoPatchesDemo, crossFrameAttentionDemo, filmstripReviewDemo, mergeVersionsDemo, commandFilesDemo, weightInspectDemo, speculativeDecodeDemo, eventMetricMatrixDemo, samplingLoopDemo, queueBatchDemo, graphExploreDemo, trajectoryFilterDemo, layerPipelineDemo, scoreHeatmapDemo, causalAttentionDemo, embeddingSpaceDemo
 ];
