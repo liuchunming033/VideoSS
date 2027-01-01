@@ -2,7 +2,7 @@
 
 <img src="docs/images/videoss-brand.svg" alt="春和 Studio 和 VideoSS Skill 通过 Video Spec 共用 VideoSS 生产引擎" width="380">
 
-VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。当前资产库包含 5 套封面模板、78 个注册动画组件、72 个原创语义图标和 3 套视频主题。
+VideoSS（Video Spec System）把封面、分镜和动画写在同一个 JSON 文件里。你可以用春和 Studio 选模板、预览并导出 Spec，再在本地生成 SVG 封面、HTML 动画，或加入旁白和字幕后导出 MP4。当前资产库包含 5 套封面模板、80 个注册动画组件、72 个原创语义图标和 3 套视频主题。
 
 [在线打开春和 Studio](https://studio.liuchunming.cn/studio.html#cover) · [完整示例 Spec](examples/software3.0.json) · [全组件示例 Spec](examples/all-components.json) · [VideoSS Skill](skills/videoss/SKILL.md)
 
@@ -22,7 +22,7 @@ npm run dev
 
 ## 组件库与动效文档
 
-78 个动画组件都登记在 `src/components/registry.js`，并带有 JSON Schema 参数约束、可运行示例和确定性渲染测试。按讲解关系选择组件，再查对应文档：
+80 个动画组件都登记在 `src/components/registry.js`，并带有 JSON Schema 参数约束、可运行示例和确定性渲染测试。按讲解关系选择组件，再查对应文档：
 
 | 分组 | 数量 | 代表组件 |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ npm run dev
 - [原文、排序与循环](docs/explainer-motion.md)：`text-spotlight`、`retrieval-ranking`、带预算的 `loop`。
 - [架构、修复与内容保留](docs/deep-dive-motion.md)：`architecture-focus`、多版本 `test-matrix`、`content-retention`。
 - [工程解说组件](docs/engineering-motion.md)：`panel-replay`、`code-results`、`context-timeline`、`rollback-compare`、`test-matrix`、`diagnostic-table`。
-- [评测与证据组件](docs/evaluation-motion.md)：`document-journey`、`branching-runs`、`evidence-trace`、`coverage-zoom`、`run-metrics`、`trend-lines`、`mapping-fan-in`、`judge-calibration`、`score-wiring`、`holdout-reveal`、`recap-wall`。
+- [评测与证据组件](docs/evaluation-motion.md)：`document-journey`、`branching-runs`、`evidence-trace`、`coverage-zoom`、`run-metrics`、`trend-lines`、`mapping-fan-in`、`judge-calibration`、`score-wiring`、`holdout-reveal`、`recap-wall`、`layer-pipeline`、`score-heatmap`。
 - [公式、数据、图像与 token 动效](docs/visual-storytelling-motion.md)：`equation-steps`、`data-funnel`、`frame-transform`、`deadline-race`、`duplicate-fold`、`annotated-figure`、`threshold-range`、`parameter-dials`、`evidence-gap-matrix`、`backprop-span`、`token-merge`、`denoise-steps`、`token-heatmap`、`wake-cycle-timeline`。
 - [检索与上下文动效](docs/retrieval-context-motion.md)：`prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`。
 - [组件库扩展动效](docs/library-expansion-motion.md)：第二批 5 个 P1、16 个 P2 新组件与 23 个可选扩展层，全部已接入；含 `extension` 用法与预览命令。
@@ -92,7 +92,7 @@ npm run video -- sample --spec projects/demo/video-spec.json --provider external
 npm run video -- produce --spec projects/demo/video-spec.json --provider external-audio --out outputs/demo-audio
 ```
 
-本地录音无需 API Key。生成后打开 `outputs/demo-audio/preview.html` 检查画面和旁白，并复核导出的 SRT/VTT。没有可靠时间戳的字幕会标记为估算。
+本地录音无需 API Key。生成后打开 `outputs/demo-audio/preview.html` 检查画面和旁白，并复核导出的 SRT/VTT。没有可靠时间戳的字幕会标记为估算。Seed TTS 的逐字时间戳会先对齐到原稿每个字，字幕按原稿标点断句（保留标点与英文空格）；在 `items[].cue` 写口播关键词，元素就在这个词开口时出现。`review.json` 的 `staticMotion` 报告超过 4 秒没有新画面的时长。
 
 ### 使用可选的云端配音
 

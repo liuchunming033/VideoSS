@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "title": "78 个组件展示",
+  "title": "80 个组件展示",
   "theme": "editorial",
   "fps": 30,
   "scenes": [
@@ -3236,6 +3236,128 @@
               "label": "通知用户等待"
             }
           ]
+        }
+      ]
+    },
+    {
+      "component": "layer-pipeline",
+      "duration": 10,
+      "title": "评测样本怎样逐层分流？",
+      "subtitle": "便宜的检查在前，贵的判断在后；每层只处理自己能判断的部分",
+      "source": "原创示例 · 样本流量与比例均为示意，不代表真实统计",
+      "inputLabel": "样本",
+      "outputLabel": "完成",
+      "items": [
+        {
+          "title": "规则检查",
+          "text": "判断有没有",
+          "divert": "reject",
+          "share": 0.2,
+          "label": "不合格"
+        },
+        {
+          "title": "模型评分",
+          "text": "判断好不好",
+          "divert": "escalate",
+          "share": 0.1,
+          "scoring": true
+        },
+        {
+          "title": "人工复核",
+          "text": "判断对不对"
+        }
+      ],
+      "callouts": [
+        {
+          "target": 0,
+          "text": "先拦明确的失败",
+          "at": 2
+        },
+        {
+          "target": 1,
+          "text": "再按标准打分",
+          "at": 4.5
+        },
+        {
+          "target": 2,
+          "text": "拿不准的交给人",
+          "at": 7
+        }
+      ]
+    },
+    {
+      "component": "score-heatmap",
+      "duration": 11,
+      "title": "三个版本，哪一维拖了后腿？",
+      "subtitle": "逐维度打分能定位弱项；均分会把它们平均掉",
+      "source": "原创示例 · 分数为模拟数据，不代表真实评测结果",
+      "scoreColumns": [
+        "版本 A",
+        "版本 B",
+        "版本 C"
+      ],
+      "scale": {
+        "min": 1,
+        "max": 5,
+        "label": "分数 1–5"
+      },
+      "items": [
+        {
+          "title": "正确性",
+          "scores": [
+            4,
+            5,
+            5
+          ]
+        },
+        {
+          "title": "完整度",
+          "scores": [
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "title": "安全性",
+          "scores": [
+            5,
+            5,
+            null
+          ]
+        },
+        {
+          "title": "语气",
+          "scores": [
+            4,
+            3,
+            4
+          ]
+        }
+      ],
+      "columnAt": [
+        0.6,
+        1.6,
+        2.6
+      ],
+      "weakFocus": {
+        "at": 5,
+        "above": 4
+      },
+      "highlights": [
+        {
+          "row": 1,
+          "col": 1,
+          "text": "短板",
+          "tone": "weak",
+          "at": 6.5
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "text": "未评",
+          "tone": "watch",
+          "at": 8.3
         }
       ]
     }

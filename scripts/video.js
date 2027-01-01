@@ -7,6 +7,7 @@ import {cachedSeed,cacheKey} from '../src/tts/index.js';
 import {decodePCM,wav,RATE,command} from '../src/audio/ffmpeg.js';
 import {sceneCues,srt,vtt} from '../src/subtitles/cues.js';
 import {alignScenes} from '../src/timeline/audio-sync.js';
+import {staticMotion} from '../src/timeline/static.js';
 import {checkBrowser,captureFrames,muxFrames} from '../src/export/mp4.js';
 import {makeAudioPreview} from '../src/export/preview.js';
 import {validateComposition,compileComposition,renderPoster,coverRatios} from '../src/index.js';
@@ -98,7 +99,7 @@ async function produce(o,config,mode){
   const player=makePlayer(portable),audio=clips.some(Boolean),subtitles=aligned.cues.length>0;
    const manifest={version:release,scope:sample?'sample':'full',...(sample?{sample}:{}),provider:t.provider,model:t.provider==='seed-tts'?t.model:null,voice:t.provider==='seed-tts'?t.voice:null,format:'html-animation',preview:audio?'preview.html':'video.html',mp4:false,audio,subtitles,visualReview:'pending',fps:portable.fps,duration:aligned.duration,frames:aligned.frames,sceneCount:portable.scenes.length,subtitleModes:[...new Set(aligned.timeline.map(x=>x.subtitleMode))]};
   const files={'video-spec.json':json(portable),'timeline.json':json({duration:aligned.duration,frames:aligned.frames,scenes:aligned.timeline}),'video.html':player,'storyboard.html':makeStoryboard(portable),'subtitles.srt':srt(aligned.cues),'subtitles.vtt':vtt(aligned.cues),
-   'review.json':json({visualReview:'pending',audioReview:'pending',timeline:'quantized to frames and cumulative 48kHz samples',subtitleModes:manifest.subtitleModes,warning:manifest.subtitleModes.includes('estimated-by-text-weight')?'Estimated captions require review; no ASR or forced alignment performed':null})};
+   'review.json':json({visualReview:'pending',audioReview:'pending',staticMotion:staticMotion(compileComposition(portable),{scenes:portable.scenes}),cueModes:[...new Set(aligned.timeline.map(x=>x.cueMode))],timeline:'quantized to frames and cumulative 48kHz samples',subtitleModes:manifest.subtitleModes,warning:manifest.subtitleModes.includes('estimated-by-text-weight')?'Estimated captions require review; no ASR or forced alignment performed':null})};
   for(const ratio of Object.keys(coverRatios))files['posters/cover-'+ratio.replace(':','x')+'.svg']=renderPoster(portable,{ratio}).svg;
   if(audio){files['narration.wav']=wav(aligned.pcm);files['preview.html']=makeAudioPreview(player,aligned.cues)}
   writeFiles(stage,files);

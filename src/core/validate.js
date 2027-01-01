@@ -776,6 +776,109 @@ function checkReviewItem(errors,s,x,i,p){
    break;
  }
 }
+// layer-pipeline / score-heatmap：自带时间调度（callouts[].at、columnAt、highlights[].at），不接受 animations 与 items[].enterAt。
+const pipelineHeat=['layer-pipeline','score-heatmap'];
+function checkPipelineHeatScene(errors,s){
+ if(!pipelineHeat.includes(s.component))return;
+ const items=Array.isArray(s.items)?s.items:[];
+ if(s.animations?.length)errors.push('This component sets its own cue timing; omit animations');
+ if(items.some(x=>x?.enterAt!==undefined))errors.push('This component does not use items[].enterAt');
+ const late=s.duration-.6;
+ if(s.component==='layer-pipeline'){
+  checkLines(errors,s.inputLabel,'inputLabel',8,1,false);checkLines(errors,s.outputLabel,'outputLabel',8,1,false);
+  items.forEach((x,i)=>{
+   const p='items['+i+']';if(!object(x))return;
+   if(Object.keys(x).some(k=>!['title','text','divert','share','label','scoring','icon'].includes(k)))errors.push(p+' has an unknown layer-pipeline field');
+   checkLines(errors,x.title,p+'.title',12,1);checkLines(errors,x.text,p+'.text',14,1,false);checkLines(errors,x.label,p+'.label',10,1,false);
+   if(x.divert!==undefined&&!['reject','escalate'].includes(x.divert))errors.push(p+'.divert must be reject or escalate');
+   if(x.share!==undefined&&(x.divert===undefined||!finite(x.share,.02,.5)))errors.push(p+'.share must be 0.02–0.5 and requires divert');
+   if(x.label!==undefined&&x.divert!=='reject')errors.push(p+'.label names the reject tray and requires divert:"reject"');
+   if(x.scoring!==undefined&&typeof x.scoring!=='boolean')errors.push(p+'.scoring must be boolean');
+  });
+  const esc=items.map((x,i)=>x?.divert==='escalate'?i:-1).filter(i=>i>=0);
+  if(esc.length>1)errors.push('layer-pipeline allows at most one escalate layer');
+  if(esc.length&&items.length){
+   const last=items.length-1;
+   if(esc[0]===last||items[last]?.divert!==undefined)errors.push('with divert:"escalate", the last item is the review layer and must not divert');
+   if(items.length<3&&esc[0]!==0)errors.push('escalate requires at least one lane layer before the review layer');
+  }
+  if(s.focus!==undefined&&(!Number.isInteger(s.focus)||!finite(s.focus,0,items.length-1)))errors.push('focus must be an item index');
+  if(s.callouts!==undefined){
+   if(!Array.isArray(s.callouts)||s.callouts.length<1||s.callouts.length>4)errors.push('callouts requires 1–4 entries');
+   else{let prev=-1;s.callouts.forEach((c,i)=>{
+    const p='callouts['+i+']';
+    if(!object(c)||Object.keys(c).some(k=>!['target','text','at','place','cue'].includes(k))){errors.push(p+' requires target, text, at and optional place / cue');return;}
+    if(!Number.isInteger(c.target)||!finite(c.target,0,items.length-1))errors.push(p+'.target must be an item index');
+    checkLines(errors,c.text,p+'.text',16,1);
+    if(!finite(c.at,0,late))errors.push(p+'.at must be within the scene (leave 0.6 s)');
+    else{if(!(c.at>prev))errors.push('callouts[].at must be strictly increasing');prev=c.at;}
+    if(c.place!==undefined&&(c.place!=='tray'||items[c.target]?.divert!=='reject'))errors.push(p+'.place:"tray" requires a reject layer target');
+   });}
+  }
+ }else{
+  const cols=s.scoreColumns;
+  if(!Array.isArray(cols)||cols.length<1||cols.length>5){errors.push('scoreColumns requires 1–5 column labels');return;}
+  cols.forEach((c,i)=>checkLines(errors,c,'scoreColumns['+i+']',10,1));
+  let min=1,max=5;
+  if(s.scale!==undefined){
+   if(!object(s.scale)||Object.keys(s.scale).some(k=>!['min','max','label'].includes(k))||!Number.isInteger(s.scale.min)||!Number.isInteger(s.scale.max)||!finite(s.scale.min,0,100)||!finite(s.scale.max,0,100)||!(s.scale.max>s.scale.min)||s.scale.max-s.scale.min>10)errors.push('scale requires integer min < max within 0–100 (span ≤ 10)');
+   else{min=s.scale.min;max=s.scale.max;checkLines(errors,s.scale.label,'scale.label',12,1,false);}
+  }
+  checkLines(errors,s.emptyLabel,'emptyLabel',4,1,false);
+  let any=false;
+  items.forEach((x,i)=>{
+   const p='items['+i+']';if(!object(x))return;
+   if(Object.keys(x).some(k=>!['title','scores','icon'].includes(k)))errors.push(p+' has an unknown score-heatmap field');
+   checkLines(errors,x.title,p+'.title',8,1);
+   if(!Array.isArray(x.scores)||x.scores.length!==cols.length)errors.push(p+'.scores must have one entry per column');
+   else x.scores.forEach((v,j)=>{if(v===null)return;any=true;if(!Number.isInteger(v)||!finite(v,min,max))errors.push(p+'.scores['+j+'] must be an integer within the scale or null');});
+  });
+  if(items.length&&!any)errors.push('score-heatmap needs at least one score');
+  if(s.columnAt!==undefined){
+   if(!Array.isArray(s.columnAt)||s.columnAt.length!==cols.length)errors.push('columnAt requires one time per column');
+   else{let prev=-1;for(const a of s.columnAt){if(!finite(a,0,s.duration-.9)||!(a>prev)){errors.push('columnAt must be strictly increasing within the scene');break;}prev=a;}}
+  }
+  if(s.weakFocus!==undefined&&(!object(s.weakFocus)||Object.keys(s.weakFocus).some(k=>!['at','above','cue'].includes(k))||!finite(s.weakFocus.at,0,late)||!finite(s.weakFocus.above,min,max)))errors.push('weakFocus requires at within the scene and above within the scale');
+  if(s.highlights!==undefined){
+   if(!Array.isArray(s.highlights)||s.highlights.length<1||s.highlights.length>4)errors.push('highlights requires 1–4 entries');
+   else{let prev=-1;s.highlights.forEach((h,i)=>{
+    const p='highlights['+i+']';
+    if(!object(h)||Object.keys(h).some(k=>!['row','col','text','tone','at','cue'].includes(k))){errors.push(p+' requires row, col, tone, at and optional text / cue');return;}
+    if(!Number.isInteger(h.row)||!finite(h.row,0,items.length-1)||!Number.isInteger(h.col)||!finite(h.col,0,cols.length-1))errors.push(p+' must point to an existing cell');
+    if(!['weak','watch'].includes(h.tone))errors.push(p+'.tone must be weak or watch');
+    checkLines(errors,h.text,p+'.text',8,1,false);
+    if(!finite(h.at,0,late))errors.push(p+'.at must be within the scene (leave 0.6 s)');
+    else{if(!(h.at>prev))errors.push('highlights[].at must be strictly increasing');prev=h.at;}
+   });}
+  }
+ }
+}
+// cue：口播里的关键词。配音有逐字时间戳时，video CLI 把 items[].enterAt / callouts[].at / highlights[].at / weakFocus.at
+// 改为该词开口的时刻；没有时间戳时按字数比例估算。cue 必须出现在本场 narration.text 里。
+const normCue=s=>String(s??'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function checkCues(errors,s){
+ const hay=normCue(s.narration?.text);
+ const check=(cue,p)=>{
+  if(cue===undefined)return false;
+  checkLines(errors,cue,p,40,1);
+  if(typeof cue!=='string'||!normCue(cue))return true;
+  if(!hay)errors.push(p+' requires narration.text');
+  else if(!hay.includes(normCue(cue)))errors.push(p+' must appear in narration.text');
+  return true;
+ };
+ const items=Array.isArray(s.items)?s.items:[];
+ const cued=items.map((x,i)=>object(x)&&check(x.cue,'items['+i+'].cue')).some(Boolean);
+ for(const key of ['callouts','highlights'])if(Array.isArray(s[key]))s[key].forEach((c,i)=>object(c)&&check(c.cue,key+'['+i+'].cue'));
+ if(object(s.weakFocus))check(s.weakFocus.cue,'weakFocus.cue');
+ if(Array.isArray(s.animations))s.animations.forEach((a,i)=>object(a)&&check(a.cue,'animations['+i+'].cue'));
+ if(cued){
+  // items[].cue 只能用在接受 enterAt 的组件上：模拟对齐后的场景再校验一次。
+  const probe=structuredClone(s);let t=0;
+  for(const x of probe.items)if(object(x)){if(x.cue!==undefined){x.enterAt=Math.min(t,Math.max(0,probe.duration-.9));t+=.01}delete x.cue}
+  const e=validateScene(probe);
+  if(e.some(m=>/enterAt is not used|does not use items\[\]\.enterAt/.test(m)))errors.push('items[].cue requires a component that accepts items[].enterAt');
+ }
+}
 export function validateScene(s){
  const errors=[];
  if(!object(s))return ['scene must be an object'];
@@ -796,6 +899,8 @@ export function validateScene(s){
   checkNewBatch2Scene(errors,s);
   checkNewP2Scene(errors,s);
   checkExtensionScene(errors,s);
+  checkPipelineHeatScene(errors,s);
+  checkCues(errors,s);
   const max=s.component==='test-matrix'&&!versionedMatrix(s)?7:component?.max;
   if(!Array.isArray(s.items)||!component||s.items.length<component.min||s.items.length>max)errors.push('items count invalid'+(component?' (expected '+component.min+'–'+max+')':''));
  if(Array.isArray(s.items))s.items.forEach((x,i)=>{

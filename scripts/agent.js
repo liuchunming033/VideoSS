@@ -1,4 +1,5 @@
 // Agent-facing deterministic CLI. All asset and rendering data come from the current checkout.
+import {staticMotion} from '../src/timeline/static.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -65,6 +66,8 @@ function inspect(spec,seconds,{requireCover=false}={}){
    }
   }
   checks.push({id:'render-sampling',status:'passed',frames:frames.length});
+  const motion=staticMotion(movie,{scenes:spec.scenes});checks.push({id:'static-motion',status:motion.staticPercent>10?'warning':'passed',...motion});
+  if(motion.staticPercent>10)warnings.push('Over '+motion.limitSeconds+' s without a new visual event for '+motion.staticPercent+'% of the runtime; split long narration or add cued reveals');
   if(isEditorialCover(spec)){
    const poster=renderPoster(spec,{ratio:'16:9'}).svg;
    if(!movie.renderAt(0).html.includes(poster))die('16:9 poster differs from first frame');

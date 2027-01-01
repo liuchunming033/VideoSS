@@ -62,6 +62,8 @@ import {render as samplingLoop} from './sampling-loop.js';
 import {render as queueBatch} from './queue-batch.js';
 import {render as graphExplore} from './graph-explore.js';
 import {render as trajectoryFilter} from './trajectory-filter.js';
+import {render as layerPipeline} from './layer-pipeline.js';
+import {render as scoreHeatmap} from './score-heatmap.js';
 import {demos} from "./examples.js";
 export const components=Object.freeze({cover:{render:cover,min:1,max:4},
 hook:{render:hook,min:2,max:2},
@@ -140,5 +142,7 @@ takeaway:{render:takeaway,min:1,max:3},
  "sampling-loop":{render:samplingLoop,min:2,max:5},
  "queue-batch":{render:queueBatch,min:3,max:5},
  "graph-explore":{render:graphExplore,min:2,max:6},
- "trajectory-filter":{render:trajectoryFilter,min:3,max:5}});
+ "trajectory-filter":{render:trajectoryFilter,min:3,max:5},
+ "layer-pipeline":{render:layerPipeline,min:2,max:4,continuous:true},
+ "score-heatmap":{render:scoreHeatmap,min:2,max:6}});
 export const catalog=demos.map(({id,name,group,desc,...example})=>({id,name,group,description:desc,minItems:components[id].min,maxItems:components[id].max,example:{component:id,...example}}));

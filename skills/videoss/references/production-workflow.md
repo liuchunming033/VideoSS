@@ -6,4 +6,7 @@
 4. 查询 component-catalog 的名称、ID、minItems/maxItems 和 example，查询封面模板及图标 ID；从以下场景表达中选出最少的必要组件，不要将所有场景做成同一种卡片。分镜表的「计划使用的动画组件名称」与 `组件 ID` 必须对应同一个已注册组件，交用户确认分镜时一并核对。
 5. 封面作为完整静态首帧；正文继承 editorial 主题。横屏动画原生 16:9，3:4、9:16 是封面导出画幅，不声称已实现竖屏正文视频。
 6. 有实际旁白时间戳时，用它修正 duration、enterAt、animations；没有音频时，只提供计划时间，音画同步待实际合成。
+   - **逐句拆场**：口播长的段落按句拆成多个短场景（每场 1 句、约 5–12 秒），一场只讲一个点；首个元素 1 秒内出现，之后约每 2–4 秒随口播出现新元素。
+   - **逐字对齐**：在 `items[].cue`（或 `callouts[].cue`、`highlights[].cue`、`weakFocus.cue`）写本场口播里的关键词；Seed TTS 合成后，video CLI 按逐字时间戳把元素出现时间改为该词开口时刻（提前 0.15 秒），timeline 的 `cueMode` 记录 word-timestamps 或 estimated-by-text-weight。cue 只能用在接受 enterAt 的组件上。
+   - **静止检查**：`npm run agent -- review` 与 video produce 的 review.json 给出 `staticMotion`（超过 4 秒没有新画面事件的时长、占比、最差场景）；超过 10% 时拆场或加 cue。它是节奏启发式，不代替看片。
 7. 引擎支持 scene.duration、items[].enterAt、animations 等参数，根据 schema 和组件示例使用。不要自行创造未支持字段。每幕保留足够阅读时间。

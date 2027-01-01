@@ -3228,6 +3228,296 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "layer-pipeline"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "inputLabel": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "outputLabel": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "focus": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "callouts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "target",
+                    "text",
+                    "at"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "target": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "at": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "place": {
+                      "const": "tray"
+                    },
+                    "cue": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "not": {
+                    "required": [
+                      "enterAt"
+                    ]
+                  },
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 12,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 14,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "divert": {
+                      "enum": [
+                        "reject",
+                        "escalate"
+                      ]
+                    },
+                    "share": {
+                      "type": "number",
+                      "minimum": 0.02,
+                      "maximum": 0.5
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "scoring": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "score-heatmap"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "scoreColumns"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "scoreColumns": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "scale": {
+                "type": "object",
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 12,
+                    "pattern": "^[^\\r\\n]*$"
+                  }
+                }
+              },
+              "emptyLabel": {
+                "type": "string",
+                "maxLength": 4,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "columnAt": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "weakFocus": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "above"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "above": {
+                    "type": "number"
+                  },
+                  "cue": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                }
+              },
+              "highlights": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "row",
+                    "col",
+                    "tone",
+                    "at"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "row": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5
+                    },
+                    "col": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 8,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "tone": {
+                      "enum": [
+                        "weak",
+                        "watch"
+                      ]
+                    },
+                    "at": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "cue": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "scores"
+                  ],
+                  "not": {
+                    "required": [
+                      "enterAt"
+                    ]
+                  },
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "scores": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "required": [
@@ -3320,7 +3610,9 @@
             "sampling-loop",
             "queue-batch",
             "graph-explore",
-            "trajectory-filter"
+            "trajectory-filter",
+            "layer-pipeline",
+            "score-heatmap"
           ]
         },
         "title": {
@@ -3398,6 +3690,12 @@
                   "wipe",
                   "none"
                 ]
+              },
+              "cue": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "Narration keyword; with real word timestamps the video CLI sets at to the moment it is spoken"
               }
             }
           }
@@ -3634,6 +3932,13 @@
             "strategy.lights",
             "strategy.portfolio"
           ]
+        },
+        "cue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\r\\n]+$",
+          "description": "Narration keyword; with real word timestamps the video CLI sets enterAt to the moment it is spoken"
         }
       }
     }

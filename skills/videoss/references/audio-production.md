@@ -32,6 +32,7 @@ npm run video -- export --project outputs/voiced --out outputs/voiced-mp4
 
 ## 检验
 - timeline.json 的 actualAudioSeconds 是解码采样时长，场景时长是按帧量化的生产时长，不再伪造等于原计划时间。
-- Seed 字词对齐优先；外音有真实 cues 就使用，否则明确标记 estimated-by-text-weight 并人工校正，不能声称字级精确对齐。
+- Seed 字词对齐优先：逐字时间戳先对齐到原稿每个字，字幕按原稿标点断句（保留标点、英文空格，单条约 18 字以内）；对不上的字超过两成时退回按词切分。外音有真实 cues 就使用，否则明确标记 estimated-by-text-weight 并人工校正，不能声称字级精确对齐。
+- `items[].cue` 等关键词在有逐字时间戳时决定元素出现时刻；外音没有逐字时间戳时按字数比例估算，并在 timeline 的 `cueMode` 标为 estimated-by-text-weight。
 - 有音轨时通过 preview.html 听看，音频为播放主时钟；MP4 仅在文件真实存在、FFprobe 检查通过后宣称已输出。字幕为可选择的软字幕轨。
 - 视觉、读音、口播内容与字幕对齐、版权来源需人工/有视觉音频能力的 Agent 核对。review 状态 pending 不可以改成 passed 除非实际确认。
