@@ -271,7 +271,11 @@
             "required": [
               "component"
             ],
-            "not": {"required": ["matrixVersions"]}
+            "not": {
+              "required": [
+                "matrixVersions"
+              ]
+            }
           },
           "then": {
             "properties": {
@@ -349,7 +353,16 @@
           }
         },
         {
-          "if": {"properties": {"component": {"const": "document-journey"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "document-journey"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -369,7 +382,11 @@
                       "maxLength": 16,
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     },
-                    "value": {"type": "integer", "minimum": 1, "maximum": 999},
+                    "value": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 999
+                    },
                     "text": {
                       "type": "string",
                       "minLength": 1,
@@ -377,14 +394,25 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,1}$"
                     }
                   },
-                  "required": ["value"]
+                  "required": [
+                    "value"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "branching-runs"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "branching-runs"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -405,14 +433,26 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     }
                   },
-                  "required": ["steps", "status"]
+                  "required": [
+                    "steps",
+                    "status"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "evidence-trace"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "evidence-trace"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -445,14 +485,26 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,1}$"
                     }
                   },
-                  "required": ["text", "detail"]
+                  "required": [
+                    "text",
+                    "detail"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "coverage-zoom"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "coverage-zoom"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -472,7 +524,11 @@
                       "maxLength": 14,
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     },
-                    "value": {"type": "integer", "minimum": 1, "maximum": 1000},
+                    "value": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
                     "text": {
                       "type": "string",
                       "minLength": 1,
@@ -480,14 +536,26 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,1}$"
                     }
                   },
-                  "required": ["value", "status"]
+                  "required": [
+                    "value",
+                    "status"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "run-metrics"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "run-metrics"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -508,14 +576,25 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     }
                   },
-                  "required": ["results"]
+                  "required": [
+                    "results"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "trend-lines"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "trend-lines"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -536,15 +615,28 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     }
                   },
-                  "required": ["samples"]
+                  "required": [
+                    "samples"
+                  ]
                 }
               }
             },
-            "required": ["axisLabels"]
+            "required": [
+              "axisLabels"
+            ]
           }
         },
         {
-          "if": {"properties": {"component": {"const": "mapping-fan-in"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "mapping-fan-in"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -571,14 +663,25 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     }
                   },
-                  "required": ["value"]
+                  "required": [
+                    "value"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "judge-calibration"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "judge-calibration"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -599,14 +702,25 @@
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     }
                   },
-                  "required": ["labels"]
+                  "required": [
+                    "labels"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "score-wiring"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "score-wiring"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -626,16 +740,32 @@
                       "maxLength": 20,
                       "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                     },
-                    "value": {"type": "number", "minimum": 0, "maximum": 100}
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
                   },
-                  "required": ["value", "included"]
+                  "required": [
+                    "value",
+                    "included"
+                  ]
                 }
               }
             }
           }
         },
         {
-          "if": {"properties": {"component": {"const": "holdout-reveal"}}, "required": ["component"]},
+          "if": {
+            "properties": {
+              "component": {
+                "const": "holdout-reveal"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -658,9 +788,15 @@
                             "maxLength": 20,
                             "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                           },
-                          "value": {"type": "integer", "minimum": 1, "maximum": 1000}
+                          "value": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          }
                         },
-                        "required": ["value"]
+                        "required": [
+                          "value"
+                        ]
                       },
                       {
                         "properties": {
@@ -671,7 +807,20 @@
                             "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,1}$"
                           }
                         },
-                        "not": {"anyOf": [{"required": ["score"]}, {"required": ["enterAt"]}]}
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "score"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "enterAt"
+                              ]
+                            }
+                          ]
+                        }
                       }
                     ]
                   },
@@ -685,11 +834,21 @@
                             "maxLength": 20,
                             "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,0}$"
                           },
-                          "value": {"type": "integer", "minimum": 1, "maximum": 1000}
+                          "value": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          }
                         },
-                        "required": ["value"]
+                        "required": [
+                          "value"
+                        ]
                       },
-                      {"required": ["score"]}
+                      {
+                        "required": [
+                          "score"
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -698,289 +857,1927 @@
           }
         },
         {
-          "if": {"properties": {"component": {"const": "text-spotlight"}}, "required": ["component"]},
-          "then": {"properties": {"animations": {"maxItems": 0}, "items": {"minItems": 2, "maxItems": 6, "items": {"required": ["text"], "properties": {
-            "title": {"maxLength": 48, "pattern": "^[^\\r\\n]+$"},
-            "text": {"minLength": 1, "maxLength": 105, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,2}$"}
-          }}}}}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "text-spotlight"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 48,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "maxLength": 105,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "retrieval-ranking"}}, "required": ["component"]},
-          "then": {"required": ["queryTerms"], "properties": {
-            "queryTerms": {"type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 12, "pattern": "^[^\\r\\n]+$"}},
-            "animations": {"maxItems": 0},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["scores"], "properties": {
-              "title": {"maxLength": 22, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 40, "pattern": "^[^\\r\\n]*$"}, "enterAt": false,
-              "scores": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 10000}, "contains": {"type": "number"}}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "retrieval-ranking"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "queryTerms"
+            ],
+            "properties": {
+              "queryTerms": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "animations": {
+                "maxItems": 0
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "scores"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 22,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 40,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false,
+                    "scores": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 3,
+                      "items": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "exclusiveMinimum": 0,
+                        "maximum": 10000
+                      },
+                      "contains": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"required": ["loopControl"]},
-          "then": {"properties": {
-            "component": {"const": "loop"}, "animations": {"maxItems": 0},
-            "loopControl": {"type": "object", "additionalProperties": false, "required": ["budget", "rounds", "outcome", "successLabel", "exhaustedLabel"], "properties": {
-              "budget": {"type": "integer", "minimum": 1, "maximum": 5}, "rounds": {"type": "integer", "minimum": 1, "maximum": 5},
-              "outcome": {"enum": ["success", "exhausted"]},
-              "successLabel": {"type": "string", "minLength": 1, "maxLength": 24, "pattern": "^[^\\r\\n]+$"},
-              "exhaustedLabel": {"type": "string", "minLength": 1, "maxLength": 24, "pattern": "^[^\\r\\n]+$"}
-            }},
-            "items": {"minItems": 2, "maxItems": 6, "items": {"properties": {"title": {"maxLength": 12, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 24, "pattern": "^[^\\r\\n]*$"}, "enterAt": false}}}
-          }}
+          "if": {
+            "required": [
+              "loopControl"
+            ]
+          },
+          "then": {
+            "properties": {
+              "component": {
+                "const": "loop"
+              },
+              "animations": {
+                "maxItems": 0
+              },
+              "loopControl": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "budget",
+                  "rounds",
+                  "outcome",
+                  "successLabel",
+                  "exhaustedLabel"
+                ],
+                "properties": {
+                  "budget": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "rounds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "outcome": {
+                    "enum": [
+                      "success",
+                      "exhausted"
+                    ]
+                  },
+                  "successLabel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "pattern": "^[^\\r\\n]+$"
+                  },
+                  "exhaustedLabel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "pattern": "^[^\\r\\n]+$"
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "properties": {
+                    "title": {
+                      "maxLength": 12,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 24,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"required": ["stateFlow"]},
-          "then": {"required": ["stateFlow"], "properties": {
-            "component": {"const": "loop"}, "animations": {"maxItems": 0}, "loopControl": false,
-            "stateFlow": {"type": "object", "additionalProperties": false, "required": ["fixedWeight"], "properties": {
-              "fixedWeight": {"type": "string", "minLength": 1, "maxLength": 26, "pattern": "^[^\\r\\n]+$"},
-              "inputLabel": {"type": "string", "maxLength": 24, "pattern": "^[^\\r\\n]*$"}
-            }},
-            "items": {"minItems": 2, "maxItems": 6, "items": {"properties": {
-              "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 32, "pattern": "^[^\\r\\n]*$"}, "enterAt": false
-            }}}
-          }}
+          "if": {
+            "required": [
+              "stateFlow"
+            ]
+          },
+          "then": {
+            "required": [
+              "stateFlow"
+            ],
+            "properties": {
+              "component": {
+                "const": "loop"
+              },
+              "animations": {
+                "maxItems": 0
+              },
+              "loopControl": false,
+              "stateFlow": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fixedWeight"
+                ],
+                "properties": {
+                  "fixedWeight": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 26,
+                    "pattern": "^[^\\r\\n]+$"
+                  },
+                  "inputLabel": {
+                    "type": "string",
+                    "maxLength": 24,
+                    "pattern": "^[^\\r\\n]*$"
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 32,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"required": ["barsMode"]},
-          "then": {"required": ["barsMode"], "properties": {
-            "component": {"const": "bars"}, "barsMode": {"enum": ["percent", "delta", "log"]},
-            "unit": {"type": "string", "maxLength": 10, "pattern": "^[^\\r\\n]*$"},
-            "baseline": {"type": "number", "minimum": -1e15, "maximum": 1e15},
-            "items": {"minItems": 1, "maxItems": 5, "items": {"properties": {"value": {"type": "number", "minimum": -1e15, "maximum": 1e15}}}}
-          }, "allOf": [{"if": {"properties": {"barsMode": {"const": "delta"}}}, "then": {"required": ["baseline"]}}]}
+          "if": {
+            "required": [
+              "barsMode"
+            ]
+          },
+          "then": {
+            "required": [
+              "barsMode"
+            ],
+            "properties": {
+              "component": {
+                "const": "bars"
+              },
+              "barsMode": {
+                "enum": [
+                  "percent",
+                  "delta",
+                  "log"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 10,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "baseline": {
+                "type": "number",
+                "minimum": -1000000000000000.0,
+                "maximum": 1000000000000000.0
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": -1000000000000000.0,
+                      "maximum": 1000000000000000.0
+                    }
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "barsMode": {
+                      "const": "delta"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "baseline"
+                  ]
+                }
+              }
+            ]
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "equation-steps"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0},
-            "variables": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "object", "required": ["symbol", "meaning"], "additionalProperties": false, "properties": {
-              "symbol": {"type": "string", "minLength": 1, "maxLength": 10, "pattern": "^[^\\r\\n]+$"},
-              "meaning": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[^\\r\\n]+$"}
-            }}},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["text"], "properties": {
-              "title": {"maxLength": 72, "pattern": "^[^\\r\\n]+$"},
-              "text": {"minLength": 1, "maxLength": 96, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"},
-              "label": {"maxLength": 10, "pattern": "^[^\\r\\n]*$"},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "equation-steps"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "variables": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "symbol",
+                    "meaning"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "symbol": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "meaning": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "pattern": "^[^\\r\\n]+$"
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 72,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "maxLength": 96,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"
+                    },
+                    "label": {
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "data-funnel"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0}, "unit": {"type": "string", "maxLength": 8, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["value"], "properties": {
-              "title": {"maxLength": 14, "pattern": "^[^\\r\\n]+$"},
-              "text": {"maxLength": 52, "pattern": "^[^\\r\\n]*$"},
-              "value": {"type": "integer", "minimum": 1, "maximum": 1e15},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "data-funnel"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 14,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 52,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "value": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000000000000.0
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "frame-transform"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0}, "wipeDirection": {"enum": ["left-to-right", "right-to-left"]},
-            "focusRegions": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "required": ["x", "y", "w", "h", "label"], "additionalProperties": false, "properties": {
-              "x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1},
-              "w": {"type": "number", "exclusiveMinimum": 0.01, "maximum": 1}, "h": {"type": "number", "exclusiveMinimum": 0.01, "maximum": 1},
-              "label": {"type": "string", "minLength": 1, "maxLength": 14, "pattern": "^[^\\r\\n]+$"}
-            }}},
-            "items": {"minItems": 2, "maxItems": 2, "items": {"required": ["image", "alt"], "properties": {
-              "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "alt": {"minLength": 1, "maxLength": 50, "pattern": "^[^\\r\\n]+$"},
-              "image": {"type": "string", "pattern": "^data:image/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$"}, "enterAt": false
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "frame-transform"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "wipeDirection": {
+                "enum": [
+                  "left-to-right",
+                  "right-to-left"
+                ]
+              },
+              "focusRegions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "x",
+                    "y",
+                    "w",
+                    "h",
+                    "label"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "w": {
+                      "type": "number",
+                      "exclusiveMinimum": 0.01,
+                      "maximum": 1
+                    },
+                    "h": {
+                      "type": "number",
+                      "exclusiveMinimum": 0.01,
+                      "maximum": 1
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 14,
+                      "pattern": "^[^\\r\\n]+$"
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "required": [
+                    "image",
+                    "alt"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "alt": {
+                      "minLength": 1,
+                      "maxLength": 50,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "image": {
+                      "type": "string",
+                      "pattern": "^data:image/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "deadline-race"}}, "required": ["component"]},
-          "then": {"required": ["deadline"], "properties": {
-            "animations": {"maxItems": 0}, "deadline": {"type": "number", "minimum": 0, "maximum": 1000000},
-            "unit": {"type": "string", "maxLength": 8, "pattern": "^[^\\r\\n]*$"}, "deadlineLabel": {"type": "string", "maxLength": 24, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 2, "maxItems": 4, "items": {"required": ["value"], "properties": {
-              "title": {"maxLength": 18, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 48, "pattern": "^[^\\r\\n]*$"},
-              "value": {"type": "number", "minimum": 0, "maximum": 1000000}, "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "deadline-race"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "deadline"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "deadline": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "deadlineLabel": {
+                "type": "string",
+                "maxLength": 24,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 18,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 48,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "duplicate-fold"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0}, "foldLabel": {"type": "string", "maxLength": 16, "pattern": "^[^\\r\\n]*$"}, "unit": {"type": "string", "maxLength": 8, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 3, "maxItems": 7, "items": {"required": ["value"], "properties": {
-              "title": {"maxLength": 20, "pattern": "^[^\\r\\n]+$"}, "value": {"type": "string", "minLength": 1, "maxLength": 30, "pattern": "^[^\\r\\n]+$"},
-              "text": {"maxLength": 42, "pattern": "^[^\\r\\n]*$"}, "enterAt": false
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "duplicate-fold"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "foldLabel": {
+                "type": "string",
+                "maxLength": 16,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 3,
+                "maxItems": 7,
+                "items": {
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 20,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 42,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "annotated-figure"}}, "required": ["component"]},
-          "then": {"required": ["image"], "properties": {
-            "animations": {"maxItems": 0}, "image": {"type": "string", "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$"},
-            "imageAlt": {"type": "string", "maxLength": 100},
-            "items": {"minItems": 1, "maxItems": 5, "items": {"required": ["x", "y"], "properties": {
-              "title": {"maxLength": 12, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 40, "pattern": "^[^\\r\\n]*$"},
-              "x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "annotated-figure"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "image"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$"
+              },
+              "imageAlt": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 12,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 40,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "threshold-range"}}, "required": ["component"]},
-          "then": {"required": ["min", "max"], "properties": {
-            "animations": {"maxItems": 0}, "min": {"type": "number", "minimum": -1e15, "maximum": 1e15}, "max": {"type": "number", "minimum": -1e15, "maximum": 1e15},
-            "unit": {"type": "string", "maxLength": 8, "pattern": "^[^\\r\\n]*$"},
-            "interval": {"type": "object", "required": ["from", "to"], "additionalProperties": false, "properties": {
-              "from": {"type": "number", "minimum": -1e15, "maximum": 1e15}, "to": {"type": "number", "minimum": -1e15, "maximum": 1e15},
-              "label": {"type": "string", "maxLength": 18, "pattern": "^[^\\r\\n]*$"}
-            }},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["value"], "properties": {
-              "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 36, "pattern": "^[^\\r\\n]*$"},
-              "value": {"type": "number", "minimum": -1e15, "maximum": 1e15}, "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "threshold-range"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "min": {
+                "type": "number",
+                "minimum": -1000000000000000.0,
+                "maximum": 1000000000000000.0
+              },
+              "max": {
+                "type": "number",
+                "minimum": -1000000000000000.0,
+                "maximum": 1000000000000000.0
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "interval": {
+                "type": "object",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "type": "number",
+                    "minimum": -1000000000000000.0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "to": {
+                    "type": "number",
+                    "minimum": -1000000000000000.0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 18,
+                    "pattern": "^[^\\r\\n]*$"
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 36,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1000000000000000.0,
+                      "maximum": 1000000000000000.0
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "parameter-dials"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0},
-            "items": {"minItems": 2, "maxItems": 6, "items": {"required": ["value", "min", "max"], "properties": {
-              "title": {"maxLength": 14, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 28, "pattern": "^[^\\r\\n]*$"}, "unit": {"maxLength": 8, "pattern": "^[^\\r\\n]*$"},
-              "value": {"type": "number", "minimum": -1e15, "maximum": 1e15}, "min": {"type": "number", "minimum": -1e15, "maximum": 1e15}, "max": {"type": "number", "minimum": -1e15, "maximum": 1e15},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "parameter-dials"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "value",
+                    "min",
+                    "max"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 14,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 28,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "unit": {
+                      "maxLength": 8,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1000000000000000.0,
+                      "maximum": 1000000000000000.0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": -1000000000000000.0,
+                      "maximum": 1000000000000000.0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": -1000000000000000.0,
+                      "maximum": 1000000000000000.0
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "evidence-gap-matrix"}}, "required": ["component"]},
-          "then": {"required": ["sources"], "properties": {
-            "animations": {"maxItems": 0},
-            "sources": {"type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 14, "pattern": "^[^\\r\\n]+$"}},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["cells"], "properties": {
-              "title": {"maxLength": 18, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 28, "pattern": "^[^\\r\\n]*$"}, "enterAt": false,
-              "cells": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"enum": ["reported", "absent", "unverified", "na"]}}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "evidence-gap-matrix"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "sources"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "sources": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "cells"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 18,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 28,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false,
+                    "cells": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 4,
+                      "items": {
+                        "enum": [
+                          "reported",
+                          "absent",
+                          "unverified",
+                          "na"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "backprop-span"}}, "required": ["component"]},
-          "then": {"required": ["gradientStart"], "properties": {
-            "animations": {"maxItems": 0}, "gradientStart": {"type": "integer", "minimum": 0, "maximum": 7},
-            "forwardLabel": {"type": "string", "maxLength": 16, "pattern": "^[^\\r\\n]*$"},
-            "gradientLabel": {"type": "string", "maxLength": 16, "pattern": "^[^\\r\\n]*$"},
-            "frozenLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 3, "maxItems": 8, "items": {"required": ["title"], "properties": {
-              "title": {"maxLength": 12, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 26, "pattern": "^[^\\r\\n]*$"}, "enterAt": false
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "backprop-span"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "gradientStart"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "gradientStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "forwardLabel": {
+                "type": "string",
+                "maxLength": 16,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "gradientLabel": {
+                "type": "string",
+                "maxLength": 16,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "frozenLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 3,
+                "maxItems": 8,
+                "items": {
+                  "required": [
+                    "title"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 12,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 26,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "token-merge"}}, "required": ["component"]},
-          "then": {"required": ["initialTokens"], "properties": {
-            "animations": {"maxItems": 0},
-            "initialTokens": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"type": "string", "minLength": 1, "maxLength": 12, "pattern": "^[^\\r\\n]+$"}},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["title", "from", "to"], "properties": {
-              "title": {"type": "string", "minLength": 1, "maxLength": 28, "pattern": "^[^\\r\\n]+$"},
-              "text": {"type": "string", "maxLength": 48, "pattern": "^[^\\r\\n]*$"},
-              "from": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1, "maxLength": 10, "pattern": "^[^\\r\\n]+$"}},
-              "to": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^[^\\r\\n]+$"},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "token-merge"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "initialTokens"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "initialTokens": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 16,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "title",
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 28,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 48,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "from": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10,
+                        "pattern": "^[^\\r\\n]+$"
+                      }
+                    },
+                    "to": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "denoise-steps"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0},
-            "grid": {"type": "object", "additionalProperties": false, "required": ["columns", "rows"], "properties": {
-              "columns": {"type": "integer", "minimum": 3, "maximum": 12}, "rows": {"type": "integer", "minimum": 3, "maximum": 9},
-              "label": {"type": "string", "maxLength": 16, "pattern": "^[^\\r\\n]*$"}
-            }},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["title", "image", "alt"], "properties": {
-              "title": {"type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[^\\r\\n]+$"},
-              "text": {"type": "string", "maxLength": 48, "pattern": "^[^\\r\\n]*$"},
-              "label": {"type": "string", "maxLength": 10, "pattern": "^[^\\r\\n]*$"},
-              "alt": {"type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^\\r\\n]+$"},
-              "image": {"type": "string", "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$"},
-              "enterAt": {"type": "number", "minimum": 0}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "denoise-steps"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "grid": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "columns",
+                  "rows"
+                ],
+                "properties": {
+                  "columns": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 12
+                  },
+                  "rows": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 9
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 16,
+                    "pattern": "^[^\\r\\n]*$"
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "title",
+                    "image",
+                    "alt"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 48,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "image": {
+                      "type": "string",
+                      "pattern": "^data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$"
+                    },
+                    "enterAt": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "token-heatmap"}}, "required": ["component"]},
-          "then": {"required": ["min", "max"], "properties": {
-            "animations": {"maxItems": 0},
-            "min": {"type": "number", "minimum": -1000000, "maximum": 1000000},
-            "max": {"type": "number", "minimum": -1000000, "maximum": 1000000},
-            "decimals": {"type": "integer", "minimum": 0, "maximum": 3},
-            "negativeLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "positiveLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 4, "maxItems": 40, "items": {"required": ["title", "value"], "properties": {
-              "title": {"type": "string", "minLength": 1, "maxLength": 24, "pattern": "^[^\\r\\n]+$"},
-              "text": {"type": "string", "maxLength": 40, "pattern": "^[^\\r\\n]*$"},
-              "value": {"type": "number", "minimum": -1000000, "maximum": 1000000},
-              "enterAt": false
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "token-heatmap"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "min": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "max": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "negativeLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "positiveLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 4,
+                "maxItems": 40,
+                "items": {
+                  "required": [
+                    "title",
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 40,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "wake-cycle-timeline"}}, "required": ["component"]},
-          "then": {"properties": {
-            "animations": {"maxItems": 0},
-            "unit": {"type": "string", "maxLength": 8, "pattern": "^[^\\r\\n]*$"},
-            "runLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "asleepLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "zeroLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "wakeLabel": {"type": "string", "maxLength": 12, "pattern": "^[^\\r\\n]*$"},
-            "items": {"minItems": 2, "maxItems": 6, "items": {"required": ["title", "state", "value"], "properties": {
-              "title": {"type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[^\\r\\n]+$"},
-              "text": {"type": "string", "maxLength": 44, "pattern": "^[^\\r\\n]*$"},
-              "state": {"enum": ["run", "asleep"]},
-              "value": {"type": "number", "minimum": 0.01, "maximum": 1000000},
-              "enterAt": false
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "wake-cycle-timeline"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 8,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "runLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "asleepLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "zeroLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "wakeLabel": {
+                "type": "string",
+                "maxLength": 12,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "title",
+                    "state",
+                    "value"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 44,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "state": {
+                      "enum": [
+                        "run",
+                        "asleep"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 1000000
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"required": ["matrixVersions"]},
-          "then": {"properties": {
-            "component": {"const": "test-matrix"}, "matrixLabels": false, "animations": {"maxItems": 0}, "focusIndex": {"type": "integer", "minimum": 0, "maximum": 59},
-            "matrixVersions": {"type": "array", "minItems": 3, "maxItems": 5, "items": {"type": "object", "required": ["label"], "additionalProperties": false, "properties": {
-              "label": {"type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "detail": {"type": "string", "maxLength": 72, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"}
-            }}},
-            "items": {"minItems": 2, "maxItems": 60, "items": {"required": ["results"], "properties": {
-              "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "text": {"maxLength": 48, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"},
-              "detail": {"type": "string", "maxLength": 84, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"}, "enterAt": false,
-              "results": {"type": "array", "minItems": 3, "maxItems": 5, "items": {"enum": ["pass", "fail", "pending"]}}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "prefix-cache"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "changes"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "title"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              },
+              "changes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "required": [
+                    "mode",
+                    "title"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "append",
+                        "insert",
+                        "replace"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8
+                    },
+                    "at": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "architecture-focus"}}, "required": ["component"]},
-          "then": {"properties": {"animations": {"maxItems": 0}, "links": {"type": "array", "maxItems": 12, "items": {"type": "object", "required": ["from", "to"], "additionalProperties": false, "properties": {
-            "from": {"type": "integer", "minimum": 0, "maximum": 5}, "to": {"type": "integer", "minimum": 0, "maximum": 5}, "label": {"type": "string", "maxLength": 16, "pattern": "^[^\\r\\n]*$"}
-          }}}, "items": {"minItems": 2, "maxItems": 6, "items": {"required": ["text"], "properties": {
-            "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "text": {"minLength": 1, "maxLength": 80, "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,2}$"}, "enterAt": false
-          }}}}}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "observation-masking"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "mode": {
+                "enum": [
+                  "roles",
+                  "truncate"
+                ]
+              },
+              "views": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "headChars": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 80
+              },
+              "tailChars": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 80
+              },
+              "collapseAt": {
+                "type": "number",
+                "minimum": 0
+              },
+              "warning": {
+                "type": "string",
+                "maxLength": 60,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "title"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,2}$"
+                    },
+                    "visible": {
+                      "enum": [
+                        "both",
+                        "first",
+                        "second"
+                      ]
+                    },
+                    "truncate": {
+                      "type": "boolean"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "content-retention"}}, "required": ["component"]},
-          "then": {"required": ["roundLabels"], "properties": {"animations": {"maxItems": 0}, "roundLabels": {"type": "array", "minItems": 2, "maxItems": 5, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 12, "pattern": "^[^\\r\\n]+$"}},
-            "items": {"minItems": 2, "maxItems": 5, "items": {"required": ["text", "history"], "properties": {
-              "title": {"maxLength": 16, "pattern": "^[^\\r\\n]+$"}, "text": {"minLength": 1, "maxLength": 26, "pattern": "^[^\\r\\n]+$"}, "enterAt": false, "pinned": {"type": "boolean"},
-              "history": {"type": "array", "minItems": 2, "maxItems": 5, "items": {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {
-                "status": {"enum": ["kept", "changed", "lost"]}, "value": {"type": "string", "minLength": 1, "maxLength": 26, "pattern": "^[^\\r\\n]+$"}
-              }, "if": {"properties": {"status": {"const": "changed"}}}, "then": {"required": ["value"]}, "else": {"properties": {"value": false}}}}
-            }}}
-          }}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "retrieval-hop"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "answer": {
+                "type": "string",
+                "maxLength": 60,
+                "pattern": "^[^\\r\\n]+$"
+              },
+              "answerLabel": {
+                "type": "string",
+                "maxLength": 10,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "required": [
+                    "title",
+                    "text"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "entity": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "pattern": "^[^\\r\\n]*$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"not": {"required": ["matrixVersions"]}},
-          "then": {"properties": {"items": {"maxItems": 7}}}
+          "if": {
+            "properties": {
+              "component": {
+                "const": "index-build"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "update": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "title",
+                  "tokens"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "append",
+                      "replace"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "pattern": "^[^\\r\\n]+$"
+                  },
+                  "tokens": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10,
+                      "pattern": "^[^\\r\\n]+$"
+                    }
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "title",
+                    "tokens"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "tokens": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10,
+                        "pattern": "^[^\\r\\n]+$"
+                      }
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties": {"component": {"const": "recap-wall"}}, "required": ["component"]},
+          "if": {
+            "required": [
+              "matrixVersions"
+            ]
+          },
+          "then": {
+            "properties": {
+              "component": {
+                "const": "test-matrix"
+              },
+              "matrixLabels": false,
+              "animations": {
+                "maxItems": 0
+              },
+              "focusIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 59
+              },
+              "matrixVersions": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 72,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 60,
+                "items": {
+                  "required": [
+                    "results"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "maxLength": 48,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 84,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*)?$"
+                    },
+                    "enterAt": false,
+                    "results": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 5,
+                      "items": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "pending"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "architecture-focus"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "links": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]*$"
+                    }
+                  }
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 6,
+                "items": {
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[^\\r\\n]*(?:(?:\\r\\n|[\\r\\n])[^\\r\\n]*){0,2}$"
+                    },
+                    "enterAt": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "content-retention"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "required": [
+              "roundLabels"
+            ],
+            "properties": {
+              "animations": {
+                "maxItems": 0
+              },
+              "roundLabels": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 5,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "^[^\\r\\n]+$"
+                }
+              },
+              "items": {
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "required": [
+                    "text",
+                    "history"
+                  ],
+                  "properties": {
+                    "title": {
+                      "maxLength": 16,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "maxLength": 26,
+                      "pattern": "^[^\\r\\n]+$"
+                    },
+                    "enterAt": false,
+                    "pinned": {
+                      "type": "boolean"
+                    },
+                    "history": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "kept",
+                              "changed",
+                              "lost"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 26,
+                            "pattern": "^[^\\r\\n]+$"
+                          }
+                        },
+                        "if": {
+                          "properties": {
+                            "status": {
+                              "const": "changed"
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        "else": {
+                          "properties": {
+                            "value": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "matrixVersions"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "maxItems": 7
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "recap-wall"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
           "then": {
             "properties": {
               "title": {
@@ -1008,6 +2805,426 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "quota-rebalance"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "veto-gate"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "durable-workflow"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "version-invalidation"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "memory-lifecycle"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "receding-plan"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "prompt-patch"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "bootstrap-ci"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "streaming-draft"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "video-patches"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "cross-frame-attention"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "filmstrip-review"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "merge-versions"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "command-files"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "weight-inspect"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "speculative-decode"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "event-metric-matrix"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "sampling-loop"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "queue-batch"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "graph-explore"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "trajectory-filter"
+              }
+            },
+            "required": [
+              "component"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 5
               }
             }
           }
@@ -1078,7 +3295,32 @@
             "token-merge",
             "denoise-steps",
             "token-heatmap",
-            "wake-cycle-timeline"
+            "wake-cycle-timeline",
+            "prefix-cache",
+            "observation-masking",
+            "retrieval-hop",
+            "index-build",
+            "quota-rebalance",
+            "veto-gate",
+            "durable-workflow",
+            "version-invalidation",
+            "memory-lifecycle",
+            "receding-plan",
+            "prompt-patch",
+            "bootstrap-ci",
+            "streaming-draft",
+            "video-patches",
+            "cross-frame-attention",
+            "filmstrip-review",
+            "merge-versions",
+            "command-files",
+            "weight-inspect",
+            "speculative-decode",
+            "event-metric-matrix",
+            "sampling-loop",
+            "queue-batch",
+            "graph-explore",
+            "trajectory-filter"
           ]
         },
         "title": {

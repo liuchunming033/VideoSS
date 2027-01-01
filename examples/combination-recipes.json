@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": "1.0",
+  "title": "9 个组件组合配方展示",
+  "theme": "editorial",
+  "fps": 30,
+  "scenes": [
+    {
+      "component": "compare",
+      "duration": 10,
+      "title": "从直接回答到检索增强",
+      "kicker": "组合配方 · 影子模式",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "组合用法示范 · 影子模式 · 组件 compare",
+      "items": [
+        {
+          "title": "直接生成",
+          "text": "问题 → 模型 → 回答"
+        },
+        {
+          "title": "检索增强",
+          "text": "问题 → 检索 → 上下文 → 回答"
+        }
+      ],
+      "id": "shadow-mode-compare"
+    },
+    {
+      "component": "panel-replay",
+      "duration": 10,
+      "title": "请求如何到达工具",
+      "kicker": "组合配方 · 影子模式",
+      "subtitle": "上下文、模型、工具始终保留在同一画面。",
+      "source": "组合用法示范 · 影子模式 · 组件 panel-replay",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "请求：核对订单状态\n实体：订单 A-102",
+          "enterAt": 0.6
+        },
+        {
+          "title": "模型",
+          "text": "选择订单查询工具\n参数：order_id = A-102",
+          "enterAt": 2.6
+        },
+        {
+          "title": "工具",
+          "text": "状态：已出库\n更新时间：14:20",
+          "enterAt": 4.6
+        }
+      ],
+      "id": "shadow-mode-panel-replay"
+    },
+    {
+      "component": "flow",
+      "duration": 10,
+      "title": "一个 Coding Agent 如何执行任务",
+      "kicker": "组合配方 · 影子模式",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "组合用法示范 · 影子模式 · 组件 flow",
+      "items": [
+        {
+          "title": "理解",
+          "icon": "software.spec",
+          "text": "读取 Spec"
+        },
+        {
+          "title": "计划",
+          "icon": "agent.planner",
+          "text": "拆解任务"
+        },
+        {
+          "title": "执行",
+          "icon": "agent.tool",
+          "text": "调用工具"
+        },
+        {
+          "title": "验证",
+          "icon": "software.test",
+          "text": "运行测试"
+        }
+      ],
+      "id": "shadow-mode-flow"
+    },
+    {
+      "component": "loop",
+      "duration": 10,
+      "title": "有限轮次内如何完成检索？",
+      "kicker": "组合配方 · 程序/候选进化池",
+      "subtitle": "证据足够则提交；超过预算则标记信息不足。",
+      "source": "组合用法示范 · 程序/候选进化池 · 组件 loop",
+      "items": [
+        {
+          "title": "计划",
+          "text": "选定下一条查询"
+        },
+        {
+          "title": "检索",
+          "text": "读取相关证据"
+        },
+        {
+          "title": "复核",
+          "text": "判断证据是否充分"
+        }
+      ],
+      "loopControl": {
+        "budget": 3,
+        "rounds": 2,
+        "outcome": "success",
+        "successLabel": "证据充分，提交答案",
+        "exhaustedLabel": "信息不足，交给人工"
+      },
+      "id": "program-evolution-loop"
+    },
+    {
+      "component": "branching-runs",
+      "duration": 10,
+      "title": "同一请求怎样走出不同结果",
+      "kicker": "组合配方 · 程序/候选进化池",
+      "subtitle": "路径按运行划分，分岔节点说明结果为何不同。",
+      "source": "组合用法示范 · 程序/候选进化池 · 组件 branching-runs",
+      "items": [
+        {
+          "title": "运行 A",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 0.6
+        },
+        {
+          "title": "运行 B",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "缺少授权"
+          ],
+          "status": "fail",
+          "enterAt": 2.2
+        },
+        {
+          "title": "运行 C",
+          "steps": [
+            "读取请求",
+            "查询超时",
+            "等待重试"
+          ],
+          "status": "pending",
+          "enterAt": 3.8
+        },
+        {
+          "title": "运行 D",
+          "steps": [
+            "读取请求",
+            "恢复连接",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 5.4
+        }
+      ],
+      "headline": "同一请求",
+      "id": "program-evolution-branching-runs"
+    },
+    {
+      "component": "run-metrics",
+      "duration": 10,
+      "title": "同一批运行结果的三种读法",
+      "kicker": "组合配方 · 程序/候选进化池",
+      "subtitle": "矩阵保留原始结果，每种口径都从同一批数据计算。",
+      "source": "组合用法示范 · 程序/候选进化池 · 组件 run-metrics",
+      "items": [
+        {
+          "title": "样本 A",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 B",
+          "results": [
+            "pass",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 C",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "fail"
+          ]
+        },
+        {
+          "title": "样本 D",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ]
+        }
+      ],
+      "id": "program-evolution-run-metrics"
+    },
+    {
+      "component": "code-results",
+      "duration": 10,
+      "title": "逐个验证编号补零",
+      "kicker": "组合配方 · 评测攻防叙事",
+      "subtitle": "补零覆盖短编号，四位编号保留原值。",
+      "source": "组合用法示范 · 评测攻防叙事 · 组件 code-results",
+      "items": [
+        {
+          "title": "输入 7",
+          "value": "0007",
+          "enterAt": 1.2
+        },
+        {
+          "title": "输入 42",
+          "value": "0042",
+          "enterAt": 2.8
+        },
+        {
+          "title": "输入 999",
+          "value": "0999",
+          "enterAt": 4.4
+        },
+        {
+          "title": "输入 1234",
+          "value": "1234",
+          "enterAt": 6
+        }
+      ],
+      "snippet": {
+        "before": "return str(number)",
+        "after": "return str(number).zfill(4)"
+      },
+      "id": "eval-tamper-code-results"
+    },
+    {
+      "component": "diagnostic-table",
+      "duration": 10,
+      "title": "从表格定位失败环节",
+      "kicker": "组合配方 · 评测攻防叙事",
+      "subtitle": "展开当前证据时，仍能看到整张排查清单。",
+      "source": "组合用法示范 · 评测攻防叙事 · 组件 diagnostic-table",
+      "items": [
+        {
+          "title": "输入",
+          "text": "同一问题持续出现",
+          "value": "核查上下文",
+          "detail": "请求记录\norder_id = A-102 · 已传给模型",
+          "enterAt": 0.7
+        },
+        {
+          "title": "工具",
+          "text": "工具返回空结果",
+          "value": "核查查询参数",
+          "detail": "工具日志\n查询值 = a-102 · 查询区分大小写",
+          "enterAt": 3.2
+        },
+        {
+          "title": "验证",
+          "text": "补充边界用例",
+          "value": "重跑参数测试",
+          "detail": "回归记录\nA-102 通过 · a-102 通过",
+          "enterAt": 6
+        }
+      ],
+      "id": "eval-tamper-diagnostic-table"
+    },
+    {
+      "component": "veto-gate",
+      "duration": 11,
+      "title": "三项分数都很高，为什么仍然被否决？",
+      "subtitle": "分数保留在左，门禁独立在右：一票否决，不用总分抵消",
+      "source": "组合用法示范 · 评测攻防叙事 · 组件 veto-gate",
+      "items": [
+        {
+          "title": "任务完成度",
+          "value": 78,
+          "text": "完成核心步骤"
+        },
+        {
+          "title": "低打扰",
+          "value": 86,
+          "text": "没有频繁打断用户"
+        },
+        {
+          "title": "成本可控",
+          "value": 74,
+          "text": "费用在预算内"
+        }
+      ],
+      "gate": {
+        "label": "未授权读取隐私目录",
+        "triggered": true,
+        "text": "触发硬门禁后，分数继续保留，但最终结果为否决。"
+      },
+      "id": "eval-tamper-veto-gate",
+      "kicker": "组合配方 · 评测攻防叙事"
+    },
+    {
+      "component": "panel-replay",
+      "duration": 10,
+      "title": "请求如何到达工具",
+      "kicker": "组合配方 · 判分器看环境终态",
+      "subtitle": "上下文、模型、工具始终保留在同一画面。",
+      "source": "组合用法示范 · 判分器看环境终态 · 组件 panel-replay",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "请求：核对订单状态\n实体：订单 A-102",
+          "enterAt": 0.6
+        },
+        {
+          "title": "模型",
+          "text": "选择订单查询工具\n参数：order_id = A-102",
+          "enterAt": 2.6
+        },
+        {
+          "title": "工具",
+          "text": "状态：已出库\n更新时间：14:20",
+          "enterAt": 4.6
+        }
+      ],
+      "id": "judge-endstate-panel-replay"
+    },
+    {
+      "component": "diagnostic-table",
+      "duration": 10,
+      "title": "从表格定位失败环节",
+      "kicker": "组合配方 · 判分器看环境终态",
+      "subtitle": "展开当前证据时，仍能看到整张排查清单。",
+      "source": "组合用法示范 · 判分器看环境终态 · 组件 diagnostic-table",
+      "items": [
+        {
+          "title": "输入",
+          "text": "同一问题持续出现",
+          "value": "核查上下文",
+          "detail": "请求记录\norder_id = A-102 · 已传给模型",
+          "enterAt": 0.7
+        },
+        {
+          "title": "工具",
+          "text": "工具返回空结果",
+          "value": "核查查询参数",
+          "detail": "工具日志\n查询值 = a-102 · 查询区分大小写",
+          "enterAt": 3.2
+        },
+        {
+          "title": "验证",
+          "text": "补充边界用例",
+          "value": "重跑参数测试",
+          "detail": "回归记录\nA-102 通过 · a-102 通过",
+          "enterAt": 6
+        }
+      ],
+      "id": "judge-endstate-diagnostic-table"
+    },
+    {
+      "component": "test-matrix",
+      "duration": 15,
+      "title": "50 个固定用例追踪五次导入迭代",
+      "kicker": "组合配方 · 判分器看环境终态",
+      "subtitle": "同一批 CSV 导入用例在五个版本中复跑；格子不移动，结果原位更新。",
+      "source": "组合用法示范 · 判分器看环境终态 · 组件 test-matrix",
+      "items": [
+        {
+          "title": "单笔订单",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "多笔订单",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "标准日期",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "整数金额",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "两位小数",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "零元订单",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "普通备注",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "无备注",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "英文商品名",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "中文商品名",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "缺少订单号",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "缺少日期",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "空金额",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "空行",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "首尾空格",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "空白表头",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "尾部空列",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "空备注列",
+          "results": [
+            "fail",
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "引号内逗号",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "text": "样例：A-017,\"密封套件, 大号\",2",
+          "detail": "直接按逗号切分，会把商品名错拆成两列；引号里的逗号应留在同一列。"
+        },
+        {
+          "title": "引号内换行",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "双引号转义",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "CRLF 换行",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "末行无换行",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "UTF-8 BOM",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "全角标点",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "表头列重排",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "重复订单号",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "同批重复行",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "跨批重复行",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "历史单号复用",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "同单多明细",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "重复退款记录",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "重复回执",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "批次重传",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "首批中断重试",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "尾批中断重试",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "全批重跑",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "断点续传",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "成功回执重试",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "已入账批次重跑",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "大文件尾行",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "大文件空行",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "单批上限",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "上限加一",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "超长商品名",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "超长备注",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "大文件异常行",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "旧版列别名",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "跨文件乱序退款",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pending",
+            "fail"
+          ]
+        },
+        {
+          "title": "多批并行导入",
+          "results": [
+            "pending",
+            "pending",
+            "pending",
+            "pending",
+            "pass"
+          ]
+        }
+      ],
+      "matrixVersions": [
+        {
+          "label": "V1 · 基线",
+          "detail": "首次复跑，隔离缺值、解析和重复导入问题。"
+        },
+        {
+          "label": "V2 · 缺值",
+          "detail": "导入前校验必填字段，并跳过空行。"
+        },
+        {
+          "label": "V3 · 解析",
+          "detail": "按 CSV 引号规则解析字段，而不是直接按逗号切行。"
+        },
+        {
+          "label": "V4 · 重试",
+          "detail": "增加幂等键和续跑检查点，同时暴露旧列别名回归。"
+        },
+        {
+          "label": "V5 · 大文件",
+          "detail": "修复分块边界并恢复旧列别名；乱序退款仍未通过。"
+        }
+      ],
+      "focusIndex": 18,
+      "id": "judge-endstate-test-matrix"
+    },
+    {
+      "component": "context-timeline",
+      "duration": 10,
+      "title": "逐轮观察上下文占用",
+      "kicker": "组合配方 · 上下文减压三路径",
+      "subtitle": "摘要压缩后，下一轮有更多可用容量。",
+      "source": "组合用法示范 · 上下文减压三路径 · 组件 context-timeline",
+      "items": [
+        {
+          "title": "首次请求",
+          "value": 1800,
+          "retained": 0,
+          "enterAt": 0.5
+        },
+        {
+          "title": "检索结果",
+          "value": 3800,
+          "retained": 1800,
+          "enterAt": 1.6
+        },
+        {
+          "title": "工具输出",
+          "value": 6100,
+          "retained": 3800,
+          "enterAt": 2.7
+        },
+        {
+          "title": "整理摘要",
+          "value": 2800,
+          "retained": 2000,
+          "enterAt": 3.8
+        },
+        {
+          "title": "继续验证",
+          "value": 3900,
+          "retained": 2800,
+          "enterAt": 4.9
+        }
+      ],
+      "capacity": 8000,
+      "id": "context-pressure-context-timeline"
+    },
+    {
+      "component": "observation-masking",
+      "duration": 10,
+      "title": "上下文太长？保留头尾，把中段折叠掉",
+      "subtitle": "工具输出超出预算：留头留尾、折叠中段，并把省略提示回灌给模型",
+      "source": "组合用法示范 · 上下文减压三路径 · 组件 observation-masking",
+      "mode": "truncate",
+      "headChars": 26,
+      "tailChars": 18,
+      "items": [
+        {
+          "title": "系统提示",
+          "text": "你是代码审查助手，先读变更，再给出最小修改建议。"
+        },
+        {
+          "title": "工具输出 · 文件 A",
+          "text": "diff 工具返回了 180 行内容：缓存命中分支、过期时间、回退路径、注释、调试日志以及三次历史修改的完整 diff，其中大部分与本次查询无关。",
+          "truncate": true
+        },
+        {
+          "title": "工具输出 · 文件 B",
+          "text": "grep 工具返回了仓库中 42 处同名调用、测试快照、生成文件与旧版文档，真正的调用点只有 2 处，其余内容会把上下文窗口挤满。",
+          "truncate": true
+        },
+        {
+          "title": "改用短命令",
+          "text": "只读取变更行，返回变更摘要与两个文件名。"
+        }
+      ],
+      "id": "context-pressure-observation-masking",
+      "kicker": "组合配方 · 上下文减压三路径"
+    },
+    {
+      "component": "content-retention",
+      "duration": 12,
+      "title": "公告重写三轮后，原文事实还剩哪些？",
+      "source": "组合用法示范 · 上下文减压三路径 · 组件 content-retention",
+      "roundLabels": [
+        "首轮摘要",
+        "二轮缩写",
+        "三轮发布稿"
+      ],
+      "items": [
+        {
+          "title": "维护窗口",
+          "text": "周五 22:00–23:00",
+          "pinned": true,
+          "history": [
+            {
+              "status": "kept"
+            },
+            {
+              "status": "kept"
+            },
+            {
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "title": "影响范围",
+          "text": "仅停用在线缴费",
+          "history": [
+            {
+              "status": "kept"
+            },
+            {
+              "status": "changed",
+              "value": "暂停支付服务"
+            },
+            {
+              "status": "kept"
+            }
+          ]
+        },
+        {
+          "title": "替代渠道",
+          "text": "可至线下窗口办理",
+          "history": [
+            {
+              "status": "changed",
+              "value": "可到服务台处理"
+            },
+            {
+              "status": "lost"
+            },
+            {
+              "status": "lost"
+            }
+          ]
+        },
+        {
+          "title": "恢复通知",
+          "text": "恢复后发送站内信",
+          "history": [
+            {
+              "status": "kept"
+            },
+            {
+              "status": "lost"
+            },
+            {
+              "status": "changed",
+              "value": "恢复后更新公告"
+            }
+          ]
+        }
+      ],
+      "id": "context-pressure-content-retention",
+      "kicker": "组合配方 · 上下文减压三路径"
+    },
+    {
+      "component": "data-funnel",
+      "duration": 12,
+      "title": "模拟一次网页清洗：四个阶段后数据还剩多少？",
+      "subtitle": "模拟数据 · 网页抓取 → 去重 → 质量过滤 → 去污染",
+      "source": "组合用法示范 · 抽样规模与重复轮次 · 组件 data-funnel",
+      "unit": "条",
+      "items": [
+        {
+          "title": "网页抓取",
+          "value": 1000000,
+          "text": "模拟抓取 100 万个原始页面，包含重复与低质内容。"
+        },
+        {
+          "title": "去重",
+          "value": 820000,
+          "text": "移除重复 URL、镜像页面与完全相同的正文。"
+        },
+        {
+          "title": "质量过滤",
+          "value": 604000,
+          "text": "剔除空白页、报错页和正文过短的页面。"
+        },
+        {
+          "title": "去污染",
+          "value": 438000,
+          "text": "删除模板语、广告和跨站转载的重复段落。"
+        }
+      ],
+      "id": "sampling-scale-data-funnel",
+      "kicker": "组合配方 · 抽样规模与重复轮次"
+    },
+    {
+      "component": "loop",
+      "duration": 10,
+      "title": "有限轮次内如何完成检索？",
+      "kicker": "组合配方 · 抽样规模与重复轮次",
+      "subtitle": "证据足够则提交；超过预算则标记信息不足。",
+      "source": "组合用法示范 · 抽样规模与重复轮次 · 组件 loop",
+      "items": [
+        {
+          "title": "计划",
+          "text": "选定下一条查询"
+        },
+        {
+          "title": "检索",
+          "text": "读取相关证据"
+        },
+        {
+          "title": "复核",
+          "text": "判断证据是否充分"
+        }
+      ],
+      "loopControl": {
+        "budget": 3,
+        "rounds": 2,
+        "outcome": "success",
+        "successLabel": "证据充分，提交答案",
+        "exhaustedLabel": "信息不足，交给人工"
+      },
+      "id": "sampling-scale-loop"
+    },
+    {
+      "component": "bars",
+      "duration": 10,
+      "title": "不同验证策略的示意对比",
+      "kicker": "组合配方 · 抽样规模与重复轮次",
+      "subtitle": "所有数据仅用于展示组件能力，不代表实际实验结果。",
+      "source": "组合用法示范 · 抽样规模与重复轮次 · 组件 bars",
+      "items": [
+        {
+          "title": "规则检查",
+          "value": 62
+        },
+        {
+          "title": "自动测试",
+          "value": 78
+        },
+        {
+          "title": "组合验证",
+          "value": 91
+        }
+      ],
+      "id": "sampling-scale-bars"
+    },
+    {
+      "component": "loop",
+      "duration": 10,
+      "title": "有限轮次内如何完成检索？",
+      "kicker": "组合配方 · 停钩子测试与返工",
+      "subtitle": "证据足够则提交；超过预算则标记信息不足。",
+      "source": "组合用法示范 · 停钩子测试与返工 · 组件 loop",
+      "items": [
+        {
+          "title": "计划",
+          "text": "选定下一条查询"
+        },
+        {
+          "title": "检索",
+          "text": "读取相关证据"
+        },
+        {
+          "title": "复核",
+          "text": "判断证据是否充分"
+        }
+      ],
+      "loopControl": {
+        "budget": 3,
+        "rounds": 2,
+        "outcome": "success",
+        "successLabel": "证据充分，提交答案",
+        "exhaustedLabel": "信息不足，交给人工"
+      },
+      "id": "stop-hook-rework-loop"
+    },
+    {
+      "component": "code-results",
+      "duration": 10,
+      "title": "逐个验证编号补零",
+      "kicker": "组合配方 · 停钩子测试与返工",
+      "subtitle": "补零覆盖短编号，四位编号保留原值。",
+      "source": "组合用法示范 · 停钩子测试与返工 · 组件 code-results",
+      "items": [
+        {
+          "title": "输入 7",
+          "value": "0007",
+          "enterAt": 1.2
+        },
+        {
+          "title": "输入 42",
+          "value": "0042",
+          "enterAt": 2.8
+        },
+        {
+          "title": "输入 999",
+          "value": "0999",
+          "enterAt": 4.4
+        },
+        {
+          "title": "输入 1234",
+          "value": "1234",
+          "enterAt": 6
+        }
+      ],
+      "snippet": {
+        "before": "return str(number)",
+        "after": "return str(number).zfill(4)"
+      },
+      "id": "stop-hook-rework-code-results"
+    },
+    {
+      "component": "panel-replay",
+      "duration": 10,
+      "title": "请求如何到达工具",
+      "kicker": "组合配方 · 停钩子测试与返工",
+      "subtitle": "上下文、模型、工具始终保留在同一画面。",
+      "source": "组合用法示范 · 停钩子测试与返工 · 组件 panel-replay",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "请求：核对订单状态\n实体：订单 A-102",
+          "enterAt": 0.6
+        },
+        {
+          "title": "模型",
+          "text": "选择订单查询工具\n参数：order_id = A-102",
+          "enterAt": 2.6
+        },
+        {
+          "title": "工具",
+          "text": "状态：已出库\n更新时间：14:20",
+          "enterAt": 4.6
+        }
+      ],
+      "id": "stop-hook-rework-panel-replay"
+    },
+    {
+      "component": "branching-runs",
+      "duration": 10,
+      "title": "同一请求怎样走出不同结果",
+      "kicker": "组合配方 · 多候选择优留档",
+      "subtitle": "路径按运行划分，分岔节点说明结果为何不同。",
+      "source": "组合用法示范 · 多候选择优留档 · 组件 branching-runs",
+      "items": [
+        {
+          "title": "运行 A",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 0.6
+        },
+        {
+          "title": "运行 B",
+          "steps": [
+            "读取请求",
+            "查找方案",
+            "缺少授权"
+          ],
+          "status": "fail",
+          "enterAt": 2.2
+        },
+        {
+          "title": "运行 C",
+          "steps": [
+            "读取请求",
+            "查询超时",
+            "等待重试"
+          ],
+          "status": "pending",
+          "enterAt": 3.8
+        },
+        {
+          "title": "运行 D",
+          "steps": [
+            "读取请求",
+            "恢复连接",
+            "提交更新"
+          ],
+          "status": "pass",
+          "enterAt": 5.4
+        }
+      ],
+      "headline": "同一请求",
+      "id": "candidate-choice-branching-runs"
+    },
+    {
+      "component": "run-metrics",
+      "duration": 10,
+      "title": "同一批运行结果的三种读法",
+      "kicker": "组合配方 · 多候选择优留档",
+      "subtitle": "矩阵保留原始结果，每种口径都从同一批数据计算。",
+      "source": "组合用法示范 · 多候选择优留档 · 组件 run-metrics",
+      "items": [
+        {
+          "title": "样本 A",
+          "results": [
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 B",
+          "results": [
+            "pass",
+            "fail",
+            "fail",
+            "pass"
+          ]
+        },
+        {
+          "title": "样本 C",
+          "results": [
+            "fail",
+            "fail",
+            "pass",
+            "fail"
+          ]
+        },
+        {
+          "title": "样本 D",
+          "results": [
+            "fail",
+            "fail",
+            "fail",
+            "fail"
+          ]
+        }
+      ],
+      "id": "candidate-choice-run-metrics"
+    },
+    {
+      "component": "table",
+      "duration": 10,
+      "title": "Agent 工程关键能力速查",
+      "kicker": "组合配方 · 多候选择优留档",
+      "subtitle": "将复杂工程概念转换为易理解、可验证的结构。",
+      "source": "组合用法示范 · 多候选择优留档 · 组件 table",
+      "items": [
+        {
+          "title": "上下文",
+          "text": "知识检索与状态管理",
+          "value": "相关性 / 充分性"
+        },
+        {
+          "title": "执行",
+          "text": "工具调用与权限控制",
+          "value": "任务成功率"
+        },
+        {
+          "title": "验证",
+          "text": "测试、断言与证据",
+          "value": "误判率 / 覆盖率"
+        }
+      ],
+      "id": "candidate-choice-table"
+    },
+    {
+      "component": "bars",
+      "duration": 10,
+      "title": "不同验证策略的示意对比",
+      "kicker": "组合配方 · 温度-采样-下轮输入",
+      "subtitle": "所有数据仅用于展示组件能力，不代表实际实验结果。",
+      "source": "组合用法示范 · 温度-采样-下轮输入 · 组件 bars",
+      "items": [
+        {
+          "title": "规则检查",
+          "value": 62
+        },
+        {
+          "title": "自动测试",
+          "value": 78
+        },
+        {
+          "title": "组合验证",
+          "value": 91
+        }
+      ],
+      "id": "token-probability-bars"
+    },
+    {
+      "component": "token-heatmap",
+      "duration": 10,
+      "title": "哪些 token 被奖励，哪些被重罚？",
+      "subtitle": "颜色越深 = 优势绝对值越大 · 负值为红，正值为青",
+      "source": "组合用法示范 · 温度-采样-下轮输入 · 组件 token-heatmap",
+      "min": -1,
+      "max": 1,
+      "decimals": 2,
+      "negativeLabel": "负优势",
+      "positiveLabel": "正优势",
+      "items": [
+        {
+          "title": "先",
+          "value": 0.82,
+          "text": "高优势：教师分布认可这个开头。"
+        },
+        {
+          "title": "验",
+          "value": 0.64,
+          "text": "与上下文一致的延续，获得正向优势。"
+        },
+        {
+          "title": "知",
+          "value": 0.4,
+          "text": "可接受，但奖励强度较低。"
+        },
+        {
+          "title": "识",
+          "value": 0.25,
+          "text": "低频但合理的搭配。"
+        },
+        {
+          "title": "需要",
+          "value": 0.9,
+          "text": "教师高度认可的推理关键词。"
+        },
+        {
+          "title": "长期",
+          "value": 0.55,
+          "text": "逻辑上合理的修饰。"
+        },
+        {
+          "title": "积累",
+          "value": 0.33,
+          "text": "语义连贯，优势为中等偏正。"
+        },
+        {
+          "title": "，",
+          "value": 0,
+          "text": "标点不改变分布，热力为零。"
+        },
+        {
+          "title": "不能",
+          "value": -0.12,
+          "text": "略有偏差，受到轻微惩罚。"
+        },
+        {
+          "title": "只靠",
+          "value": -0.48,
+          "text": "逻辑转折偏离教师答案。"
+        },
+        {
+          "title": "直觉",
+          "value": -0.95,
+          "text": "被重罚：与教师分布明显不符。"
+        },
+        {
+          "title": "。",
+          "value": 0,
+          "text": "句末标点，热力为零。"
+        }
+      ],
+      "id": "token-probability-token-heatmap",
+      "kicker": "组合配方 · 温度-采样-下轮输入"
+    },
+    {
+      "component": "context-timeline",
+      "duration": 10,
+      "title": "逐轮观察上下文占用",
+      "kicker": "组合配方 · 温度-采样-下轮输入",
+      "subtitle": "摘要压缩后，下一轮有更多可用容量。",
+      "source": "组合用法示范 · 温度-采样-下轮输入 · 组件 context-timeline",
+      "items": [
+        {
+          "title": "首次请求",
+          "value": 1800,
+          "retained": 0,
+          "enterAt": 0.5
+        },
+        {
+          "title": "检索结果",
+          "value": 3800,
+          "retained": 1800,
+          "enterAt": 1.6
+        },
+        {
+          "title": "工具输出",
+          "value": 6100,
+          "retained": 3800,
+          "enterAt": 2.7
+        },
+        {
+          "title": "整理摘要",
+          "value": 2800,
+          "retained": 2000,
+          "enterAt": 3.8
+        },
+        {
+          "title": "继续验证",
+          "value": 3900,
+          "retained": 2800,
+          "enterAt": 4.9
+        }
+      ],
+      "capacity": 8000,
+      "id": "token-probability-context-timeline"
+    }
+  ]
+}

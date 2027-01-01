@@ -1,15 +1,24 @@
 // Studio browser module; composed by scripts/studio.js.
-let component=API.catalog.find(c=>c.id==="architecture"),compTime=component.example.duration,compRun=0,compPlaying=false,compLast=0;
-const componentResults=()=>API.catalog.filter(c=>{const q=$("componentSearch").value.trim().toLowerCase();return !q||q.split(/\s+/).every(t=>[c.id,c.name,c.group,c.description,c.example.title].some(x=>x.toLowerCase().includes(t)))});
+let component=API.catalog.find(c=>c.id==="architecture"),compTime=component.example.duration,compRun=0,compPlaying=false,compLast=0,componentGroupFilter=null;
+function componentQueryResults(){const q=$("componentSearch").value.trim().toLowerCase();return API.catalog.filter(c=>!q||q.split(/\s+/).every(t=>[c.id,c.name,c.group,c.description,c.example.title].some(x=>x.toLowerCase().includes(t))))}
+function componentResults(){
+ const q=$("componentSearch").value.trim();
+ const items=componentQueryResults(),filter=componentGroupFilter??(q?"all":component.group);
+ return filter==="all"?items:items.filter(c=>c.group===filter);
+}
 function componentMenu(){
- const items=componentResults(),root=$("componentList");root.replaceChildren();$("componentCount").textContent=items.length+" / "+API.catalog.length+" 个基础组件";
+ const q=$("componentSearch").value.trim(),all=componentQueryResults(),filter=componentGroupFilter??(q?"all":component.group);
+ const items=filter==="all"?all:all.filter(c=>c.group===filter),tabs=$("componentTabs");tabs.replaceChildren();
+ const groups=[...new Set(API.catalog.map(c=>c.group))];
+ const tab=(value,label,count)=>{const pick=()=>{componentGroupFilter=value;const pool=(q?componentQueryResults():API.catalog).filter(c=>value==="all"||c.group===value);if(pool.length&&!pool.some(c=>c.id===component.id)){component=pool[0];componentConfigure(true)}componentMenu()};const b=makeButton("",pick,"component-tab"+(filter===value?" active":""));b.setAttribute("aria-pressed",String(filter===value));b.append(el("span","",label),el("small","",String(count)));tabs.append(b)};
+ tab("all","全部",all.length);
+ for(const g of groups){const count=all.filter(c=>c.group===g).length;if(q&&count===0)continue;tab(g,g,count)}
+ $("componentCount").textContent=(q?'搜索“'+q+'” · ':'')+(filter==="all"?"全部分类":filter)+" · "+items.length+" / "+API.catalog.length+" 个基础组件";
+ const root=$("componentList");root.replaceChildren();
  if(!items.length){root.append(el("div","empty","无匹配组件"));return}
- for(const g of [...new Set(items.map(x=>x.group))]){
-  root.append(el("h3","component-group",g));
-  for(const c of items.filter(x=>x.group===g)){
-   const b=makeButton("",()=>{component=c;componentConfigure(true);componentMenu()},"component-link"+(c.id===component.id?" active":""));
-   b.setAttribute("aria-pressed",String(c.id===component.id));b.append(el("span","",c.name),el("code","",c.id));root.append(b);
-  }
+ for(const c of items){
+  const b=makeButton(c.name,()=>{component=c;if(!$("componentSearch").value.trim())componentGroupFilter=c.group;componentConfigure(true);componentMenu()},"component-chip"+(c.id===component.id?" active":""));
+  b.title=c.name+" · "+c.id;b.setAttribute("aria-pressed",String(c.id===component.id));root.append(b);
  }
 }
 function componentOptions(){return {theme:$("componentTheme").value,tone:tone(),series:scene().poster?.series,brand:scene().poster?.brand}}
@@ -37,7 +46,10 @@ function componentConfigure(reset=false){
  componentFrame(reset?d:compTime);msg("",false,"componentStatus");
 }
 $("componentTab").onclick=()=>setView("components");
-$("componentSearch").oninput=()=>{const items=componentResults();if(items.length&&!items.some(x=>x.id===component.id)){component=items[0];componentConfigure(true)}componentMenu()};
+$("componentSearch").oninput=()=>{
+ const q=$("componentSearch").value.trim();componentGroupFilter=q?"all":component.group;
+ const items=componentResults();if(q&&items.length&&!items.some(x=>x.id===component.id)){component=items[0];componentConfigure(true)}componentMenu();
+};
 $("componentTheme").onchange=()=>componentConfigure(false);
 $("componentPlay").onclick=()=>compPlaying?componentPause():componentPlay();
 $("componentReplay").onclick=()=>{componentPause();componentFrame(0);componentPlay()};

@@ -37,6 +37,31 @@ import {render as tokenMerge} from './token-merge.js';
 import {render as denoiseSteps} from './denoise-steps.js';
 import {render as tokenHeatmap} from './token-heatmap.js';
 import {render as wakeCycleTimeline} from './wake-cycle-timeline.js';
+import {render as prefixCache} from './prefix-cache.js';
+import {render as observationMasking} from './observation-masking.js';
+import {render as retrievalHop} from './retrieval-hop.js';
+import {render as indexBuild} from './index-build.js';
+import {render as quotaRebalance} from './quota-rebalance.js';
+import {render as vetoGate} from './veto-gate.js';
+import {render as durableWorkflow} from './durable-workflow.js';
+import {render as versionInvalidation} from './version-invalidation.js';
+import {render as memoryLifecycle} from './memory-lifecycle.js';
+import {render as recedingPlan} from './receding-plan.js';
+import {render as promptPatch} from './prompt-patch.js';
+import {render as bootstrapCi} from './bootstrap-ci.js';
+import {render as streamingDraft} from './streaming-draft.js';
+import {render as videoPatches} from './video-patches.js';
+import {render as crossFrameAttention} from './cross-frame-attention.js';
+import {render as filmstripReview} from './filmstrip-review.js';
+import {render as mergeVersions} from './merge-versions.js';
+import {render as commandFiles} from './command-files.js';
+import {render as weightInspect} from './weight-inspect.js';
+import {render as speculativeDecode} from './speculative-decode.js';
+import {render as eventMetricMatrix} from './event-metric-matrix.js';
+import {render as samplingLoop} from './sampling-loop.js';
+import {render as queueBatch} from './queue-batch.js';
+import {render as graphExplore} from './graph-explore.js';
+import {render as trajectoryFilter} from './trajectory-filter.js';
 import {demos} from "./examples.js";
 export const components=Object.freeze({cover:{render:cover,min:1,max:4},
 hook:{render:hook,min:2,max:2},
@@ -90,5 +115,30 @@ takeaway:{render:takeaway,min:1,max:3},
  "token-merge":{render:tokenMerge,min:2,max:5},
  "denoise-steps":{render:denoiseSteps,min:2,max:5},
  "token-heatmap":{render:tokenHeatmap,min:4,max:40},
- "wake-cycle-timeline":{render:wakeCycleTimeline,min:2,max:6}});
+ "wake-cycle-timeline":{render:wakeCycleTimeline,min:2,max:6},
+ "prefix-cache":{render:prefixCache,min:2,max:6},
+ "observation-masking":{render:observationMasking,min:2,max:6},
+ "retrieval-hop":{render:retrievalHop,min:2,max:4},
+ "index-build":{render:indexBuild,min:2,max:5},
+ "quota-rebalance":{render:quotaRebalance,min:2,max:5},
+ "veto-gate":{render:vetoGate,min:2,max:5},
+ "durable-workflow":{render:durableWorkflow,min:3,max:6},
+ "version-invalidation":{render:versionInvalidation,min:2,max:5},
+ "memory-lifecycle":{render:memoryLifecycle,min:2,max:6},
+ "receding-plan":{render:recedingPlan,min:2,max:6},
+ "prompt-patch":{render:promptPatch,min:2,max:6},
+ "bootstrap-ci":{render:bootstrapCi,min:2,max:4},
+ "streaming-draft":{render:streamingDraft,min:2,max:6},
+ "video-patches":{render:videoPatches,min:2,max:5},
+ "cross-frame-attention":{render:crossFrameAttention,min:2,max:4},
+ "filmstrip-review":{render:filmstripReview,min:3,max:5},
+ "merge-versions":{render:mergeVersions,min:2,max:5},
+ "command-files":{render:commandFiles,min:2,max:5},
+ "weight-inspect":{render:weightInspect,min:2,max:4},
+ "speculative-decode":{render:speculativeDecode,min:3,max:6},
+ "event-metric-matrix":{render:eventMetricMatrix,min:3,max:5},
+ "sampling-loop":{render:samplingLoop,min:2,max:5},
+ "queue-batch":{render:queueBatch,min:3,max:5},
+ "graph-explore":{render:graphExplore,min:2,max:6},
+ "trajectory-filter":{render:trajectoryFilter,min:3,max:5}});
 export const catalog=demos.map(({id,name,group,desc,...example})=>({id,name,group,description:desc,minItems:components[id].min,maxItems:components[id].max,example:{component:id,...example}}));

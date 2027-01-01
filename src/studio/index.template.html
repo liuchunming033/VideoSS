@@ -28,7 +28,11 @@
 </aside>
 </main>
 <main id="componentView" class="component-view" hidden>
-<aside class="component-menu"><h2>基础动画组件</h2><input id="componentSearch" class="component-search" placeholder="搜索：架构、流程、指标…" aria-label="搜索组件"><div id="componentCount" class="component-count"></div><div id="componentList" class="component-list"></div></aside>
+<section class="component-browser" aria-label="组件浏览">
+<div class="component-browser-head"><div class="component-browser-title"><h2>基础动画组件</h2><span id="componentCount" class="component-count"></span></div><input id="componentSearch" class="component-search" placeholder="搜索：架构、流程、指标…" aria-label="搜索组件"></div>
+<div id="componentTabs" class="component-tabs" role="tablist" aria-label="组件分类"></div>
+<div id="componentList" class="component-pills" role="group" aria-label="组件列表"></div>
+</section>
 <section class="component-stage">
 <div class="component-top"><div><h2 id="componentName"></h2><p id="componentDesc"></p></div><select id="componentTheme" aria-label="预览主题"><option value="editorial">封面同源主题</option><option value="clean">清爽工程</option><option value="night">深色技术</option></select></div>
 <div id="componentViewport" class="component-viewport"><div id="componentMount" class="component-mount"></div></div>

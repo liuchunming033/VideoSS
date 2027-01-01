@@ -18,6 +18,31 @@ import {tokenMergeDemo} from './token-merge-demo.js';
 import {denoiseStepsDemo} from './denoise-steps-demo.js';
 import {tokenHeatmapDemo} from './token-heatmap-demo.js';
 import {wakeCycleTimelineDemo} from './wake-cycle-timeline-demo.js';
+import {prefixCacheDemo} from './prefix-cache-demo.js';
+import {observationMaskingDemo} from './observation-masking-demo.js';
+import {retrievalHopDemo} from './retrieval-hop-demo.js';
+import {indexBuildDemo} from './index-build-demo.js';
+import {quotaRebalanceDemo} from './quota-rebalance-demo.js';
+import {vetoGateDemo} from './veto-gate-demo.js';
+import {durableWorkflowDemo} from './durable-workflow-demo.js';
+import {versionInvalidationDemo} from './version-invalidation-demo.js';
+import {memoryLifecycleDemo} from './memory-lifecycle-demo.js';
+import {recedingPlanDemo} from './receding-plan-demo.js';
+import {promptPatchDemo} from './prompt-patch-demo.js';
+import {bootstrapCiDemo} from './bootstrap-ci-demo.js';
+import {streamingDraftDemo} from './streaming-draft-demo.js';
+import {videoPatchesDemo} from './video-patches-demo.js';
+import {crossFrameAttentionDemo} from './cross-frame-attention-demo.js';
+import {filmstripReviewDemo} from './filmstrip-review-demo.js';
+import {mergeVersionsDemo} from './merge-versions-demo.js';
+import {commandFilesDemo} from './command-files-demo.js';
+import {weightInspectDemo} from './weight-inspect-demo.js';
+import {speculativeDecodeDemo} from './speculative-decode-demo.js';
+import {eventMetricMatrixDemo} from './event-metric-matrix-demo.js';
+import {samplingLoopDemo} from './sampling-loop-demo.js';
+import {queueBatchDemo} from './queue-batch-demo.js';
+import {graphExploreDemo} from './graph-explore-demo.js';
+import {trajectoryFilterDemo} from './trajectory-filter-demo.js';
 const {id:matrixDemoId,component:matrixDemoComponent,...versionedMatrixExample}=matrixVersionsDemo;
 const D=(id,group,name,desc,title,items,extra={})=>({id,group,name,desc,duration:10,title,kicker:"工程方法 · 知识可视化",subtitle:"将复杂工程概念转换为易理解、可验证的结构。",source:"原创示例 · AI Native 工程学习",items,...extra});
 export const demos=[
@@ -71,5 +96,8 @@ D("diagnostic-table","工程实践","诊断表逐行展开","按讲解顺序在 
  ...reviewDemos(D),spotlightDemo,rankingDemo,architectureFocusDemo,contentRetentionDemo,
  equationStepsDemo,dataFunnelDemo,frameTransformDemo,deadlineRaceDemo,duplicateFoldDemo,annotatedFigureDemo,
  thresholdRangeDemo,parameterDialsDemo,evidenceGapMatrixDemo,backpropSpanDemo,
- tokenMergeDemo,denoiseStepsDemo,tokenHeatmapDemo,wakeCycleTimelineDemo
+ tokenMergeDemo,denoiseStepsDemo,tokenHeatmapDemo,wakeCycleTimelineDemo,
+ prefixCacheDemo,observationMaskingDemo,retrievalHopDemo,indexBuildDemo,
+ quotaRebalanceDemo,vetoGateDemo,durableWorkflowDemo,versionInvalidationDemo,memoryLifecycleDemo,
+ recedingPlanDemo, promptPatchDemo, bootstrapCiDemo, streamingDraftDemo, videoPatchesDemo, crossFrameAttentionDemo, filmstripReviewDemo, mergeVersionsDemo, commandFilesDemo, weightInspectDemo, speculativeDecodeDemo, eventMetricMatrixDemo, samplingLoopDemo, queueBatchDemo, graphExploreDemo, trajectoryFilterDemo
 ];

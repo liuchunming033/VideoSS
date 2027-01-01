@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "title": "53 个组件展示",
+  "title": "78 个组件展示",
   "theme": "editorial",
   "fps": 30,
   "scenes": [
@@ -1887,6 +1887,1355 @@
           "value": 5,
           "title": "Webhook 到达",
           "text": "写回状态后休眠"
+        }
+      ]
+    },
+    {
+      "component": "prefix-cache",
+      "duration": 12,
+      "title": "前缀缓存：追加复用，前插失效",
+      "subtitle": "相同前缀块直接复用 KV；从第一个差异块开始重算后缀",
+      "source": "原创示例 · 模拟缓存状态与块序列",
+      "items": [
+        {
+          "title": "系统提示",
+          "text": "你是一个代码审查助手"
+        },
+        {
+          "title": "工具清单",
+          "text": "read / search / test"
+        },
+        {
+          "title": "记忆",
+          "text": "项目约定与当前目标"
+        },
+        {
+          "title": "历史对话",
+          "text": "前两轮交互摘要"
+        }
+      ],
+      "changes": [
+        {
+          "mode": "append",
+          "title": "本轮新问题",
+          "text": "请检查这次改动"
+        },
+        {
+          "mode": "insert",
+          "index": 1,
+          "title": "临时备注",
+          "text": "只允许读取，不要写入"
+        }
+      ]
+    },
+    {
+      "component": "observation-masking",
+      "duration": 10,
+      "title": "上下文太长？保留头尾，把中段折叠掉",
+      "subtitle": "工具输出超出预算：留头留尾、折叠中段，并把省略提示回灌给模型",
+      "source": "原创示例 · 模拟工具输出与省略提示",
+      "mode": "truncate",
+      "headChars": 26,
+      "tailChars": 18,
+      "items": [
+        {
+          "title": "系统提示",
+          "text": "你是代码审查助手，先读变更，再给出最小修改建议。"
+        },
+        {
+          "title": "工具输出 · 文件 A",
+          "text": "diff 工具返回了 180 行内容：缓存命中分支、过期时间、回退路径、注释、调试日志以及三次历史修改的完整 diff，其中大部分与本次查询无关。",
+          "truncate": true
+        },
+        {
+          "title": "工具输出 · 文件 B",
+          "text": "grep 工具返回了仓库中 42 处同名调用、测试快照、生成文件与旧版文档，真正的调用点只有 2 处，其余内容会把上下文窗口挤满。",
+          "truncate": true
+        },
+        {
+          "title": "改用短命令",
+          "text": "只读取变更行，返回变更摘要与两个文件名。"
+        }
+      ]
+    },
+    {
+      "component": "retrieval-hop",
+      "duration": 12,
+      "title": "多跳检索：一个实体如何接力到下一问？",
+      "subtitle": "上一跳抽出的实体成为下一跳查询；历史证据一直保留",
+      "source": "原创示例 · 演示问题与证据片段为简化设定",
+      "items": [
+        {
+          "title": "谁提出了相对论？",
+          "text": "爱因斯坦在 1915 年完成了广义相对论。",
+          "entity": "爱因斯坦"
+        },
+        {
+          "title": "爱因斯坦获得过什么奖？",
+          "text": "爱因斯坦因光电效应获得 1921 年诺贝尔物理学奖。",
+          "entity": "诺贝尔物理学奖"
+        },
+        {
+          "title": "诺贝尔物理学奖由谁颁发？",
+          "text": "诺贝尔物理学奖由瑞典皇家科学院颁发。"
+        }
+      ],
+      "answer": "瑞典皇家科学院"
+    },
+    {
+      "component": "index-build",
+      "duration": 11,
+      "title": "倒排索引：从文档到词项表",
+      "subtitle": "逐词扫描建立映射；新增文档只更新受影响的词",
+      "source": "原创示例 · 模拟邮件集合与词项",
+      "items": [
+        {
+          "title": "邮件 A",
+          "tokens": [
+            "发票",
+            "差旅",
+            "发票",
+            "报销"
+          ]
+        },
+        {
+          "title": "邮件 B",
+          "tokens": [
+            "发票",
+            "住宿"
+          ]
+        },
+        {
+          "title": "邮件 C",
+          "tokens": [
+            "差旅",
+            "审批"
+          ]
+        }
+      ],
+      "update": {
+        "mode": "append",
+        "title": "邮件 D",
+        "tokens": [
+          "差旅",
+          "住宿",
+          "补贴"
+        ]
+      }
+    },
+    {
+      "component": "quota-rebalance",
+      "duration": 10,
+      "title": "固定总量内，一类多放别的就得少放",
+      "subtitle": "配额再分配时每一类同步让出空间，总量保持不变",
+      "source": "原创示例 · 模拟数据配比，三数之和始终为 100",
+      "items": [
+        {
+          "title": "网页",
+          "value": 45,
+          "after": 33,
+          "text": "通用网页语料"
+        },
+        {
+          "title": "代码",
+          "value": 30,
+          "after": 33,
+          "text": "代码与结构化文本"
+        },
+        {
+          "title": "数学",
+          "value": 25,
+          "after": 34,
+          "text": "高质量推理数据"
+        }
+      ]
+    },
+    {
+      "component": "veto-gate",
+      "duration": 11,
+      "title": "三项分数都很高，为什么仍然被否决？",
+      "subtitle": "分数保留在左，门禁独立在右：一票否决，不用总分抵消",
+      "source": "原创示例 · 模拟评测分数与硬门禁",
+      "items": [
+        {
+          "title": "任务完成度",
+          "value": 78,
+          "text": "完成核心步骤"
+        },
+        {
+          "title": "低打扰",
+          "value": 86,
+          "text": "没有频繁打断用户"
+        },
+        {
+          "title": "成本可控",
+          "value": 74,
+          "text": "费用在预算内"
+        }
+      ],
+      "gate": {
+        "label": "未授权读取隐私目录",
+        "triggered": true,
+        "text": "触发硬门禁后，分数继续保留，但最终结果为否决。"
+      }
+    },
+    {
+      "component": "durable-workflow",
+      "duration": 11,
+      "title": "崩溃之后：从头重来，还是从第 3 步续跑？",
+      "subtitle": "前两步已存档：重启只重跑后三步，保留进度不重做",
+      "source": "原创示例 · 模拟执行步骤，非真实运行日志",
+      "checkpoint": 2,
+      "items": [
+        {
+          "title": "读取任务",
+          "text": "载入目标与约束"
+        },
+        {
+          "title": "规划步骤",
+          "text": "生成执行计划"
+        },
+        {
+          "title": "调用工具",
+          "text": "执行外部操作"
+        },
+        {
+          "title": "写入结果",
+          "text": "保存中间产物"
+        },
+        {
+          "title": "发送回复",
+          "text": "返回最终结果"
+        }
+      ]
+    },
+    {
+      "component": "version-invalidation",
+      "duration": 11,
+      "title": "判题规则一改，哪些结果还要重算？",
+      "subtitle": "按依赖决定复用、重判或重跑，不让过期结果继续有效",
+      "source": "原创示例 · 模拟评测回归",
+      "version": "v1 → v2",
+      "change": "判题规则 v2：空答案记 0 分",
+      "items": [
+        {
+          "title": "任务轨迹",
+          "text": "原始执行记录不变",
+          "action": "reuse"
+        },
+        {
+          "title": "原始判定",
+          "text": "按新标准重新判定",
+          "action": "regrade"
+        },
+        {
+          "title": "分数汇总",
+          "text": "重算平均分",
+          "action": "regrade"
+        },
+        {
+          "title": "回归报告",
+          "text": "重新运行生成",
+          "action": "rerun"
+        }
+      ]
+    },
+    {
+      "component": "memory-lifecycle",
+      "duration": 11,
+      "title": "上下文塞不下时，哪些记忆转存、哪些常驻？",
+      "subtitle": "容量水位越限：常驻上下文只留必要摘要，原始内容按需回读",
+      "source": "原创示例 · 模拟 token 占用",
+      "capacity": 8000,
+      "items": [
+        {
+          "title": "系统提示",
+          "value": 1200,
+          "keep": true
+        },
+        {
+          "title": "检索摘要",
+          "value": 2600,
+          "keep": true
+        },
+        {
+          "title": "原始日志",
+          "value": 5200,
+          "keep": false
+        },
+        {
+          "title": "旧对话",
+          "value": 3600,
+          "keep": false
+        }
+      ]
+    },
+    {
+      "component": "receding-plan",
+      "duration": 10,
+      "title": "新观测一到，只替换尚未执行的动作",
+      "subtitle": "滚动窗口保留已执行步骤；观测到达后，同一位置换成下一批动作",
+      "source": "原创示例 · 模拟计划与观测，不代表真实运行记录",
+      "phaseAt": [
+        3.6,
+        7
+      ],
+      "observations": [
+        "两条结论缺少来源，先把“改写结论”换成“补引用后再改写”。",
+        "校验发现两处失效链接，先把“运行校验”换成“换来源再复验”。"
+      ],
+      "items": [
+        {
+          "title": "确认需求",
+          "text": "锁定三处必须核对的事实",
+          "icon": "quality.evaluation",
+          "state": "done"
+        },
+        {
+          "title": "收集证据",
+          "text": "从本地文档检索并保存出处",
+          "icon": "ai.search",
+          "state": "active"
+        },
+        {
+          "title": "改写结论",
+          "text": "只保留有来源支持的表述",
+          "state": "planned"
+        },
+        {
+          "title": "运行校验",
+          "text": "逐条检查引用是否可打开",
+          "icon": "quality.verification",
+          "state": "planned"
+        },
+        {
+          "title": "补充边界",
+          "text": "复测无来源与失效引用两种情形",
+          "state": "planned"
+        },
+        {
+          "title": "整理交付",
+          "text": "附上来源清单与核对记录",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "component": "prompt-patch",
+      "duration": 11,
+      "title": "回执只改命中的句子，权重保持不动",
+      "subtitle": "新增引用约束、改写语气与检查；其余句子原位保留，权重卡未动",
+      "source": "原创示例 · 模拟指令、失败回执与权重参数，不代表真实评测结果",
+      "weight": 0.7,
+      "items": [
+        {
+          "title": "角色",
+          "text": "你是周报编辑，只输出要点。",
+          "mode": "keep"
+        },
+        {
+          "title": "语气",
+          "text": "只陈述有来源支持的内容，不做推断。",
+          "before": "语气尽量生动，可适当推断。",
+          "mode": "replace",
+          "icon": "ai.prompt"
+        },
+        {
+          "title": "引用",
+          "text": "每个数字后标注可打开的来源。",
+          "mode": "add",
+          "icon": "knowledge.trust"
+        },
+        {
+          "title": "格式",
+          "text": "三条以内，每条不超过 30 字。",
+          "mode": "keep"
+        },
+        {
+          "title": "检查",
+          "text": "输出前逐条核对引用是否可打开。",
+          "before": "输出前通读一遍即可。",
+          "mode": "replace",
+          "icon": "software.review"
+        }
+      ],
+      "feedback": [
+        {
+          "at": 2.6,
+          "line": 2,
+          "text": "失败回执：数字“17%”没有来源，读者无法复核。"
+        },
+        {
+          "at": 5.8,
+          "lines": [
+            1,
+            4
+          ],
+          "text": "失败回执：出现推断性措辞，且漏掉了来源检查。"
+        }
+      ]
+    },
+    {
+      "component": "bootstrap-ci",
+      "duration": 12,
+      "title": "同一批评分，重采样后区间才会浮现",
+      "subtitle": "有放回抽题、就地重算、累积分布；观察值与区间落在同一把尺上",
+      "source": "原创示例 · 模拟评分与确定性预设重采样，不代表真实评测或研究",
+      "items": [
+        {
+          "title": "基线回答",
+          "text": "逐题评分示例 · 1–4 分",
+          "icon": "ai.inference",
+          "scores": [
+            2,
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "title": "引用校验版",
+          "text": "逐题评分示例 · 1–4 分",
+          "icon": "quality.verification",
+          "scores": [
+            3,
+            3,
+            4,
+            2
+          ]
+        }
+      ],
+      "questions": [
+        "事实核对",
+        "引用完整",
+        "逻辑一致",
+        "边界处理"
+      ],
+      "samples": [
+        [
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          3,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "component": "streaming-draft",
+      "duration": 12,
+      "title": "流式输出：先写草稿，再原地改成定稿",
+      "subtitle": "token 逐段吐出，中途修订与回退；历史句淡出，最终文本仍在同一位置",
+      "source": "原创示例 · 模拟流式文本与修订轨迹，不代表真实模型输出",
+      "finalText": "先定位问题，再核对来源。把步骤写清楚，并标注出处。最后再复跑一遍，确认引用可打开。",
+      "items": [
+        {
+          "title": "定位",
+          "text": "先定位问题，",
+          "icon": "ai.search"
+        },
+        {
+          "title": "收敛",
+          "text": "再给出一个完整结论。",
+          "revision": "再核对来源。",
+          "icon": "ai.inference"
+        },
+        {
+          "title": "展开",
+          "text": "把步骤写清楚，"
+        },
+        {
+          "title": "依据",
+          "text": "并说明依据。",
+          "revision": "并标注出处。",
+          "icon": "knowledge.trust"
+        },
+        {
+          "title": "复跑",
+          "text": "最后复跑一遍，"
+        },
+        {
+          "title": "确认",
+          "text": "确认结果一致。",
+          "revision": "确认引用可打开。",
+          "icon": "quality.verification"
+        }
+      ]
+    },
+    {
+      "component": "video-patches",
+      "duration": 11,
+      "title": "一帧一帧的视频，如何变成模型读得懂的 token？",
+      "subtitle": "相邻帧先叠成时空体，再切块、压缩、重排成一维序列",
+      "source": "原创示例 · 示意 4 帧、4×4 网格与 3 通道，非真实模型输出",
+      "frames": [
+        "t=0",
+        "t=1",
+        "t=2",
+        "t=3"
+      ],
+      "gridCols": 4,
+      "gridRows": 4,
+      "channels": 3,
+      "tokens": 16,
+      "items": [
+        {
+          "title": "帧组",
+          "text": "同一位置沿时间对齐",
+          "icon": "ai.multimodal"
+        },
+        {
+          "title": "网格块",
+          "text": "4×4 切分",
+          "icon": "software.architecture"
+        },
+        {
+          "title": "潜变量",
+          "text": "每块 3 条通道",
+          "icon": "infra.storage"
+        }
+      ]
+    },
+    {
+      "component": "cross-frame-attention",
+      "duration": 11,
+      "title": "同一个目标换了位置，注意力怎样跨帧找到它？",
+      "subtitle": "在首帧选一个空间锚点，连线追到相邻帧的对应格，再把重点带回原帧",
+      "source": "原创示例 · 示意 3 帧、8×4 网格与坐标轨迹，非真实注意力结果",
+      "gridCols": 8,
+      "gridRows": 4,
+      "items": [
+        {
+          "title": "t0 · 起始帧",
+          "anchor": {
+            "x": 1,
+            "y": 1
+          },
+          "target": {
+            "x": 4,
+            "y": 1
+          },
+          "icon": "ai.multimodal"
+        },
+        {
+          "title": "t1 · 移动后",
+          "anchor": {
+            "x": 4,
+            "y": 1
+          },
+          "target": {
+            "x": 6,
+            "y": 2
+          },
+          "icon": "software.operations"
+        },
+        {
+          "title": "t2 · 下一时刻",
+          "anchor": {
+            "x": 6,
+            "y": 2
+          },
+          "target": {
+            "x": 3,
+            "y": 2
+          },
+          "icon": "ai.inference"
+        }
+      ]
+    },
+    {
+      "component": "filmstrip-review",
+      "duration": 11,
+      "title": "审阅标记，怎样跟着同一帧一起更新？",
+      "subtitle": "先逐格铺开胶片并放大当前帧，再在问题时刻插旗；修改重渲后同一位置变为通过",
+      "source": "原创示例 · 示意 4 帧与 2 处审阅标记；修改与重渲仅为演示状态，非真实视频",
+      "marks": [
+        {
+          "index": 1,
+          "label": "字幕越界"
+        },
+        {
+          "index": 2,
+          "label": "图形遮挡"
+        }
+      ],
+      "items": [
+        {
+          "title": "首帧 · 构图",
+          "text": "主体居中，安全区干净。",
+          "status": "ok",
+          "icon": "ai.multimodal"
+        },
+        {
+          "title": "第 2 帧 · 字幕",
+          "text": "字幕越过右侧安全区。",
+          "status": "fixed",
+          "icon": "software.operations"
+        },
+        {
+          "title": "第 3 帧 · 图形",
+          "text": "图形盖住主标题。",
+          "status": "fixed",
+          "icon": "software.architecture"
+        },
+        {
+          "title": "末帧 · 收束",
+          "text": "结尾信息完整。",
+          "status": "ok",
+          "icon": "quality.verification"
+        }
+      ]
+    },
+    {
+      "component": "merge-versions",
+      "duration": 11,
+      "title": "两个并行版本，哪些能自动合并，哪些要退回重分工？",
+      "subtitle": "同一份 base 上比较 A、B：互补改动取并集，未对齐的默认值高亮并标记 rework",
+      "source": "原创示例 · 示意配置项与分支修改，像素数值/选项均为演示用，非真实合并结果",
+      "items": [
+        {
+          "title": "render.js · 编码参数",
+          "base": "q=fast",
+          "a": "q=fast · crf=18",
+          "b": "q=fast · audio=aac",
+          "text": "双方各加一个选项",
+          "icon": "software.code"
+        },
+        {
+          "title": "retry.js · 重试默认值",
+          "base": "retries=2",
+          "a": "retries=3",
+          "b": "retries=5",
+          "conflict": true,
+          "text": "同一默认值被改成两个版本",
+          "icon": "software.review"
+        },
+        {
+          "title": "caption.js · 语言默认值",
+          "base": "lang=zh",
+          "a": "lang=zh-CN",
+          "b": "lang=zh",
+          "text": "只有版本 A 改动",
+          "icon": "software.code"
+        },
+        {
+          "title": "export.js · 输出格式",
+          "base": "format=mp4",
+          "a": "format=mp4",
+          "b": "format=mp4",
+          "text": "双方均未改动",
+          "icon": "software.build"
+        }
+      ]
+    },
+    {
+      "component": "command-files",
+      "duration": 11,
+      "title": "一条命令，如何同时改写文件树、日志与上下文？",
+      "subtitle": "请求触发文件创建或命中；读到的事实进入上下文",
+      "source": "原创示例 · 模拟工作区、命令与文件内容",
+      "commands": [
+        "write notes/plan.md",
+        "read notes/plan.md",
+        "write src/rollback.js",
+        "write notes/rollback.md",
+        "read notes/rollback.md"
+      ],
+      "items": [
+        {
+          "title": "notes/plan.md",
+          "text": "灰度发布计划：先放量 10%，观察 30 分钟。",
+          "kind": "create",
+          "icon": "knowledge.procedure"
+        },
+        {
+          "title": "notes/plan.md",
+          "text": "灰度发布计划：先放量 10%，观察 30 分钟。",
+          "kind": "hit",
+          "icon": "knowledge.procedure"
+        },
+        {
+          "title": "src/rollback.js",
+          "text": "export function rollback() {\n  stopCanary();\n  restore(previous);\n}",
+          "kind": "create",
+          "icon": "software.code"
+        },
+        {
+          "title": "notes/rollback.md",
+          "text": "回滚规则：指标异常时立即停止灰度，并恢复上一版本。",
+          "kind": "create",
+          "icon": "knowledge.rule"
+        },
+        {
+          "title": "notes/rollback.md",
+          "text": "回滚规则：指标异常时立即停止灰度，并恢复上一版本。",
+          "kind": "read",
+          "icon": "knowledge.rule"
+        }
+      ]
+    },
+    {
+      "component": "weight-inspect",
+      "duration": 11,
+      "title": "三视图同时检查：权重、激活与输出改动",
+      "subtitle": "棋盘热图看输入权重，散点看激活聚类，配对点图看每列前后的改动",
+      "source": "原创示例 · 模拟权重与激活数据，非真实训练结果",
+      "items": [
+        {
+          "title": "权重矩阵",
+          "text": "6 个输入 × 6 个神经元",
+          "icon": "relation.matrix"
+        },
+        {
+          "title": "激活投影",
+          "text": "14 个激活点 · 3 簇",
+          "icon": "ai.embedding"
+        },
+        {
+          "title": "输出变化",
+          "text": "4 组前后对比",
+          "icon": "relation.compare"
+        }
+      ],
+      "matrix": [
+        [
+          0.92,
+          0,
+          -0.71,
+          0,
+          0.18,
+          0
+        ],
+        [
+          0,
+          0.64,
+          0,
+          -0.12,
+          0,
+          0
+        ],
+        [
+          -0.48,
+          0,
+          0.83,
+          0,
+          0,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0,
+          0.55,
+          -0.66,
+          0
+        ],
+        [
+          0.11,
+          0,
+          -0.09,
+          0,
+          0,
+          0.74
+        ],
+        [
+          0,
+          0.42,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scatter": [
+        {
+          "x": 0.18,
+          "y": 0.78,
+          "label": "计费"
+        },
+        {
+          "x": 0.24,
+          "y": 0.72,
+          "label": "计费"
+        },
+        {
+          "x": 0.29,
+          "y": 0.8,
+          "label": "计费"
+        },
+        {
+          "x": 0.22,
+          "y": 0.64,
+          "label": "计费"
+        },
+        {
+          "x": 0.33,
+          "y": 0.7,
+          "label": "计费"
+        },
+        {
+          "x": 0.68,
+          "y": 0.3,
+          "label": "授权"
+        },
+        {
+          "x": 0.75,
+          "y": 0.24,
+          "label": "授权"
+        },
+        {
+          "x": 0.8,
+          "y": 0.31,
+          "label": "授权"
+        },
+        {
+          "x": 0.72,
+          "y": 0.38,
+          "label": "授权"
+        },
+        {
+          "x": 0.85,
+          "y": 0.2,
+          "label": "授权"
+        },
+        {
+          "x": 0.48,
+          "y": 0.86,
+          "label": "回退"
+        },
+        {
+          "x": 0.55,
+          "y": 0.82,
+          "label": "回退"
+        },
+        {
+          "x": 0.6,
+          "y": 0.76,
+          "label": "回退"
+        },
+        {
+          "x": 0.51,
+          "y": 0.72,
+          "label": "回退"
+        }
+      ],
+      "bars": [
+        {
+          "label": "同意率",
+          "before": 0.42,
+          "after": 0.61
+        },
+        {
+          "label": "误触发",
+          "before": 0.28,
+          "after": 0.11
+        },
+        {
+          "label": "理解度",
+          "before": 0.55,
+          "after": 0.72
+        },
+        {
+          "label": "成本",
+          "before": 0.6,
+          "after": 0.47
+        }
+      ],
+      "trials": 128
+    },
+    {
+      "component": "speculative-decode",
+      "duration": 11,
+      "title": "小模型先写草稿，大模型一次并行校验",
+      "subtitle": "接受前缀、替换首个分歧，被拒后缀折返重算",
+      "source": "原创示例 · 模拟草稿与校验结果，非真实模型输出",
+      "speed": 2.3,
+      "items": [
+        {
+          "draft": "前缀命中",
+          "correct": "前缀命中"
+        },
+        {
+          "draft": "以后，",
+          "correct": "以后，"
+        },
+        {
+          "draft": "只把改写的",
+          "correct": "只把改写的"
+        },
+        {
+          "draft": "整段",
+          "correct": "后缀"
+        },
+        {
+          "draft": "重新",
+          "correct": "重新"
+        },
+        {
+          "draft": "算。",
+          "correct": "计算。"
+        }
+      ]
+    },
+    {
+      "component": "event-metric-matrix",
+      "duration": 11,
+      "title": "每发生一件事，只写回它影响的指标格",
+      "subtitle": "事件逐行追加，指标只改受影响的列；撤回类事件标记“介入+1”",
+      "source": "原创示例 · 模拟用户历程与指标变化，非真实用户数据",
+      "metrics": [
+        "理解",
+        "信任",
+        "成本",
+        "风险"
+      ],
+      "items": [
+        {
+          "title": "用户提出首次请求",
+          "text": "询问能否按用量计费",
+          "effects": [
+            "理解"
+          ],
+          "icon": "knowledge.fact"
+        },
+        {
+          "title": "系统给出解释与示例",
+          "text": "补充计费边界与示例",
+          "effects": [
+            {
+              "metric": "理解",
+              "delta": 1
+            },
+            {
+              "metric": "信任",
+              "delta": 1
+            }
+          ],
+          "icon": "knowledge.rule"
+        },
+        {
+          "title": "用户确认并启用",
+          "text": "授权自动续费",
+          "effects": [
+            {
+              "metric": "信任",
+              "delta": 1
+            },
+            {
+              "metric": "成本",
+              "delta": -1
+            }
+          ],
+          "icon": "quality.verification"
+        },
+        {
+          "title": "用户撤回自动续费授权",
+          "text": "撤回上一步授权",
+          "kind": "withdraw",
+          "effects": [
+            {
+              "metric": "信任",
+              "delta": -1
+            },
+            {
+              "metric": "风险",
+              "delta": 1
+            }
+          ],
+          "icon": "quality.risk"
+        },
+        {
+          "title": "系统切换为手动确认",
+          "text": "每次续费都需再次确认",
+          "effects": [
+            {
+              "metric": "成本",
+              "delta": 1
+            },
+            {
+              "metric": "风险",
+              "delta": -1
+            }
+          ],
+          "icon": "software.operations"
+        }
+      ]
+    },
+    {
+      "component": "sampling-loop",
+      "duration": 11,
+      "title": "同一组候选，低温更确定、高温更发散",
+      "subtitle": "被抽中的词写回对话，连同上下文进入下一轮；低温柔性复现，高温每轮换词",
+      "source": "原创示例 · 模拟 logits 与确定性采样，非真实模型输出；回灌规则为被采样的词下轮 +0.35 logit",
+      "prompt": "读完材料，下一步：",
+      "temperatures": [
+        0.2,
+        1.4
+      ],
+      "rounds": 3,
+      "feedback": 0.35,
+      "items": [
+        {
+          "title": "复现",
+          "value": 2.6,
+          "icon": "quality.verification"
+        },
+        {
+          "title": "对照",
+          "value": 1.5,
+          "icon": "relation.compare"
+        },
+        {
+          "title": "拆解",
+          "value": 0.8,
+          "icon": "knowledge.procedure"
+        },
+        {
+          "title": "跳过",
+          "value": 0.2,
+          "icon": "strategy.lights"
+        }
+      ]
+    },
+    {
+      "component": "queue-batch",
+      "duration": 12,
+      "title": "新消息插队、连续消息合批，最后谁先被领取？",
+      "subtitle": "高优越过等待项 · 连续可批消息并成一轮 · 冲突后单 worker 串行领取",
+      "source": "原创示例 · 模拟消息到达、合批与领取时序，非真实运行记录",
+      "arrivals": [
+        {
+          "index": 0,
+          "at": 0
+        },
+        {
+          "index": 1,
+          "at": 0.6
+        },
+        {
+          "index": 2,
+          "at": 1.1
+        },
+        {
+          "index": 3,
+          "at": 2.4
+        },
+        {
+          "index": 4,
+          "at": 3
+        }
+      ],
+      "items": [
+        {
+          "id": "q1",
+          "title": "用户提问",
+          "text": "总结本周的发布变更",
+          "icon": "ai.prompt"
+        },
+        {
+          "id": "q2",
+          "title": "日志汇总",
+          "text": "自动整理运行日志",
+          "icon": "quality.audit",
+          "batch": true
+        },
+        {
+          "id": "q3",
+          "title": "指标快照",
+          "text": "附上错误率与延迟",
+          "icon": "quality.metric",
+          "batch": true
+        },
+        {
+          "id": "q4",
+          "title": "线上告警",
+          "text": "P1 · 支付接口错误率升高",
+          "icon": "quality.risk",
+          "priority": "high"
+        },
+        {
+          "id": "q5",
+          "title": "追问补充",
+          "text": "补充说明影响范围",
+          "icon": "ai.context"
+        }
+      ]
+    },
+    {
+      "component": "graph-explore",
+      "duration": 10,
+      "title": "搜索树每层只走分数最高的那根枝",
+      "subtitle": "扩展当前节点的子节点 → 比较分数 → 选最高分继续，最终停在得分 0.93 的叶子",
+      "source": "原创示例 · 模拟带分数的搜索树，非真实检索轨迹",
+      "items": [
+        {
+          "id": "root",
+          "title": "问题拆解",
+          "value": 0.4,
+          "icon": "agent.planner"
+        },
+        {
+          "id": "retrieve",
+          "title": "检索证据",
+          "value": 0.71,
+          "parent": "root",
+          "icon": "ai.rag"
+        },
+        {
+          "id": "answer",
+          "title": "直接作答",
+          "value": 0.55,
+          "parent": "root",
+          "icon": "ai.prompt"
+        },
+        {
+          "id": "verify",
+          "title": "交叉验证",
+          "value": 0.88,
+          "parent": "retrieve",
+          "icon": "quality.verification"
+        },
+        {
+          "id": "cite",
+          "title": "单条引用",
+          "value": 0.63,
+          "parent": "retrieve",
+          "icon": "knowledge.trust"
+        },
+        {
+          "id": "audit",
+          "title": "归因复核",
+          "value": 0.93,
+          "parent": "verify",
+          "icon": "quality.audit"
+        }
+      ]
+    },
+    {
+      "component": "trajectory-filter",
+      "duration": 11,
+      "title": "把整段 Agent 轨迹压成小格，再逐行验证筛留",
+      "subtitle": "两类小格：思考 / 行动 · 失败展开到出错步，通过进入下一阶段",
+      "source": "原创示例 · 模拟 Agent 轨迹与验证结果，非真实运行日志",
+      "items": [
+        {
+          "title": "查订单",
+          "text": "定位订单并读取物流",
+          "icon": "infra.database",
+          "pass": true,
+          "steps": [
+            {
+              "kind": "think",
+              "label": "解读问题"
+            },
+            {
+              "kind": "act",
+              "label": "调用订单查询"
+            },
+            {
+              "kind": "think",
+              "label": "核对状态"
+            },
+            {
+              "kind": "act",
+              "label": "读取物流轨迹"
+            },
+            {
+              "kind": "think",
+              "label": "判断可回答"
+            },
+            {
+              "kind": "act",
+              "label": "生成回复"
+            },
+            {
+              "kind": "think",
+              "label": "自检事实"
+            },
+            {
+              "kind": "act",
+              "label": "返回结果"
+            }
+          ]
+        },
+        {
+          "title": "改地址",
+          "text": "修改已发货订单的收货地址",
+          "icon": "software.build",
+          "pass": false,
+          "steps": [
+            {
+              "kind": "think",
+              "label": "识别改址意图"
+            },
+            {
+              "kind": "act",
+              "label": "读取订单"
+            },
+            {
+              "kind": "think",
+              "label": "校验订单状态"
+            },
+            {
+              "kind": "act",
+              "label": "写入新地址",
+              "error": true
+            },
+            {
+              "kind": "think",
+              "label": "生成回执"
+            },
+            {
+              "kind": "act",
+              "label": "发送回执"
+            },
+            {
+              "kind": "think",
+              "label": "记录变更"
+            }
+          ]
+        },
+        {
+          "title": "申请退款",
+          "text": "部分退款并通知用户",
+          "icon": "quality.gate",
+          "pass": true,
+          "steps": [
+            {
+              "kind": "think",
+              "label": "确认退款金额"
+            },
+            {
+              "kind": "act",
+              "label": "查询支付流水"
+            },
+            {
+              "kind": "think",
+              "label": "核对可退额度"
+            },
+            {
+              "kind": "act",
+              "label": "发起部分退款"
+            },
+            {
+              "kind": "act",
+              "label": "写审计日志"
+            },
+            {
+              "kind": "think",
+              "label": "组织通知"
+            },
+            {
+              "kind": "act",
+              "label": "发送通知"
+            },
+            {
+              "kind": "think",
+              "label": "检查回执"
+            },
+            {
+              "kind": "act",
+              "label": "关闭子任务"
+            }
+          ]
+        },
+        {
+          "title": "升级工单",
+          "text": "转交人工并带上上下文",
+          "icon": "agent.team",
+          "pass": false,
+          "steps": [
+            {
+              "kind": "think",
+              "label": "判断需人工"
+            },
+            {
+              "kind": "act",
+              "label": "汇总会话上下文"
+            },
+            {
+              "kind": "think",
+              "label": "选择技能组"
+            },
+            {
+              "kind": "act",
+              "label": "创建升级工单"
+            },
+            {
+              "kind": "act",
+              "label": "附加历史记录",
+              "error": true
+            },
+            {
+              "kind": "think",
+              "label": "通知用户等待"
+            }
+          ]
         }
       ]
     }

@@ -1,4 +1,5 @@
 import {hasIcon} from '../visuals/index.js';
+import {extensionComponents} from '../extensions/index.js';
 import {components} from '../components/registry.js';
 import {themes} from '../themes/index.js';
 import {presets} from '../animations/presets.js';
@@ -10,6 +11,7 @@ import {annotationSchedule} from '../components/annotated-figure.js';
 import {dialAt} from '../components/parameter-dials.js';
 import {mergeAt} from '../components/token-merge.js';
 import {denoiseAt} from '../components/denoise-steps.js';
+import {changeAt} from '../components/prefix-cache.js';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 function checkText(errors,v,path,max,required=false){
@@ -392,6 +394,269 @@ function checkTokenTimeItem(errors,s,x,p){
   if(x.enterAt!==undefined)errors.push(p+'.enterAt is not used for this component');
  }
 }
+
+const newBatch2Components=['quota-rebalance','veto-gate','durable-workflow','version-invalidation','memory-lifecycle'];
+function checkNewBatch2Scene(errors,s){
+ if(newBatch2Components.includes(s.component)&&s.animations?.length)errors.push('This component sets its own cue timing; omit animations');
+ if(s.component==='quota-rebalance'){
+  let before=0,after=0;
+  for(const x of (Array.isArray(s.items)?s.items:[])){before+=Number(x?.value);after+=Number(x?.after)}
+  if(!(before>0))errors.push('quota-rebalance values must sum to a positive total');
+  if(Math.abs(before-after)>1e-6)errors.push('quota-rebalance items[].after must preserve the same total as items[].value');
+  if(s.at!==undefined&&!finite(s.at,0,s.duration-.2))errors.push('quota-rebalance at must fall within [0, duration-0.2]');
+ }
+ if(s.component==='veto-gate'){
+  const g=s.gate;
+  if(!object(g))errors.push('veto-gate requires gate {label, triggered}');
+  else{
+   checkLines(errors,g.label,'gate.label',16,1,true);checkLines(errors,g.text,'gate.text',40,1,false);
+   if(typeof g.triggered!=='boolean')errors.push('gate.triggered must be boolean');
+  }
+ }
+ if(s.component==='durable-workflow'){
+  const n=Array.isArray(s.items)?s.items.length:0;
+  if(!Number.isInteger(s.checkpoint)||!finite(s.checkpoint,1,Math.max(0,n-1)))errors.push('durable-workflow checkpoint must be an integer from 1 to items.length-1');
+ }
+ if(s.component==='version-invalidation'){
+  checkLines(errors,s.change,'change',48,1,true);checkLines(errors,s.version,'version',16,1,false);
+ }
+ if(s.component==='memory-lifecycle'){
+  let keep=0,total=0;
+  for(const x of (Array.isArray(s.items)?s.items:[])){total+=Number(x?.value);if(x?.keep)keep+=Number(x?.value)}
+  if(!Number.isInteger(s.capacity)||!finite(s.capacity,1,1e9))errors.push('memory-lifecycle capacity must be a positive integer');
+  else if(keep>s.capacity)errors.push('memory-lifecycle capacity must hold every keep:true entry');
+ }
+ if(newBatch2Components.includes(s.component)&&Array.isArray(s.items)&&s.items.some(x=>x?.enterAt!==undefined))errors.push('This component does not use items[].enterAt');
+}
+function checkExtensionScene(errors,s){
+ if(s.extension===undefined)return;
+ if(!object(s.extension)){errors.push('extension must be an object');return}
+ if(!extensionComponents.includes(s.component))errors.push('extension is only supported on the 23 extended components');
+ if(typeof s.extension.type!=='string'||!s.extension.type.trim()||s.extension.type.length>40)errors.push('extension.type must be a non-empty string of at most 40 characters');
+ if(s.animations?.length)errors.push('extension layers set their own cue timing; omit animations');
+}
+const newP2Components=['receding-plan','prompt-patch','bootstrap-ci','streaming-draft','video-patches','cross-frame-attention','filmstrip-review','merge-versions','command-files','weight-inspect','speculative-decode','event-metric-matrix','sampling-loop','queue-batch','graph-explore','trajectory-filter'];
+function checkNewP2Scene(errors,s){
+ const items=Array.isArray(s.items)?s.items:[];
+ if(newP2Components.includes(s.component)&&s.animations?.length)errors.push('This component sets its own cue timing; omit animations');
+ if(newP2Components.includes(s.component)&&items.some(x=>x?.enterAt!==undefined))errors.push('This component does not use items[].enterAt');
+ if(s.component==='receding-plan'){
+  if(s.phaseAt!==undefined){
+   if(!Array.isArray(s.phaseAt)||s.phaseAt.length>3||s.phaseAt.some(t=>!finite(t,.2,s.duration-.2)))errors.push('phaseAt must hold up to 3 observation times inside the scene');
+   else if(s.phaseAt.some((t,i)=>i&&t<=s.phaseAt[i-1]))errors.push('phaseAt must be strictly increasing');
+  }
+  if(s.observations!==undefined&&(!Array.isArray(s.observations)||s.observations.length>3))errors.push('observations accepts up to 3 short notes');
+  else if(Array.isArray(s.observations))s.observations.forEach((v,i)=>checkLines(errors,v,`observations[${i}]`,60,1,true));
+ }
+ if(s.component==='prompt-patch'){
+  if(!finite(s.weight,0,10))errors.push('weight must be a number from 0 to 10');
+  if(s.feedback!==undefined){
+   if(!Array.isArray(s.feedback)||s.feedback.length>4)errors.push('feedback accepts 1–4 receipts');
+   else s.feedback.forEach((f,i)=>{const q=`feedback[${i}]`;if(!object(f)){errors.push(q+' must be an object');return}if(!finite(f.at,0,s.duration-.2))errors.push(q+'.at outside timeline');if(Number.isInteger(f.line)&&!finite(f.line,0,items.length-1))errors.push(q+'.line outside items');if(Array.isArray(f.lines)&&f.lines.some(v=>!Number.isInteger(v)||v<0||v>=items.length))errors.push(q+'.lines outside items');if(typeof f.text!=='string'||!f.text.trim())errors.push(q+'.text is required')});
+  }
+ }
+ if(s.component==='bootstrap-ci'){
+  if(s.questions!==undefined){if(!Array.isArray(s.questions)||s.questions.length>8)errors.push('questions accepts up to 8 labels');else s.questions.forEach((v,i)=>checkText(errors,v,`questions[${i}]`,20,true))}
+  if(s.samples!==undefined){
+   if(!Array.isArray(s.samples)||s.samples.length>60)errors.push('samples accepts up to 60 preset draws');
+   else s.samples.forEach((draw,i)=>{if(!Array.isArray(draw)||!draw.length||draw.some(v=>!Number.isInteger(v)||v<0||v>=(Array.isArray(s.questions)?s.questions.length:8)))errors.push(`samples[${i}] must contain valid question indices`)});
+  }
+  const n=Array.isArray(s.questions)?s.questions.length:4;
+  items.forEach((x,i)=>{if(x?.scores!==undefined){if(!Array.isArray(x.scores)||x.scores.length!==n||x.scores.some(v=>!finite(v,0,100)))errors.push(`items[${i}].scores must give one 0–100 score per question`)}});
+  if(s.interval!==undefined&&!finite(s.interval,0,100))errors.push('interval must be 0–100');if(s.confidence!==undefined&&!finite(s.confidence,.01,.999))errors.push('confidence must be between 0.01 and 0.999');
+  if(s.observation!==undefined&&!finite(s.observation,-100,100))errors.push('observation must be a finite difference');
+ }
+ if(s.component==='streaming-draft')checkLines(errors,s.finalText,'finalText',120,3,false);
+ if(s.component==='video-patches'){
+  if(s.frames!==undefined&&(!Array.isArray(s.frames)||s.frames.length<2||s.frames.length>4))errors.push('frames requires 2–4 labels');else if(Array.isArray(s.frames))s.frames.forEach((v,i)=>checkLines(errors,v,`frames[${i}]`,12,1,true));
+  for(const k of ['gridCols','gridRows'])if(s[k]!==undefined&&(!Number.isInteger(s[k])||!finite(s[k],2,6)))errors.push(k+' must be an integer from 2 to 6');
+  if(s.channels!==undefined&&(!Number.isInteger(s.channels)||!finite(s.channels,1,8)))errors.push('channels must be an integer from 1 to 8');
+  if(s.tokens!==undefined&&(!Number.isInteger(s.tokens)||!finite(s.tokens,1,64)))errors.push('tokens must be an integer from 1 to 64');
+ }
+ if(s.component==='cross-frame-attention'){
+  for(const k of ['gridCols','gridRows'])if(s[k]!==undefined&&(!Number.isInteger(s[k])||!finite(s[k],2,12)))errors.push(k+' must be an integer from 2 to 12');
+  const cols=s.gridCols??8,rows=s.gridRows??4;
+  items.forEach((x,i)=>{for(const k of ['anchor','target']){const v=x?.[k];if(!object(v)||!Number.isInteger(v.x)||!Number.isInteger(v.y)||!finite(v.x,0,cols-1)||!finite(v.y,0,rows-1))errors.push(`items[${i}].${k} must place an integer cell inside the grid`)}});
+ }
+ if(s.component==='filmstrip-review'){
+  if(s.marks!==undefined){if(!Array.isArray(s.marks)||s.marks.length>6)errors.push('marks accepts up to 6 review flags');else s.marks.forEach((m,i)=>{if(Number.isInteger(m)){if(!finite(m,0,items.length-1))errors.push(`marks[${i}] index outside items`)}else if(object(m)){if(!Number.isInteger(m.index)||!finite(m.index,0,items.length-1))errors.push(`marks[${i}].index outside items`);checkLines(errors,m.label,`marks[${i}].label`,24,1,false)}else errors.push(`marks[${i}] must be an index or {index,label}`)})}
+ }
+ if(s.component==='command-files'){
+  if(s.commands!==undefined){if(!Array.isArray(s.commands)||s.commands.length!==items.length)errors.push('commands must give one command per item');else s.commands.forEach((v,i)=>checkLines(errors,v,`commands[${i}]`,60,1,true))}
+ }
+ if(s.component==='weight-inspect'){
+  if(s.matrix!==undefined){if(!Array.isArray(s.matrix)||s.matrix.length<2||s.matrix.length>8||s.matrix.some(row=>!Array.isArray(row)||row.length<2||row.length>8||row.some(v=>!finite(v,-1e6,1e6))))errors.push('matrix must be a 2–8 by 2–8 numeric grid')}
+  if(s.scatter!==undefined){if(!Array.isArray(s.scatter)||s.scatter.length>80||s.scatter.some(x=>!object(x)||!finite(x.x,0,1)||!finite(x.y,0,1)))errors.push('scatter accepts up to 80 points with x and y in 0–1')}
+  if(s.bars!==undefined){if(!Array.isArray(s.bars)||s.bars.length<1||s.bars.length>8||s.bars.some(x=>!object(x)||!finite(x.before,-1e6,1e6)||!finite(x.after,-1e6,1e6)))errors.push('bars accepts 1–8 before/after pairs')}
+  if(s.trials!==undefined&&(!Number.isInteger(s.trials)||!finite(s.trials,1,1e9)))errors.push('trials must be a positive integer');
+ }
+ if(s.component==='speculative-decode'&&s.speed!==undefined&&!finite(s.speed,.1,20))errors.push('speed must be between 0.1 and 20');
+ if(s.component==='event-metric-matrix'){
+  if(!Array.isArray(s.metrics)||s.metrics.length<2||s.metrics.length>6)errors.push('metrics requires 2–6 metric labels');
+  else s.metrics.forEach((v,i)=>checkLines(errors,v,`metrics[${i}]`,12,1,true));
+  const known=new Set(Array.isArray(s.metrics)?s.metrics:[]);
+  items.forEach((x,i)=>{if(!Array.isArray(x?.effects)||!x.effects.length)errors.push(`items[${i}].effects requires at least one metric effect`);else x.effects.forEach((e,j)=>{const q=`items[${i}].effects[${j}]`;if(typeof e==='string'){if(!known.has(e))errors.push(q+' references an unknown metric')}else if(object(e)){if(!known.has(e.metric))errors.push(q+'.metric references an unknown metric');if(!Number.isInteger(e.delta)||!finite(e.delta,-9,9))errors.push(q+'.delta must be an integer from -9 to 9')}else errors.push(q+' must be a metric label or {metric,delta}')})});
+  if(items.some(x=>x?.kind!==undefined&&x.kind!=='withdraw'))errors.push('items[].kind may only be withdraw');
+ }
+ if(s.component==='sampling-loop'){
+  if(!Array.isArray(s.temperatures)||s.temperatures.length!==2||s.temperatures.some(v=>!finite(v,.01,5)))errors.push('temperatures requires two numbers from 0.01 to 5');
+  if(s.rounds!==undefined&&(!Number.isInteger(s.rounds)||!finite(s.rounds,1,6)))errors.push('rounds must be an integer from 1 to 6');
+  if(s.feedback!==undefined&&!finite(s.feedback,-3,3))errors.push('feedback must be between -3 and 3');
+  checkLines(errors,s.prompt,'prompt',60,1,false);
+ }
+ if(s.component==='queue-batch'){
+  if(s.arrivals!==undefined){if(!Array.isArray(s.arrivals)||s.arrivals.length!==items.length)errors.push('arrivals must give one arrival per item');else s.arrivals.forEach((a,i)=>{if(Number.isInteger(a)){if(!finite(a,0,s.duration))errors.push(`arrivals[${i}] outside timeline`)}else if(object(a)){if(a.index!==undefined&&!Number.isInteger(a.index))errors.push(`arrivals[${i}].index must be an integer`);if(a.at!==undefined&&!finite(a.at,0,s.duration))errors.push(`arrivals[${i}].at outside timeline`)}else errors.push(`arrivals[${i}] must be an index or {index,at}`)})}
+ }
+ if(s.component==='graph-explore'){
+  items.forEach((x,i)=>{if(x?.parent!==undefined&&typeof x.parent!=='string'&&!Number.isInteger(x.parent))errors.push(`items[${i}].parent must be an id, title or index`);if(x?.value!==undefined&&!finite(x.value,-1e9,1e9))errors.push(`items[${i}].value must be numeric`);if(x?.chosen!==undefined&&typeof x.chosen!=='boolean')errors.push(`items[${i}].chosen must be boolean`)});
+  const roots=items.filter(x=>x?.parent===undefined);if(roots.length!==1)errors.push('graph-explore requires exactly one root item without parent');
+ }
+ if(s.component==='trajectory-filter'){
+  items.forEach((x,i)=>{if(!Array.isArray(x?.steps)||x.steps.length<1||x.steps.length>12)errors.push(`items[${i}].steps requires 1–12 steps`);else x.steps.forEach((st,j)=>{const q=`items[${i}].steps[${j}]`;if(!object(st)){errors.push(q+' must be an object');return}if(!['think','act'].includes(st.kind))errors.push(q+'.kind must be think or act');checkLines(errors,st.label,q+'.label',24,1,true);if(st.error!==undefined&&typeof st.error!=='boolean')errors.push(q+'.error must be boolean')});if(typeof x?.pass!=='boolean')errors.push(`items[${i}].pass must be boolean`)});
+ }
+}
+function checkNewP2Item(errors,s,x,p){
+ if(!newP2Components.includes(s.component))return;
+ if(s.component==='receding-plan'){checkLines(errors,x.title,p+'.title',24,1,true);checkLines(errors,x.text,p+'.text',60,1,false);if(x.state!==undefined&&!['done','active','planned'].includes(x.state))errors.push(p+'.state must be done, active or planned')}
+ if(s.component==='prompt-patch'){checkLines(errors,x.title,p+'.title',20,1,true);checkLines(errors,x.text,p+'.text',70,2,true);checkLines(errors,x.before,p+'.before',70,2,false);if(x.mode!==undefined&&!['keep','add','replace'].includes(x.mode))errors.push(p+'.mode must be keep, add or replace')}
+ if(s.component==='bootstrap-ci'){checkLines(errors,x.title,p+'.title',20,1,true);checkLines(errors,x.text,p+'.text',60,1,false);if(x.scores!==undefined&&(!Array.isArray(x.scores)||x.scores.some(v=>!finite(v,0,100))))errors.push(p+'.scores must be audit scores from 0 to 100')}
+ if(s.component==='streaming-draft'){checkLines(errors,x.title,p+'.title',20,1,true);checkLines(errors,x.text,p+'.text',60,1,true);checkLines(errors,x.revision,p+'.revision',60,1,false)}
+ if(s.component==='video-patches'){checkLines(errors,x.title,p+'.title',28,1,true);checkLines(errors,x.text,p+'.text',40,1,false)}
+ if(s.component==='cross-frame-attention'){checkLines(errors,x.title,p+'.title',24,1,true)}
+ if(s.component==='filmstrip-review'){checkLines(errors,x.title,p+'.title',24,1,true);checkLines(errors,x.text,p+'.text',48,1,false);if(x.status!==undefined&&!['ok','issue','fixed'].includes(x.status))errors.push(p+'.status must be ok, issue or fixed')}
+ if(s.component==='merge-versions'){checkLines(errors,x.title,p+'.title',28,1,true);for(const k of ['base','a','b'])checkLines(errors,x[k],p+'.'+k,60,1,true);checkLines(errors,x.text,p+'.text',60,1,false);if(x.conflict!==undefined&&typeof x.conflict!=='boolean')errors.push(p+'.conflict must be boolean')}
+ if(s.component==='command-files'){checkLines(errors,x.title,p+'.title',56,1,true);checkLines(errors,x.text,p+'.text',240,4,true);if(x.kind!==undefined&&!['create','read','hit'].includes(x.kind))errors.push(p+'.kind must be create, read or hit')}
+ if(s.component==='weight-inspect'){checkLines(errors,x.title,p+'.title',24,1,true);checkLines(errors,x.text,p+'.text',50,1,false)}
+ if(s.component==='speculative-decode'){checkLines(errors,x.draft,p+'.draft',24,1,true);checkLines(errors,x.correct,p+'.correct',24,1,true)}
+ if(s.component==='event-metric-matrix'){checkLines(errors,x.title,p+'.title',26,1,true);checkLines(errors,x.text,p+'.text',60,1,false)}
+ if(s.component==='sampling-loop'){checkLines(errors,x.title,p+'.title',20,1,true);if(!finite(x.value,-100,100))errors.push(p+'.value must be a finite logit from -100 to 100')}
+ if(s.component==='queue-batch'){checkLines(errors,x.title,p+'.title',24,1,true);checkLines(errors,x.text,p+'.text',48,1,false);if(x.priority!==undefined&&typeof x.priority!=='boolean'&&x.priority!=='high')errors.push(p+'.priority must be boolean or high');if(x.batch!==undefined&&typeof x.batch!=='boolean')errors.push(p+'.batch must be boolean')}
+ if(s.component==='graph-explore'){checkLines(errors,x.title,p+'.title',20,1,true)}
+ if(s.component==='trajectory-filter'){checkLines(errors,x.title,p+'.title',28,1,true);checkLines(errors,x.text,p+'.text',48,1,false)}
+}
+function checkNewBatch2Item(errors,s,x,p){
+ if(!object(x))return;
+ if(s.component==='quota-rebalance'){
+  checkLines(errors,x.title,p+'.title',12,1,true);checkLines(errors,x.text,p+'.text',28,1,false);
+  if(!finite(x.value,0,1e9))errors.push(p+'.value must be a finite number from 0 to 1e9');
+  if(!finite(x.after,0,1e9))errors.push(p+'.after must be a finite number from 0 to 1e9');
+ }
+ if(s.component==='veto-gate'){
+  checkLines(errors,x.title,p+'.title',16,1,true);checkLines(errors,x.text,p+'.text',38,1,false);
+  if(!finite(x.value,0,100))errors.push(p+'.value must be 0–100');
+ }
+ if(s.component==='durable-workflow'){
+  checkLines(errors,x.title,p+'.title',18,1,true);checkLines(errors,x.text,p+'.text',30,1,false);
+ }
+ if(s.component==='version-invalidation'){
+  checkLines(errors,x.title,p+'.title',18,1,true);checkLines(errors,x.text,p+'.text',30,1,false);
+  if(!['rerun','regrade','reuse'].includes(x.action))errors.push(p+'.action must be rerun, regrade or reuse');
+ }
+ if(s.component==='memory-lifecycle'){
+  checkLines(errors,x.title,p+'.title',16,1,true);checkLines(errors,x.text,p+'.text',24,1,false);
+  if(!Number.isInteger(x.value)||!finite(x.value,1,1e9))errors.push(p+'.value must be a positive integer token count');
+  if(typeof x.keep!=='boolean')errors.push(p+'.keep must be boolean');
+ }
+}
+const newP1Components=['prefix-cache','observation-masking','retrieval-hop','index-build'];
+function checkNewP1Scene(errors,s){
+ const items=Array.isArray(s.items)?s.items:[];
+ if(newP1Components.includes(s.component)&&s.animations?.length)errors.push('This component sets its own cue timing; omit animations');
+ if(s.component==='prefix-cache'){
+  if(!Array.isArray(s.changes)||s.changes.length<1||s.changes.length>3)errors.push('changes requires 1–3 entries');
+  else{
+   let length=items.length,prev=-1;
+   s.changes.forEach((ch,i)=>{
+    const at=`changes[${i}]`;
+    if(!object(ch)){errors.push(at+' must be an object');return}
+    if(!['append','insert','replace'].includes(ch.mode))errors.push(at+'.mode must be append, insert or replace');
+    checkLines(errors,ch.title,at+'.title',16,1,true);checkLines(errors,ch.text,at+'.text',32,1,false);
+    if(ch.mode==='append'){if(ch.index!==undefined)errors.push(at+'.index is not used for append');length++}
+    else if(ch.mode==='insert'){if(!Number.isInteger(ch.index)||ch.index<0||ch.index>length)errors.push(at+'.index must insert within the current sequence');else length++}
+    else if(ch.mode==='replace'){if(!Number.isInteger(ch.index)||ch.index<0||ch.index>=length)errors.push(at+'.index must reference an existing block')}
+    const t=ch.at??changeAt(s.duration,i,s.changes.length);
+    if(!finite(t,0,s.duration-.2))errors.push(at+'.at must fall within [0, duration-0.2]');
+    if(!(t>prev))errors.push('prefix-cache change times must be strictly increasing');else prev=t;
+   });
+  }
+  if(items.some(x=>x?.enterAt!==undefined))errors.push('prefix-cache does not use items[].enterAt');
+ }
+ if(s.component==='observation-masking'){
+  if(!['roles','truncate'].includes(s.mode))errors.push('mode must be roles or truncate');
+  if(s.mode==='roles'){
+   if(!Array.isArray(s.views)||s.views.length!==2)errors.push('views requires two role labels in roles mode');
+   else s.views.forEach((v,i)=>checkLines(errors,v,`views[${i}]`,10,1,true));
+   if(s.headChars!==undefined||s.tailChars!==undefined||s.collapseAt!==undefined||s.warning!==undefined)errors.push('headChars, tailChars, collapseAt and warning only apply in truncate mode');
+   if(items.some(x=>x?.truncate===true))errors.push('truncate is not used in roles mode');
+  }else if(s.mode==='truncate'){
+   if(s.views!==undefined)errors.push('views only applies in roles mode');
+   if(s.headChars!==undefined&&(!Number.isInteger(s.headChars)||!finite(s.headChars,4,80)))errors.push('headChars must be an integer from 4 to 80');
+   if(s.tailChars!==undefined&&(!Number.isInteger(s.tailChars)||!finite(s.tailChars,4,80)))errors.push('tailChars must be an integer from 4 to 80');
+   checkLines(errors,s.warning,'warning',60,1,false);
+   if(s.collapseAt!==undefined&&!finite(s.collapseAt,s.duration*.5,s.duration-.2))errors.push('collapseAt must be between half the duration and duration-0.2');
+   if(!items.some(x=>x?.truncate===true))errors.push('truncate mode requires at least one item with truncate: true');
+   const head=Number.isInteger(s.headChars)?s.headChars:24,tail=Number.isInteger(s.tailChars)?s.tailChars:16;
+   items.forEach((x,i)=>{if(x?.truncate===true){const n=Array.from(String(x.text??'')).length;if(n<=head+tail)errors.push(`items[${i}].text is too short to truncate (needs more than head+tail characters)`)}});
+   if(items.some(x=>x?.visible!==undefined))errors.push('visible only applies in roles mode');
+  }
+  if(items.some(x=>x?.enterAt!==undefined))errors.push('observation-masking does not use items[].enterAt');
+ }
+ if(s.component==='retrieval-hop'){
+  checkLines(errors,s.answer,'answer',60,1,false);checkLines(errors,s.answerLabel,'answerLabel',10,1,false);
+  for(let i=0;i<items.length-1;i++){
+   const e=items[i]?.entity;
+   if(typeof e!=='string'||!e.trim())errors.push(`items[${i}].entity is required for every non-final hop`);
+   else if(!String(items[i]?.text??'').includes(e))errors.push(`items[${i}].entity must appear in its evidence text`);
+  }
+  if(items.some(x=>x?.enterAt!==undefined))errors.push('retrieval-hop does not use items[].enterAt');
+ }
+ if(s.component==='index-build'){
+  const allTerms=[];items.forEach(x=>{if(Array.isArray(x?.tokens))allTerms.push(...x.tokens)});
+  if(s.update!==undefined){
+   const u=s.update;
+   if(!object(u)||Object.keys(u).some(k=>!['mode','title','tokens','index'].includes(k))||!['append','replace'].includes(u.mode))errors.push('update requires mode, title and tokens');
+   else{
+    checkLines(errors,u.title,'update.title',16,1,true);
+    if(!Array.isArray(u.tokens)||u.tokens.length<2||u.tokens.length>6)errors.push('update.tokens requires 2–6 terms');
+    else u.tokens.forEach((v,i)=>checkLines(errors,v,`update.tokens[${i}]`,10,1,true));
+    if(u.mode==='replace'){if(!Number.isInteger(u.index)||!finite(u.index,0,items.length-1))errors.push('update.index must reference an existing document')}
+    else if(u.index!==undefined)errors.push('update.index is not used for append');
+    if(Array.isArray(u.tokens))allTerms.push(...u.tokens);
+   }
+  }
+  if(new Set(allTerms).size>10)errors.push('index-build supports at most 10 unique terms across documents and update');
+  if(items.some(x=>x?.enterAt!==undefined))errors.push('index-build does not use items[].enterAt');
+ }
+}
+function checkNewP1Item(errors,s,x,p){
+ if(s.component==='prefix-cache'){
+  checkLines(errors,x.title,p+'.title',16,1,true);checkLines(errors,x.text,p+'.text',32,1,false);
+  if(x.enterAt!==undefined)errors.push(p+'.enterAt is not used for this component');
+ }
+ if(s.component==='observation-masking'){
+  checkLines(errors,x.title,p+'.title',16,1,true);
+  if(s.mode==='roles'){
+   checkLines(errors,x.text,p+'.text',48,1,true);
+   if(!['both','first','second'].includes(x.visible))errors.push(p+'.visible must be both, first or second');
+   if(x.truncate!==undefined)errors.push(p+'.truncate only applies in truncate mode');
+  }else{
+   checkLines(errors,x.text,p+'.text',160,3,false);
+   if(x.truncate!==undefined&&typeof x.truncate!=='boolean')errors.push(p+'.truncate must be boolean');
+   if(x.visible!==undefined)errors.push(p+'.visible only applies in roles mode');
+  }
+  if(x.enterAt!==undefined)errors.push(p+'.enterAt is not used for this component');
+ }
+ if(s.component==='retrieval-hop'){
+  checkLines(errors,x.title,p+'.title',30,1,true);checkLines(errors,x.text,p+'.text',80,1,true);checkLines(errors,x.entity,p+'.entity',20,1,false);
+  if(x.enterAt!==undefined)errors.push(p+'.enterAt is not used for this component');
+ }
+ if(s.component==='index-build'){
+  checkLines(errors,x.title,p+'.title',16,1,true);
+  if(!Array.isArray(x.tokens)||x.tokens.length<2||x.tokens.length>6)errors.push(p+'.tokens requires 2–6 terms');
+  else x.tokens.forEach((v,i)=>checkLines(errors,v,`${p}.tokens[${i}]`,10,1,true));
+  if(x.enterAt!==undefined)errors.push(p+'.enterAt is not used for this component');
+ }
+}
 function checkMotionScene(errors,s){
  if(s.component==='code-results'){
   if(!object(s.snippet))errors.push('snippet requires before and after');
@@ -527,13 +792,17 @@ export function validateScene(s){
   checkResearchScene(errors,s);
   checkNarrativeScene(errors,s);
   checkTokenTimeScene(errors,s);
+  checkNewP1Scene(errors,s);
+  checkNewBatch2Scene(errors,s);
+  checkNewP2Scene(errors,s);
+  checkExtensionScene(errors,s);
   const max=s.component==='test-matrix'&&!versionedMatrix(s)?7:component?.max;
   if(!Array.isArray(s.items)||!component||s.items.length<component.min||s.items.length>max)errors.push('items count invalid'+(component?' (expected '+component.min+'–'+max+')':''));
  if(Array.isArray(s.items))s.items.forEach((x,i)=>{
    const p='items['+i+']';
    if(!object(x)){errors.push(p+' must be an object');return}
    if(x.icon!==undefined&&!hasIcon(x.icon))errors.push(p+'.icon must be a registered semantic visual ID');
-   checkText(errors,x.title,p+'.title',s.component==='code'?650:100,true);
+   checkText(errors,x.title,p+'.title',s.component==='code'?650:100,s.component!=='speculative-decode');
    checkText(errors,x.text,p+'.text',s.component==='code'?250:180);
    for(const k of ['label','unit','citation','alt'])checkText(errors,x[k],p+'.'+k,k==='citation'?160:50);
    if(x.enterAt!==undefined&&(!finite(x.enterAt,0,s.duration-.9)))errors.push(p+'.enterAt outside timeline');
@@ -551,6 +820,9 @@ export function validateScene(s){
     checkResearchItem(errors,s,x,p);
     checkNarrativeItem(errors,s,x,p);
     checkTokenTimeItem(errors,s,x,p);
+    checkNewP1Item(errors,s,x,p);
+    checkNewBatch2Item(errors,s,x,p);
+    checkNewP2Item(errors,s,x,p);
    if(x.image!==undefined&&!(typeof x.image==='string'&&(/^(?:https:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(x.image)||/^(?:\.\/)?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif)$/i.test(x.image)&&!x.image.includes('..'))))errors.push(p+'.image must be a relative image path, HTTPS image URL or raster data URL');
  });
  if(s.template!==undefined){

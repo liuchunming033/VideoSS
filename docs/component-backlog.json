@@ -1,0 +1,505 @@
+{
+  "generated": "2027-01-01",
+  "scope": {
+    "deep_review_records": 57,
+    "profile_videos": 68,
+    "deep_review_queue": 56,
+    "extra_specified": 48,
+    "current_components": 53
+  },
+  "raw": {
+    "priority": 56,
+    "candidate": 84,
+    "extension_suggestion": 47,
+    "none": 1,
+    "total": 188
+  },
+  "deduped": {
+    "new_p1": 9,
+    "new_p2": 16,
+    "extensions": 23,
+    "recipes": 9
+  },
+  "new_components": [
+    {
+      "id": "retrieval-hop",
+      "name": "多跳检索实体接力",
+      "priority": "P1",
+      "core": "左栏保留上一跳结果；从原文抽出命中实体成为独立标签，再作为右栏下一跳查询输入，新证据与答案逐跳累积，来源可回看。",
+      "sources": "#48、#47",
+      "relationship": "retrieval-ranking 管单次排序，evidence-trace 连证据与步骤；缺少“实体跨跳进入下一次查询并保留来源”的显式状态。",
+      "status": "已入库"
+    },
+    {
+      "id": "index-build",
+      "name": "倒排索引构建与增量更新",
+      "priority": "P1",
+      "core": "文本→词块；右侧按关键词逐行填入命中的记录、词频、文档长度；后续只高亮受影响词并局部重算，未变项保留。",
+      "sources": "#48、#64、#73",
+      "relationship": "token-merge 只讲切词，retrieval-ranking 从候选开始；建索引过程与增量更新无组件。",
+      "status": "已入库"
+    },
+    {
+      "id": "prefix-cache",
+      "name": "前缀缓存命中、失效与重算",
+      "priority": "P1",
+      "core": "前缀块/token 与 KV 块垂直对齐；命中保持、前插或改序令已有块变灰并重算；可显示失效后缀、计价变化、多轮累积与前缀树；高级变体含分页 KV 池、占位回填。",
+      "sources": "#18、#25、#65、#72；108 条排查 P2",
+      "relationship": "content-retention 管跨轮事实，但不表达 hash 命中/失效、重算成本与 KV 块。",
+      "status": "已入库"
+    },
+    {
+      "id": "observation-masking",
+      "name": "观察遮蔽与上下文截断",
+      "priority": "P1",
+      "core": "同一事件在不同角色/面板的可见范围不同，被遮蔽内容保留位置并标注；工具输出超限时保留头尾、折叠中段，把截断警告回灌给模型，再触发更短命令或压缩。",
+      "sources": "#26、#36、#18、#31、#50、#73、#65；108 条排查 P2",
+      "relationship": "context-timeline 显示容量和保留/新增，content-retention 管事实；缺“谁看得到/被遮掉/折叠后反馈”的显式状态。",
+      "status": "已入库"
+    },
+    {
+      "id": "quota-rebalance",
+      "name": "固定总量配额再分配",
+      "priority": "P1",
+      "core": "总宽固定的分段条：一类份额上升，其余类别同步让出空间，分段边界与比例卡/成本条/越界状态联动；支持预算消耗与配额调整。",
+      "sources": "#6、#30、#35、#36；108 条排查 P2（原 budget-segments）",
+      "relationship": "data-funnel 是逐级减少、bars 各条独立；缺总量恒定下的此消彼长与动态再分配。",
+      "status": "已入库"
+    },
+    {
+      "id": "veto-gate",
+      "name": "独立门禁与否决结果",
+      "priority": "P1",
+      "core": "多维分数各自保留并常驻可见；独立门禁/阈值条可一票否决，分数与最终放行状态分开更新；支持多阈值验收合同、串行闸门、观察→强制模式与人工接手。",
+      "sources": "#36、#35、#73、#28、#31、#21、#22；108 条排查 P2",
+      "relationship": "score-wiring 算等权总分，threshold-range 只有区间；缺硬门禁、否决与放行状态。",
+      "status": "已入库"
+    },
+    {
+      "id": "durable-workflow",
+      "name": "持久执行、挂起与续跑",
+      "priority": "P1",
+      "core": "工具调用挂起后 run 结束并存档，批准/事件进收件箱再唤醒新 run；崩溃后对比“从头重来”与“从第 3 步续跑”，跨会话由进度文件/仓库恢复；常驻循环可独立于一次性云电脑。",
+      "sources": "#28、#72、#65、#42、#50、#31、#69",
+      "relationship": "loop 是场景内循环，rollback-compare 是回滚对照；缺持久化挂起、检查点与事件唤醒。",
+      "status": "已入库"
+    },
+    {
+      "id": "version-invalidation",
+      "name": "版本差异驱动的重跑/重判/复用",
+      "priority": "P1",
+      "core": "环境、判题规则、说明或元数据发生不同层级变化时，沿依赖决定整段重跑、保留轨迹只重判或复用；新提交令旧验证失效，失效向后代传播。",
+      "sources": "#19、#21、#22、#6",
+      "relationship": "test-matrix 只显示通过/失败；rollback-compare 是双轨回滚；缺“哪些结果仍有效、谁要重做”。",
+      "status": "已入库"
+    },
+    {
+      "id": "memory-lifecycle",
+      "name": "分层记忆的驻留、转存与失效",
+      "priority": "P1",
+      "core": "常驻上下文与按需文件/外部存储并排；容量水位越限后选择性转存、原面板腾空；被替换/撤回的记忆向依赖项传播，旧事实标失效但保留可按时间回查。",
+      "sources": "#41、#54、#17、#66、#73、#78",
+      "relationship": "content-retention 记录事实状态但不呈现驻留/转存/有效期；context-timeline 只管容量。",
+      "status": "已入库"
+    },
+    {
+      "id": "receding-plan",
+      "name": "滚动规划窗口",
+      "priority": "P2",
+      "core": "同一时间轴上已执行动作高亮、未执行计划变暗；新观测到来后同位置替换成下一批动作；可并列预测画面、实际执行与观测反馈三轨。",
+      "sources": "#23",
+      "relationship": "loop 只画反馈环，context-timeline 管容量；缺“只执行前段、替换未来窗口”。",
+      "status": "已入库"
+    },
+    {
+      "id": "prompt-patch",
+      "name": "反馈驱动的指令原位修订",
+      "priority": "P2",
+      "core": "失败回执或评测器错误文本进入后，提示词/指令在原文中逐句新增、改写并高亮；改动连到对应失败观察，权重卡保持未动；可选候选版本择优。",
+      "sources": "#13、#68、#69、#21",
+      "relationship": "text-spotlight 只高亮固定文本；equation-steps 不适用；缺版本差异与失败因果连线。",
+      "status": "已入库"
+    },
+    {
+      "id": "bootstrap-ci",
+      "name": "重采样分布与置信区间",
+      "priority": "P2",
+      "core": "评分矩阵有放回抽题重排，原地重算统计量；重复采样累积成散点/直方图，标观察值、95% 区间与排名翻转；可选净支付曲线与预算上限联动。",
+      "sources": "#49",
+      "relationship": "run-metrics 聚合固定矩阵；chart/trend-lines 没有重采样闭环。",
+      "status": "已入库"
+    },
+    {
+      "id": "streaming-draft",
+      "name": "流式文本的暂定、修订与定稿",
+      "priority": "P2",
+      "core": "同位置逐段增长并修订，译文/改写跟随更新；历史句淡出，当前句与最终定稿用状态标记；可并列修订前后轨迹。",
+      "sources": "#67、#54",
+      "relationship": "text-spotlight 切换焦点，content-retention 管跨轮事实；缺固定位置随时间重写同一行。",
+      "status": "已入库"
+    },
+    {
+      "id": "video-patches",
+      "name": "视频时空分块与潜变量转换",
+      "priority": "P2",
+      "core": "相邻帧叠成时空体，合并网格块、分离通道、缩成潜变量条，再重排为视频 token；同一网格/时间分组和通道可追踪。",
+      "sources": "#44",
+      "relationship": "frame-transform 只有前后两图，token-merge 是字符级；缺时空网格与通道重排。",
+      "status": "已入库"
+    },
+    {
+      "id": "cross-frame-attention",
+      "name": "带空间锚点的跨帧注意力",
+      "priority": "P2",
+      "core": "画面切成 token 网格，一格高亮后连线跨帧落到移动目标的对应格，再回原画面强调区域。",
+      "sources": "#44",
+      "relationship": "token-heatmap 无空间/时间；annotated-figure 只有单图锚点；缺跨帧对应。",
+      "status": "已入库"
+    },
+    {
+      "id": "filmstrip-review",
+      "name": "预览-胶片-审阅标记联动",
+      "priority": "P2",
+      "core": "大图显示当前帧，下方时间胶片逐格积累；问题在对应时刻插旗，修改重渲后同位置变通过；计数、进度与报告同步。",
+      "sources": "#22、#75",
+      "relationship": "document-journey 按页铺展，diagnostic-table/test-matrix 无时间锚点与预览回写。",
+      "status": "已入库"
+    },
+    {
+      "id": "merge-versions",
+      "name": "并行修改合并与冲突",
+      "priority": "P2",
+      "core": "同一份代码/产物的两个独立修改版本按文件并集合并；互补改动新增加校验脚本；未对齐的默认值/写集冲突在合并时高亮并退回重分工。",
+      "sources": "#69、#51、#31",
+      "relationship": "branching-runs 只显示分岔；rollback-compare 是回滚；缺合并、冲突与写集契约。",
+      "status": "已入库"
+    },
+    {
+      "id": "command-files",
+      "name": "命令-文件树-内容预览联动",
+      "priority": "P2",
+      "core": "请求触发文件在树中创建，对应命令落下，预览显示写入内容；后续请求只高亮命中文件/文本，并把读到的事实送入上下文。",
+      "sources": "#17、#50、#52",
+      "relationship": "tree 静态层级，panel-replay 可多面板但不绑定命令/路径/预览/上下文为同一事件。",
+      "status": "已入库"
+    },
+    {
+      "id": "weight-inspect",
+      "name": "权重/神经元检查三视图",
+      "priority": "P2",
+      "core": "权重矩阵按输入排成棋盘热图、激活投影成二维散点/聚类、输出条逐列改动配成对点图；试验计数与极稀疏比例收束到最终权重改动。",
+      "sources": "#30",
+      "relationship": "chart 通用散点，无棋盘权重语义、逐列编辑与试验计数联动；暂按领域专用 P2。",
+      "status": "已入库"
+    },
+    {
+      "id": "speculative-decode",
+      "name": "草稿-并行校验-接受/替换",
+      "priority": "P2",
+      "core": "小模型逐字写草稿，大模型一次前向并行校验，逐位接受或替换；被拒后缀折返重算，显示接受长度与加速读数。",
+      "sources": "#25",
+      "relationship": "prefix-cache 只做缓存复用；loop 无逐位接受/替换。",
+      "status": "已入库"
+    },
+    {
+      "id": "event-metric-matrix",
+      "name": "事件写回指标矩阵",
+      "priority": "P2",
+      "core": "一条用户历程逐事件追加，每步只高亮它影响的指标格并累计；撤回类事件标“介入+1”，事件与指标同步更新。",
+      "sources": "#20",
+      "relationship": "trace 显示步骤，score-wiring 汇总指标；缺事件到具体格的时序联动。",
+      "status": "已入库"
+    },
+    {
+      "id": "sampling-loop",
+      "name": "温度/候选分布→采样→下轮输入",
+      "priority": "P2",
+      "core": "同一组候选在低/高温下原位改变概率与抽样结果；被抽中的 token 写入对话，追加后的上下文再进入下一轮模型。",
+      "sources": "#63",
+      "relationship": "bars/parameter-dials/context-timeline 可组合，但缺共用采样状态与选中词进入下一轮输入。",
+      "status": "已入库"
+    },
+    {
+      "id": "queue-batch",
+      "name": "消息排队、插队与合批",
+      "priority": "P2",
+      "core": "时间轴上消息排队，新消息可越过等待项插队；连续多条合并成一轮；并发 run 冲突后由收件箱单 worker 串行领取。",
+      "sources": "#28、#72；108 条排查 P2",
+      "relationship": "flow/loop 表达流程，不表达队列、插队、合批与并发领取。",
+      "status": "已入库"
+    },
+    {
+      "id": "graph-explore",
+      "name": "搜索树/分层图路径探索",
+      "priority": "P2",
+      "core": "带分数的搜索树按规则扩枝并选最高分节点；或分层图（HNSW）沿边逐跳下钻，保留路径与节点分。",
+      "sources": "#42、#47；108 条排查 P2",
+      "relationship": "tree 静态层级，trace 不是图；缺可展开的带分值与路径状态的图。",
+      "status": "已入库"
+    },
+    {
+      "id": "trajectory-filter",
+      "name": "Agent 轨迹分段条与验证筛选",
+      "priority": "P2",
+      "core": "多轮轨迹压成两类小格的分段条，verifier 逐行打勾/叉并整行筛留；失败行可展开到出错步，通过行进入下一阶段。",
+      "sources": "#24",
+      "relationship": "document-journey 管文档，test-matrix 是格阵；缺轨迹分段与整行过滤。",
+      "status": "已入库"
+    }
+  ],
+  "extensions": [
+    {
+      "component": "annotated-figure",
+      "addition": "原图曲线描迹、图内局部读数、同坐标系放大/缩小；可挂视频帧锚点与时间轴。",
+      "sources": "#34、#36、#23",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "content-retention",
+      "addition": "字段级局部修订；来源冲突/有效期/按日期裁决并保留旧版；摘要链漂移与原话钉住；记忆撤回传播；loss mask。",
+      "sources": "#66、#73、#41、#78、#54、#55",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "retrieval-ranking",
+      "addition": "RRF 两路/多路排名融合；多信号打分与固定槽位；逐查询 token 局部高亮；embedding/向量近邻；候选续写自评。",
+      "sources": "#47、#41、#87、#63",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "text-spotlight",
+      "addition": "跨面板联动高亮（prompt 条款↔问题片段）；约束字段抽取；按读者分层的工具定义卡；原文原位切块高亮。",
+      "sources": "#74、#57、#65、#47、#73",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "equation-steps",
+      "addition": "公式项展开为局部机制图/图例/小曲线；softmax 溢出→减最大值等原位改写。",
+      "sources": "#48、#65、#64",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "denoise-steps",
+      "addition": "同一时间步双轨预测、差值勾边与引导强度；训练检查点样张序列；同提示换初始噪声对照。",
+      "sources": "#44、#64",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "trend-lines",
+      "addition": "参考上限/触顶后第二段；预算上限覆盖曲线；区间/阈值带；分差+区间标注。",
+      "sources": "#38、#49、#36",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "bars",
+      "addition": "组均值居中的相对优势条；参考线与点图；两组概率分布按同一候选对齐。",
+      "sources": "#58、#69、#33",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "run-metrics",
+      "addition": "换判分器重算并标松/严偏差；逐项修复的分数跳升；委派前基线；四外壳横评；均值与受影响少数。",
+      "sources": "#57、#31、#51、#20",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "test-matrix",
+      "addition": "同 ID 改动前/后双行；96 题点阵；66→38 原位筛选；10×10 分组成功率；verifier 假阳/假阴标注。",
+      "sources": "#65、#30、#26、#55、#24",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "diagnostic-table",
+      "addition": "失败项按出错步骤重排；diff 只激活相关检查；参考终态 vs Agent 终态逐字段 diff；分数随修复爬坡。",
+      "sources": "#50、#21、#57、#31",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "panel-replay",
+      "addition": "工具接口坏/好两版并排+结果压缩滚动；查询录制回放（未录则不执行）；并行产物独立换稿与复检状态。",
+      "sources": "#65、#49、#75",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "duplicate-fold",
+      "addition": "示例与测试集重合→整批标 invalid；按标题分块/命中块保留。",
+      "sources": "#49、#73",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "architecture-focus",
+      "addition": "撤掉一条边界→同图逐段点亮外泄路径；云电脑碎掉重建但服务端常驻循环；沙箱内外与闸门链。",
+      "sources": "#35、#72、#73、#24",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "loop",
+      "addition": "圆环展开为 keep/discard 直线；停止钩子测试→失败原文回灌→3 次失败交人；自修复次数到限交接。",
+      "sources": "#42、#50、#68、#21",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "mapping",
+      "addition": "同一组事实切换 Markdown/向量/图表示；写集不重叠的委派契约。",
+      "sources": "#17、#51",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "flow",
+      "addition": "逐列贴“归 Agent/留给人”二元色标；依赖失效沿边传播。",
+      "sources": "#32、#22",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "branching-runs",
+      "addition": "8 叉 rollout；单点判错扇出成放大束；并行改动冲突；多轨迹汇入独立复核。",
+      "sources": "#55、#38、#51、#19",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "token-merge",
+      "addition": "最长匹配 vs 合并记录重放两套切词对照，显示不同 token 与 id。",
+      "sources": "#64",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "backprop-span",
+      "addition": "前向缓存值 vs 反向重算值失配→NaN；形状不变的张量逐层下钻。",
+      "sources": "#64",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "agenda",
+      "addition": "13 步环形路线图+顶部常驻步骤条（或做成模板外壳变体）。",
+      "sources": "#32",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "document-journey",
+      "addition": "目录粒度/面积对照；按标题切块卡并保留命中块。",
+      "sources": "#54、#73",
+      "status": "已扩展（可选 extension 层）"
+    },
+    {
+      "component": "cards",
+      "addition": "单主项轮播：焦点卡、相邻预览与底部标签/说明同步切换。",
+      "sources": "#11",
+      "status": "已扩展（可选 extension 层）"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "shadow-mode",
+      "name": "影子模式",
+      "combination": "compare（旧流程/只读 Agent）+ panel-replay（真实流量双轨）+ flow（输出不执行）",
+      "sources": "#32",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "program-evolution",
+      "name": "程序/候选进化池",
+      "combination": "loop（采样/生成/评估/写回）+ branching-runs（多候选）+ run-metrics/test-matrix（评分）+ table/recap-wall（留存）",
+      "sources": "#42、#68、#13",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "eval-tamper",
+      "name": "评测攻防叙事",
+      "combination": "code-results/panel-replay（检查/改判卷/反汇编工具）+ diagnostic-table（证据）+ veto-gate（恢复官方测试才判真）",
+      "sources": "#26、#24",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "judge-endstate",
+      "name": "判分器看环境终态",
+      "combination": "panel-replay（参考终态/Agent 终态）+ diagnostic-table（逐字段差异）+ test-matrix（0 分/重判）",
+      "sources": "#57",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "context-pressure",
+      "name": "上下文减压三路径",
+      "combination": "context-timeline（容量）+ observation-masking（压缩/外置/摘要）+ content-retention（遗漏约束对照）",
+      "sources": "#65、#18",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "sampling-scale",
+      "name": "抽样规模与重复轮次",
+      "combination": "data-funnel（原始数据子集）+ loop（重复训练轮次）+ bars/metric（累计次数/上限）",
+      "sources": "#6",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "stop-hook-rework",
+      "name": "停钩子测试与返工",
+      "combination": "loop（测试→回灌→重试/交人）+ code-results（测试输出）+ panel-replay（日志）",
+      "sources": "#50",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "candidate-choice",
+      "name": "多候选择优留档",
+      "combination": "branching-runs（多份候选）+ run-metrics（择优）+ table/recap-wall（保留理由）",
+      "sources": "#68、#13",
+      "runnable": true,
+      "status": "可运行组合"
+    },
+    {
+      "id": "token-probability",
+      "name": "温度-采样-下轮输入",
+      "combination": "bars（同一候选两温度的概率）+ token-heatmap（优势）+ context-timeline（选中词进入下一轮）",
+      "sources": "#63、#33",
+      "runnable": true,
+      "status": "可运行组合"
+    }
+  ],
+  "first_batch_recommendation": [
+    "prefix-cache",
+    "observation-masking",
+    "retrieval-hop",
+    "index-build"
+  ],
+  "skipped": "模板外壳、素材/版式、领域安全叙事、次级观察；详见 Markdown 的 D 节。",
+  "landed": [
+    "retrieval-hop",
+    "index-build",
+    "prefix-cache",
+    "observation-masking",
+    "quota-rebalance",
+    "veto-gate",
+    "durable-workflow",
+    "version-invalidation",
+    "memory-lifecycle",
+    "receding-plan",
+    "prompt-patch",
+    "bootstrap-ci",
+    "streaming-draft",
+    "video-patches",
+    "cross-frame-attention",
+    "filmstrip-review",
+    "merge-versions",
+    "command-files",
+    "weight-inspect",
+    "speculative-decode",
+    "event-metric-matrix",
+    "sampling-loop",
+    "queue-batch",
+    "graph-explore",
+    "trajectory-filter"
+  ],
+  "landed_at": "2027-01-01",
+  "current_components": 78,
+  "status_note": "25 个候选已全部作为组件入库；23 项扩展全部以可选 extension 层接入现有组件；9 个组合配方均有可运行示例，不新增组件。",
+  "canonical_doc": "docs/component-backlog.md",
+  "recipe_doc": "docs/combination-recipes.md",
+  "expansion_doc": "docs/library-expansion-motion.md",
+  "preview_example": "examples/library-expansion.json"
+}

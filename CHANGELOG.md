@@ -4,10 +4,12 @@
 
 春和 Studio 与 VideoSS 共用仓库和构建流程。品牌站静态产物输出至 Git 忽略的 `dist/website/`。
 
-- 动画组件从 v1.0.0 的 18 类扩展到 53 个：补齐原文聚焦、检索排序、带预算闭环、工程回放与诊断、评测证据、公式与数据、图像变换、引线标注、阈值/旋钮/证据矩阵、梯度边界，以及 `token-merge`、`denoise-steps`、`token-heatmap`、`wake-cycle-timeline` 四个 token 与时间状态组件。
+- 动画组件从 v1.0.0 的 18 类扩展到 78 个：在原有 53 个基础上，加入 `prefix-cache`、`observation-masking`、`retrieval-hop`、`index-build`、`quota-rebalance`、`veto-gate`、`durable-workflow`、`version-invalidation`、`memory-lifecycle`，以及 16 个 P2 组件（`receding-plan`、`prompt-patch`、`bootstrap-ci`、`streaming-draft`、`video-patches`、`cross-frame-attention`、`filmstrip-review`、`merge-versions`、`command-files`、`weight-inspect`、`speculative-decode`、`event-metric-matrix`、`sampling-loop`、`queue-batch`、`graph-explore`、`trajectory-filter`）。
 - `bars` 增加 `delta` / `log` 模式；`loop` 支持 `loopControl` 与 `stateFlow`；`test-matrix` 支持 3–5 版回放；Video Spec 顶层可选 `chapterNav`。
-- 新增 5 份组件文档与 4 份组合示例，`examples/all-components.json` 扩展到 53 个场景。
-- 测试扩展到 147 项，覆盖三主题确定性渲染、组件时序、参数校验与工作台 UI。
+- 新增组件文档与组合示例，`examples/all-components.json` 扩展到 78 个场景；新增 `examples/all-additions.json`（25 新组件 + 23 扩展）、`examples/combination-recipes.json`（9 配方）与 `examples/library-expansion.json`（合并预览）。
+- 测试扩展到 186 项，覆盖三主题确定性渲染、组件时序、参数校验、78 个组件示例、23 个扩展层、预览跳转与工作台 UI。
+- 23 项现有组件扩展全部以可选 `extension` 层落地，原组件保持兼容；9 个组合配方全部可运行。组件候选清单、组合配方与扩展动效说明见 `docs/component-backlog.md`、`docs/combination-recipes.md`、`docs/library-expansion-motion.md`。
+- 新增带跳转导航的扩展预览页：`dist/library/library-expansion-preview.html`。
 
 ## v1.0.0
 
